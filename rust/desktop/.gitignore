@@ -1,0 +1,6 @@
+/target/
+/server-target/
+/verification/work.*/
+# dev-env/gen.sh 가 만드는 환경 스텁(시스템 개발 패키지 부재 대응). 재생성 가능.
+/dev-env/pkgconfig/
+/dev-env/lib/

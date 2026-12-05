@@ -1,0 +1,13 @@
+[request]
+method = "GET"
+path = "/api/control/tabs"
+
+[response]
+status = 403
+
+[response.headers]
+cache-control = "no-store"
+content-type = "application/json; charset=utf-8"
+referrer-policy = "no-referrer"
+x-content-type-options = "nosniff"
+x-frame-options = "DENY"

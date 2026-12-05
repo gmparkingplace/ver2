@@ -1,0 +1,12 @@
+[request]
+method = "GET"
+path = "/api/package?mode=live&label=%ED%95%9C%EA%B8%80"
+
+[response]
+status = 200
+
+[response.headers]
+content-type = "application/json; charset=utf-8"
+referrer-policy = "no-referrer"
+x-content-type-options = "nosniff"
+x-frame-options = "DENY"

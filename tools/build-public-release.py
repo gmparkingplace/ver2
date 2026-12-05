@@ -1,0 +1,244 @@
+#!/usr/bin/env python3
+"""Export current code with blank credentials and synthetic data, not user records."""
+from pathlib import Path
+import argparse
+import hashlib
+import json
+import math
+import os
+import re
+import shutil
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+ROOT_FILES = ('run.py', 'setup.py', 'start.sh', 'start.bat', 'index.html', 'chart-assistant.sh',
+              'desktop_qt.py', 'desktop-qt.sh', 'desktop-qt.bat', 'requirements-desktop.txt',
+              'requirements.txt', 'requirements-lock.txt', 'requirements-dev.txt', 'SECURITY.md', 'LICENSE',
+              'desktop-icon.svg')
+TREES = {'scripts': {'.py'}, 'lab': {'.py'}, 'skills': {'.md', '.py', '.yaml'},
+         'tests': {'.py', '.js', '.json'}, 'tools': {'.py', '.js'},
+         'distribution': {'.md'}, '.github': {'.yml', '.yaml'}}
+EXCLUDED_PARTS = {'__pycache__', '.pytest_cache', '.venv', 'shots', 'logs', 'work'}
+RUST_EXCLUDED_PARTS = {'target', 'verification', 'dev-env', 'oracle', 'pkg', 'tmp-native', '회귀대상',
+                       '__pycache__', '.pytest_cache'}
+RUST_EXCLUDED_FILES = {'HANDOFF.md', 'PACKAGING-PLAN.md', 'VERIFICATION.md', 'TRAY-RESEARCH.md', 'DECISIONS.md', 'MAP.md', 'UI-PLAN.md'}
+RUST_EXTENSIONS = {'.rs', '.toml', '.lock', '.sh', '.json', '.md', '.bin'}
+BINARY_EXTENSIONS = {'.woff2', '.bin'}
+
+
+def credentials(source):
+    """Read only to reject accidental key copies; never authenticate or print values."""
+    config = source / '.local.json'
+    path = os.environ.get('TOSS_CREDENTIALS_FILE')
+    if not path and config.is_file():
+        path = json.loads(config.read_text()).get('tossCredentialsFile')
+    if not path:
+        return []
+    key_file = Path(path).expanduser()
+    if not key_file.is_file():
+        raise ValueError('Configured key file unavailable; cannot check credential leakage')
+    found = re.findall(r'^\s*Client\s+(?:Id|Secret)\s*[:=]?\s*(\S+)\s*$',
+                       key_file.read_text(encoding='utf-8-sig'), re.I | re.M)
+    return [value.encode() for value in found]
+
+
+def host_tokens(source):
+    """Derive host-specific username / external disk ID from source path without hardcoding them."""
+    tokens = []
+    parts = source.resolve().parts
+    for i, part in enumerate(parts):
+        if part == 'home' and i + 1 < len(parts):
+            tokens.append(parts[i + 1])
+        if part == 'media' and i + 2 < len(parts):
+            tokens.append(parts[i + 1])
+            tokens.append(parts[i + 2])
+    return sorted({t for t in tokens if len(t) >= 4}, key=len, reverse=True)
+
+
+def portable_text(text, source):
+    # Remove machine paths in skill examples and old test docstrings only.
+    text = text.replace(str(source), '/path/to/Stock-Newbby')
+    text = re.sub(r'/home/[A-Za-z0-9_.-]+/', '~/', text)
+    text = re.sub(r'/run/media/[A-Za-z0-9_.-]+/[^\s`\"\']+', '/path/to/Stock-Newbby', text)
+    for tok in host_tokens(source):
+        if len(tok) >= 8 and re.fullmatch(r'[0-9A-F]{8,}', tok):
+            text = text.replace(tok, 'EXTERNAL_VOLUME_ID')
+            text = text.replace(tok[:8], 'EXTERNAL_VOLUME_ID')
+    return text
+
+
+def audit(folder, secret_values=(), forbidden_tokens=()):
+    problems = []
+    secret_re = re.compile(
+        b'(?:AIza[0-9A-Za-z_-]{20,}|sk-[0-9A-Za-z]{20,}|ghp_[0-9A-Za-z]{20,}|'
+        + b'BEGIN ' + b'(?:RSA |EC |OPENSSH )?' + b'PRIVATE KEY)'
+    )
+    for p in folder.rglob('*'):
+        rel = p.relative_to(folder)
+        if '.git' in rel.parts or not p.is_file():
+            continue
+        if p.is_symlink():
+            problems.append(f'symlink: {rel}')
+            continue
+        raw = p.read_bytes()
+        if any(value and value in raw for value in secret_values):
+            problems.append(f'credential value: {rel}')
+        if re.search(rb'/(?:home|run/media)/[A-Za-z0-9_.-]+/', raw):
+            problems.append(f'machine path: {rel}')
+        if any(tok and tok in raw for tok in forbidden_tokens):
+            problems.append(f'host token: {rel}')
+        if secret_re.search(raw):
+            problems.append(f'secret pattern: {rel}')
+        if p.name in {'.local.json', '.env', 'Open API.txt'} or p.suffix in {'.sqlite3', '.sqlite', '.db', '.log', '.png', '.patch', '.wasm', '.rlib', '.rmeta'}:
+            problems.append(f'private artifact: {rel}')
+    return problems
+
+
+def demo_data(source):
+    """Deterministic synthetic OHLCV; calculate with the same production engine."""
+    sys.path.insert(0, str(source / 'scripts'))
+    import pandas as pd
+    from signals import frame, to_weekly, to_monthly
+    rows = []
+    for i, day in enumerate(pd.bdate_range('2024-01-01', periods=540)):
+        close = round(60000 + i * 12 + 2300 * math.sin(i / 13) + 900 * math.sin(i / 5), 2)
+        op = round(close + 220 * math.sin(i / 3), 2)
+        rows.append(dict(t=str(day.date()), open=op, high=max(op, close) + 400,
+                         low=min(op, close) - 400, close=close, volume=1000000 + i % 11 * 70000))
+    daily = pd.DataFrame(rows)
+    month, _ = to_monthly(daily)
+    result = frame(daily, False)
+    result.update(symbol='005930.KS', name='삼성전자 · 합성 예시(실제 시세 아님)',
+                  source='synthetic-demo', demo=True, confirmed=True,
+                  lastConfirmedTime=rows[-1]['t'], strats=['A', 'B', 'C', 'F'], trades={},
+                  weekly=frame(to_weekly(daily), False), monthly=frame(month, False))
+    for key in ('weekly', 'monthly'):
+        result[key].update(source='synthetic-demo', demo=True, confirmed=True,
+                           lastConfirmedTime=result[key]['candles'][-1]['time'])
+    return {'exps': [dict(id='synthetic-demo', label='합성 예시 · 실제 시세 아님',
+                          symbols={'005930.KS': result})]}
+
+
+def build(source, output, version='0.6.3'):
+    source, output = source.resolve(), output.resolve()
+    if output == source or source in output.parents:
+        raise ValueError('Output must be outside the development project')
+    if output.exists() and any(p.name != '.git' for p in output.iterdir()):
+        raise ValueError('Output must be empty (an unused Git checkout is allowed)')
+    keys = credentials(source)
+    output.mkdir(parents=True, exist_ok=True)
+    selected = [source / name for name in ROOT_FILES]
+    for name in ('sector-catalog.json', 'sector-catalog-v2.json'):
+        catalog = source / 'config' / name
+        if catalog.is_file():
+            selected.append(catalog)
+    for tree, extensions in TREES.items():
+        selected.extend(p for p in (source / tree).rglob('*')
+                        if p.is_file() and p.suffix in extensions
+                        and not EXCLUDED_PARTS.intersection(p.relative_to(source).parts)
+                        and p.name != 'test_compat.py')
+    rust_dir = source / 'rust'
+    if rust_dir.is_dir():
+        for p in rust_dir.rglob('*'):
+            if not p.is_file():
+                continue
+            rel_parts = p.relative_to(rust_dir).parts
+            if RUST_EXCLUDED_PARTS.intersection(rel_parts):
+                continue
+            if rel_parts[:2] == ('ui-assets', 'assets'):
+                continue
+            if p.name in RUST_EXCLUDED_FILES:
+                continue
+            if p.suffix in RUST_EXTENSIONS or p.name == '.gitignore' or 'THIRD_PARTY_LICENSES' in rel_parts:
+                selected.append(p)
+    dash = source / 'results/dashboard'
+    selected.extend(p for p in dash.iterdir() if p.is_file() and
+                    (p.suffix in {'.js', '.css'} and p.name != 'data.js' or
+                     p.name in {'chart-first.html', 'index.html'}))
+    # 비교 전용 차트 엔진은 공개 진입점에서 사용하지 않으므로 제외한다.
+    selected.extend(p for p in (dash / 'lib').glob('*')
+                    if p.name in {'lightweight-charts.js', 'SOURCE.txt'})
+    selected.extend(p for p in (dash / 'fonts').glob('*')
+                    if p.suffix in {'.woff2', '.txt'})
+    for p in selected:
+        if p.is_symlink():
+            raise ValueError('Source symlink refused: ' + str(p.relative_to(source)))
+        dest = output / p.relative_to(source)
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        if p.suffix in BINARY_EXTENSIONS:
+            shutil.copyfile(p, dest)
+            shutil.copymode(p, dest)
+            continue
+        text = portable_text(p.read_text(encoding='utf-8'), source)
+        if p.name == 'chart-assistant.sh':
+            text = text.replace('PKG_CONFIG_PATH="$PWD/dev-env/pkgconfig" ', '')
+            text = text.replace('mkdir -p "$STATE" "$EXPORT"', 'mkdir -p "$(dirname "$DB")" "$STATE" "$EXPORT"')
+        if p.name == 'chartctl.py':
+            text = text.replace("'http://127.0.0.1:8735'", "'http://127.0.0.1:8734'")
+        if p.name == 'SKILL.md':
+            text = re.sub(r'Current project:.*?\n\n',
+                          'Project: the cloned Stock-Newbby folder. Packaged skill: `skills/chart-assistant`. '
+                          'After edits, update the installed skill with `python3 tools/install-chart-skill.py --update`.\n\n',
+                          text, flags=re.S)
+            text = text.replace('section14', 'the low-entry section')
+            text = text.replace('docs/LOW-ENTRY-DESIGN-20261006.md', 'docs/FEATURES.md')
+            text = text.replace('Default URL is `http://127.0.0.1:8735`', 'Default URL is `http://127.0.0.1:8734`')
+        dest.write_text(text, encoding='utf-8')
+        shutil.copymode(p, dest)
+    for name, target in [('README.md', 'README.md'), ('TOSS.md', 'docs/TOSS.md'), ('FEATURES.md', 'docs/FEATURES.md')]:
+        dest = output / target
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_text((source / 'distribution' / name).read_text(), encoding='utf-8')
+    (output / 'AGENTS.md').write_text('# Development\n\nRead README.md and docs/FEATURES.md. '
+        'Current UI: results/dashboard/chart-first.html. Never commit .local.json, keys, logs or user records. '
+        'Keep synthetic examples distinct from live data. Run npm test and pytest for changes.\n\n'
+        'Desktop only: one browser session and one chart window. Public releases go to gmparkingplace/Stock-Newbby. '
+        'Never import the private development repository history.\n')
+    package = json.loads((source / 'package.json').read_text())
+    package.update(version=version, description='배포용 초보자 차트 보조기')
+    commands = package['scripts']
+    commands['test'] = ' && '.join(part for part in commands['test'].split(' && ') if 'prototype/' not in part)
+    for name in list(commands):
+        if 'prototype/' in commands[name]:
+            del commands[name]
+    (output / 'package.json').write_text(json.dumps(package, ensure_ascii=False, indent=2) + '\n')
+    (output / '.gitignore').write_text((source / '.gitignore').read_text() +
+        '\n*.sqlite\n*.sqlite3\n*.sqlite3-*\n*.db\nOpen API.txt\n*credentials*.txt\n!toss-credentials.example.txt\nrust/target/\nrust/desktop/target/\n')
+    config = dict(tossCredentialsFile='', marketProvider='yfinance', h4Provider='yfinance',
+                  sharedMarketCache=True, horizontalPatterns=True,
+                  flagPatterns=True, serverMonitor=True, trianglePatterns=True)
+    (output / '.local.example.json').write_text(json.dumps(config, indent=2) + '\n')
+    (output / 'toss-credentials.example.txt').write_text('Client Id:\nClient Secret:\n')
+    demo = json.dumps(demo_data(source), ensure_ascii=False, separators=(',', ':'), allow_nan=False)
+    (output / 'results/dashboard').mkdir(parents=True, exist_ok=True)
+    (output / 'results/dashboard/data.js').write_text('const DASHBOARD_DATA = ' + demo + ';\n')
+    (output / 'results/dashboard/data.json').write_text(demo + '\n')
+    if (output / 'rust').is_dir() and (output / 'tools/embed-ui.py').is_file():
+        subprocess.run([sys.executable, '-B', 'tools/embed-ui.py'], cwd=output, check=True)
+    forbidden = []
+    for tok in host_tokens(source):
+        forbidden.append(tok.encode())
+        if len(tok) >= 8 and re.fullmatch(r'[0-9A-F]{8,}', tok):
+            forbidden.append(tok[:8].encode())
+    problems = audit(output, keys, forbidden)
+    if problems:
+        raise ValueError('\n'.join(problems))
+    files = [dict(path=str(p.relative_to(output)), bytes=p.stat().st_size,
+                  sha256=hashlib.sha256(p.read_bytes()).hexdigest())
+             for p in sorted(output.rglob('*')) if p.is_file() and '.git' not in p.relative_to(output).parts]
+    manifest = dict(name='chart-assistant', version=version, entry='run.py', files=files)
+    (output / 'PACKAGE-MANIFEST.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n')
+    return len(files) + 1
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--version', default='0.6.3')
+    args = parser.parse_args()
+    print(f'Public release: {build(ROOT, args.output, args.version)} files; no personal data or key values')
+
+
+if __name__ == '__main__':
+    main()

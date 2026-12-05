@@ -1,0 +1,14 @@
+[package]
+name = "chart-flag-patterns"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[dependencies]
+serde_json = { version = "=1.0.154", features = ["preserve_order", "arbitrary_precision", "float_roundtrip"] }
+chart-pattern-engine = { path = "../pattern-engine" }
+chart-pattern-profiles = { path = "../pattern-profiles" }
+chart-market-store = { path = "../market-store" }
+chart-json-compat = { path = "../json-compat" }

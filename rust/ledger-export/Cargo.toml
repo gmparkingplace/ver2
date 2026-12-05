@@ -1,0 +1,13 @@
+[package]
+name = "chart-ledger-export"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "원장·거래 요약·해설의 명시 경로 파일 경계"
+
+[workspace]
+
+[dependencies]
+chart-trades-journal = { path = "../trades-journal" }
+chart-json-compat = { path = "../json-compat" }
+serde_json = { version = "=1.0.154", features = ["preserve_order", "float_roundtrip", "arbitrary_precision"] }

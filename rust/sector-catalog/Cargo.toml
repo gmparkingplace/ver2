@@ -1,0 +1,21 @@
+[workspace]
+members = ["."]
+resolver = "2"
+
+[package]
+name = "chart-sector-catalog"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "미국 섹터·업종 탐색 카탈로그 v2의 검증·조회를 담당하는 순수 Rust 라이브러리"
+
+[lib]
+name = "chart_sector_catalog"
+path = "src/lib.rs"
+
+[dependencies]
+ryu = "=1.0.23"
+sha2 = "=0.10.9"
+
+[profile.release]
+lto = true

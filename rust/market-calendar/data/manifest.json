@@ -1,0 +1,98 @@
+{
+  "schema": "chart-market-calendar-data/1",
+  "generated_at_utc": "2026-12-03T13:23:30Z",
+  "generator": {
+    "command": "./.venv/bin/python -I -B rust/market-calendar/tools/generate_calendar_data.py",
+    "python": "3.14.4",
+    "implementation": "CPython",
+    "isolated": true,
+    "no_bytecode": true
+  },
+  "source_package": {
+    "name": "exchange_calendars",
+    "version": "4.13.2",
+    "license": "Apache-2.0",
+    "upstream": "https://github.com/gerrymanoim/exchange_calendars",
+    "license_file": "THIRD_PARTY_LICENSES/exchange_calendars-4.13.2-LICENSE",
+    "license_sha256": "e35c4578f7db4498e62e278978f6c42e0fce6f21f9993a060b08a33549cd3044",
+    "dependencies": {
+      "pandas": "3.0.5",
+      "numpy": "2.4.6",
+      "pyluach": "2.3.0",
+      "pandas_metadata": "3.0.5"
+    }
+  },
+  "timezone_data": {
+    "system_tzdata_version": "2026f",
+    "tzdata_package_version": "2026.5",
+    "zoneinfo_tzpath": [
+      "/usr/share/zoneinfo",
+      "/usr/lib/zoneinfo",
+      "/usr/share/lib/zoneinfo",
+      "/etc/zoneinfo"
+    ],
+    "transition_range": [
+      "2006-01-01T00:00:00Z",
+      "2028-01-01T00:00:00Z"
+    ],
+    "zones": [
+      {
+        "name": "America/New_York",
+        "transition_count": 45,
+        "first_transition": "2006-01-01T00:00:00Z",
+        "last_transition": "2027-11-07T06:00:00Z",
+        "tzif_path": "/usr/share/zoneinfo/America/New_York",
+        "tzif_sha256": "e9ed07d7bee0c76a9d442d091ef1f01668fee7c4f26014c0a868b19fe6c18a95"
+      },
+      {
+        "name": "Asia/Seoul",
+        "transition_count": 1,
+        "first_transition": "2006-01-01T00:00:00Z",
+        "last_transition": "2006-01-01T00:00:00Z",
+        "tzif_path": "/usr/share/zoneinfo/Asia/Seoul",
+        "tzif_sha256": "2c8f4bb15dd77090b497e2a841ff3323ecbbae4f9dbb9edead2f8dd8fb5d8bb4"
+      }
+    ]
+  },
+  "pinned_range": {
+    "start": "2006-12-04",
+    "end": "2027-12-03"
+  },
+  "calendars": [
+    {
+      "code": "XNYS",
+      "timezone": "America/New_York",
+      "first_session": "2006-12-04",
+      "last_session": "2027-12-03",
+      "session_count": 5282,
+      "break_session_count": 0,
+      "has_break_sessions": false,
+      "table_sha256": "70102e8bb9de4ef95491144ded253c9b44cd298c25a5cf417f985adebe4970b5"
+    },
+    {
+      "code": "XKRX",
+      "timezone": "Asia/Seoul",
+      "first_session": "2006-12-04",
+      "last_session": "2027-12-03",
+      "session_count": 5179,
+      "break_session_count": 0,
+      "has_break_sessions": false,
+      "table_sha256": "0cefad1fc8bbf1485ab3e75b530c931455734ec0bac6a488931bec8e8faafef8"
+    }
+  ],
+  "table": {
+    "format": "market-calendar-table-v1 (tab-separated, UTC epoch seconds, '-' for absent break)",
+    "line_count": 10462,
+    "sha256": "ca680f6c84b5ae5df0fc136e31b51b808c9f7fb75daa5fa6e8b4c7b583b61490"
+  },
+  "data_file": {
+    "path": "data/sessions.bin",
+    "bytes": 94816,
+    "sha256": "b0f69e88fa5d59192a02194efe500316525fb83fe8f10433d2485557771132ba",
+    "format": "MCALEND1, little-endian, unsigned LEB128 day deltas, u16 UTC minute-of-day, u16 break sentinel 65535"
+  },
+  "query_bounds": {
+    "calendar_days": "first_session < date < last_session; the first/last session dates are held because the original asks for a previous/next session",
+    "sector_sessions": "start-180d and as_of must both be inside [first_session, last_session]"
+  }
+}

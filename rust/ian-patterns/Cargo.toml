@@ -1,0 +1,12 @@
+[package]
+name = "chart_ian_patterns"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+chart-pattern-engine = { path = "../pattern-engine" }
+chart-market-store = { path = "../market-store" }
+serde = { version = "=1.0.229", features = ["derive"] }
+serde_json = { version = "=1.0.154", features = ["preserve_order", "arbitrary_precision", "float_roundtrip"] }
+chrono = { version = "=0.4.45", default-features = false, features = ["std"] }

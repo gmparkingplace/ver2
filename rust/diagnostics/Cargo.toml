@@ -1,0 +1,18 @@
+[package]
+name = "chart-diagnostics"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "요청 지표·구간 측정·검증 보고서와 보조 조회 조립"
+
+[workspace]
+
+[dependencies]
+chart-json-compat = { path = "../json-compat" }
+chart-market-cache = { path = "../market-cache" }
+chart-market-universe = { path = "../market-universe" }
+chart-offline-server = { path = "../offline-server" }
+serde_json = { version = "=1.0.154", features = ["preserve_order", "float_roundtrip", "arbitrary_precision"] }
+
+[dev-dependencies]
+sha2 = "=0.10.9"

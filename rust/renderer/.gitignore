@@ -1,0 +1,6 @@
+/target/
+/web/pkg/
+/web/offline.html
+/verification/builtin-data.json
+/verification/headless-report.json
+__pycache__/

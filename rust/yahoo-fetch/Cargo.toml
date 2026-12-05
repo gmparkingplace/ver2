@@ -1,0 +1,30 @@
+[package]
+name = "chart-yahoo-fetch"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[dependencies]
+chrono = { version = "0.4.45", default-features = false, features = ["std", "clock"] }
+chrono-tz = "0.10.4"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = { version = "1.0.154", features = ["preserve_order", "float_roundtrip"] }
+reqwest = { version = "0.12.28", default-features = false, features = ["blocking", "rustls-tls-webpki-roots"] }
+httpdate = "1.0"
+sha2 = "0.10.9"
+chart-entry-core = { path = "../core" }
+chart-market-calendar = { path = "../market-calendar" }
+chart-frame-meta = { path = "../frame-meta" }
+chart-market-universe = { path = "../market-universe" }
+chart-json-compat = { path = "../json-compat" }
+chart-market-store = { path = "../market-store" }
+chart-market-cache = { path = "../market-cache" }
+
+[lib]
+name = "chart_yahoo_fetch"
+
+[[bin]]
+name = "yahoo-fetch"
+path = "src/main.rs"

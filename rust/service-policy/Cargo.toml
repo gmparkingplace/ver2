@@ -1,0 +1,14 @@
+[package]
+name = "chart-service-policy"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[lib]
+name = "chart_service_policy"
+path = "src/lib.rs"
+
+[dev-dependencies]
+serde_json = { version = "1.0.154", features = ["preserve_order"] }

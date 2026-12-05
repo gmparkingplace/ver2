@@ -1,0 +1,20 @@
+[package]
+name = "chart-offline-server"
+version = "0.1.0"
+edition = "2024"
+description = "차트 보조기의 인프로세스 오프라인 JSON 서버 단위"
+license = "MIT"
+
+[dependencies]
+chart-json-compat = { path = "../json-compat" }
+serde_json = { version = "=1.0.154", features = ["preserve_order", "arbitrary_precision"] }
+httparse = "=1.10.1"
+httpdate = "=1.0.3"
+getrandom = "=0.4.3"
+
+[lib]
+name = "chart_offline_server"
+
+[[bin]]
+name = "chart-offline-server"
+path = "src/main.rs"

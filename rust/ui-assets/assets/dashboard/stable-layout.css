@@ -1,0 +1,155 @@
+/* 데스크톱 영역 계약. 내용·색상 변경은 배치를 다시 계산하지 않는다.
+   창 크기를 바꿀 때만 열과 차트 높이가 바뀐다. 상세 창은 이 계약에서 제외한다. */
+:root {
+  --quote-height: 80px;
+  --verdict-height: 176px;
+  --chart-height: clamp(350px, 49vh, 720px);
+  --indicator-height: clamp(100px, 12vh, 150px);
+}
+html { scrollbar-gutter: stable; }
+.appHeader > .topbar { height: 51px; min-height: 51px; flex-wrap: nowrap; }
+/* 가격은 원래 자리(상단 헤더)에 그대로 둔다. 표면 장식은 live-glass.css 가 담당한다. */
+.appHeader > .brandLine { height: var(--quote-height); min-height: var(--quote-height); }
+.brandLine .titleline { height: var(--quote-height); grid-template-rows: 54px 20px; }
+.brandLine .symbolHeading {
+  display: grid; grid-template-columns: 10px minmax(0, 1fr);
+  grid-template-rows: 28px 18px; align-content: center; align-items: center; gap: 3px 8px;
+}
+.symbolHeading .signalDot { grid-column: 1; grid-row: 1; }
+.brandLine .symbolHeading .sym { grid-column: 2; grid-row: 1; }
+.symbolHeading .symbolCode { grid-column: 2; grid-row: 2; }
+.quoteHeading {
+  display: grid; grid-template-columns: minmax(0, 260px) 100px;
+  grid-template-rows: 40px; align-content: center; gap: 14px; overflow: hidden;
+}
+.symbolPrice, .quoteHeading .priceChange { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+#dataHealth { height: 20px; min-height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+
+/* 상세·설정은 팝업 대신 관심목록 오른쪽에 도킹한다. 열리면 본문이 왼쪽으로 밀린다. */
+.workspace { transition: grid-template-columns 160ms ease; }
+.workspace[data-inspector="open"] {
+  /* 관심목록은 더 타이트하게, 설정·상세 패널은 넓게 쓴다. */
+  grid-template-columns: minmax(0, 1fr) 210px clamp(440px, 33vw, 640px);
+}
+.workspaceInspector {
+  grid-column: 3; grid-row: 1; min-width: 0; align-self: start;
+  position: sticky; top: 16px; max-height: calc(100dvh - 32px);
+  overflow: auto; scrollbar-gutter: stable;
+  container-type: inline-size;
+}
+/* 패널 폭이 좁아지면 안쪽 4칸 묶음을 2칸으로 접어 숫자·날짜가 쪼개지지 않게 한다. */
+@container (max-width: 560px) {
+  #lowStructureFacts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container (max-width: 360px) {
+  #lowStructureFacts { grid-template-columns: minmax(0, 1fr); }
+}
+#lowStructureFacts .lowFact strong { white-space: nowrap; }
+.workspaceInspector .dialogBody { padding: 14px 16px; gap: 12px; }
+.workspaceInspector > dialog.workspaceDialog[open] {
+  position: static; display: block; width: 100%; max-width: none;
+  max-height: none; margin: 0; border-radius: 12px;
+}
+.workspaceInspector .dialogHead { position: sticky; top: 0; z-index: 5; }
+@media (max-width: 1180px) {
+  /* 폭이 바뀔 때 열 폭 보간이 측정을 흔들지 않게 좁은 화면에서는 전환을 끈다. */
+  .workspace { transition: none; }
+  .workspace[data-inspector="open"] { grid-template-columns: minmax(0, 1fr) 220px; }
+  .workspaceInspector { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .workspace { transition: none; } }
+
+/* 상태 안내는 2행 안에서 교체한다. 과거 안내는 두 행을 덮어 추가 공간을 만들지 않는다. */
+.workspaceStatus { position: relative; display: grid; grid-template-rows: 24px 24px 24px; height: 72px; min-height: 72px; }
+.workspaceStatus > #realtimeLine,
+.workspaceStatus > #priceObservationLine,
+.workspaceStatus > #patternComputeStatus {
+  display: block; height: 24px; min-height: 24px; margin: 0; padding: 2px 0;
+  line-height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+}
+.workspaceStatus > #realtimeLine { grid-row: 1; }
+.workspaceStatus > #priceObservationLine { grid-row: 2; color: var(--ink); font-weight: 500; }
+.workspaceStatus > #priceObservationLine[data-state="waiting"],
+.workspaceStatus > #priceObservationLine[data-state="paused"] { color: var(--sub); font-weight: 400; }
+.workspaceStatus > #priceObservationLine[data-state="limit"] { color: var(--warning); }
+.workspaceStatus > #patternComputeStatus { grid-row: 3; }
+.workspaceStatus > #realtimeLine[hidden],
+.workspaceStatus > #priceObservationLine[hidden],
+.workspaceStatus > #patternComputeStatus[hidden] { display: block; visibility: hidden; }
+#pastBanner { position: absolute; inset: 0; z-index: 1; height: 72px; min-height: 72px; display: flex; align-items: center; gap: 8px; overflow: hidden; }
+#pastBanner[hidden] { display: flex; visibility: hidden; }
+#pastBanner #pastText { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+#pastBanner strong, #pastBanner button { flex: none; white-space: nowrap; }
+.strategyFamilySwitch { height: 36px; min-height: 36px; }
+
+#verdictPanel {
+  height: var(--verdict-height); min-height: var(--verdict-height);
+  grid-template-columns: 164px minmax(0, 1fr) 104px;
+  grid-template-rows: 38px 38px minmax(0, 1fr); gap: 8px 14px;
+  align-items: center; align-content: stretch; overflow: visible;
+}
+#verdictPanel .verdictTop { grid-column: 1; grid-row: 1 / 3; min-width: 0; }
+#verdictPanel #verdictLabel { white-space: normal; line-height: 28px; font-size: 20px; }
+#verdictPanel #verdictTag { line-height: 16px; }
+#verdictPanel .verdictExplanation {
+  grid-column: 2; grid-row: 1 / 3; min-height: 0; max-height: none;
+  height: 100%; overflow: auto; scrollbar-gutter: stable; align-content: center;
+}
+#verdictPanel #verdictReason { min-height: 0; max-height: none; margin: 0; overflow: visible; }
+#verdictPanel #verdictEvidence { margin-top: 6px; }
+#verdictPanel #integratedSummary { grid-column: 1 / -1; grid-row: 3; align-self: stretch; min-height: 0; margin: 0; padding-top: 6px; border-top: 1px solid var(--line); font-size: 12px; line-height: 1.6; color: var(--ink); overflow: auto; scrollbar-gutter: stable; }
+#integratedSummary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+#verdictPanel .verdictExplanation { align-content: start; }
+#verdictPanel .verdictDetails {
+  grid-column: 3; grid-row: 2; width: 100%; height: 32px; min-height: 32px; margin: 0;
+}
+#verdictPanel .researchQuick { grid-column: 3; grid-row: 1; margin: 0; }
+/* 상세 창으로 옮긴 본문은 잘라내지 않는다. */
+.sourceStatusRow #verdictMeta { height: auto; max-height: none; white-space: normal; overflow: visible; }
+
+.chartToolbar { height: 41px; min-height: 41px; flex-wrap: nowrap; align-items: start; }
+.chartToolbar .periodbar { min-width: 0; flex-wrap: nowrap; position: relative; }
+.chartToolbar .periodbar button { flex: none; white-space: nowrap; }
+#customTag { width: 70px; flex: 0 0 70px; overflow: hidden; white-space: nowrap; font-size: 10px; }
+#customTag[hidden] { display: inline-block; visibility: hidden; }
+.intradayTfBar {
+  display: grid; grid-template-columns: auto repeat(6, max-content) minmax(0, 1fr);
+  grid-template-rows: 28px 20px; height: 50px; min-height: 50px; align-items: center;
+}
+.intradayTfBar #intraTrialNote {
+  grid-column: 1 / -1; grid-row: 2; height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+}
+.intradayTfBar #intraTrialNote[hidden] { display: block; visibility: hidden; }
+#chart { height: var(--chart-height); }
+#chartWrap { height: var(--chart-height); min-height: var(--chart-height); }
+#chartOverlay { z-index: 4; flex-direction: column; gap: 12px; }
+#chartOverlay h3, #chartOverlay p { margin: 0; max-width: 740px; line-height: 1.7; }
+#chartOverlay #intraProgress { color: var(--sub); font-size: 13px; min-height: 44px; }
+
+/* 지표 종류와 자료 유무가 바뀌어도 차트와 아래 영역의 위치를 유지한다. */
+#indicatorPanel { height: calc(var(--indicator-height) + 134px); min-height: calc(var(--indicator-height) + 134px); }
+#indicatorBody { display: grid; grid-template-rows: 60px 24px var(--indicator-height); }
+#indicatorReadout {
+  grid-row: 1; display: grid; grid-template-columns: 1fr 1fr 1.3fr; gap: 12px;
+  height: 60px; margin: 0; align-items: center;
+}
+#indicatorReadout .readout { display: grid; grid-template-rows: 16px 22px; gap: 2px; min-width: 0; }
+#indicatorReadout .key, #indicatorReadout .value {
+  min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+}
+#indicatorComponents { grid-row: 2; height: 24px; min-width: 0; overflow: hidden; }
+#indicatorChart { grid-row: 3; height: var(--indicator-height); }
+#indicatorBody[hidden] { display: none; }
+
+/* 관심 목록 갱신은 행 내부만 바꾼다. 그룹·행 추가는 내부 스크롤로 처리한다. */
+#watchlistPanel .wl-groupstrip { height: 76px; min-height: 76px; max-height: 76px; overflow-y: auto; }
+#watchlistPanel .wl-row { height: 84px; min-height: 84px; grid-template-rows: 20px 16px 18px; align-content: center; }
+#watchlistPanel .wl-row-code, #watchlistPanel .wl-row-state {
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+#wlRows { scrollbar-gutter: stable; }
+@media (max-width: 1180px) {
+  .chartToolbar { height: 79px; min-height: 79px; flex-wrap: wrap; gap: 6px 0; }
+  .chartToolbar .periodbar { flex: 0 0 100%; justify-content: start; }
+  .quoteHeading { grid-template-columns: minmax(0, 1fr) 90px; gap: 10px; }
+}

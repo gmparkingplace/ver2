@@ -1,0 +1,12 @@
+[request]
+method = "GET"
+path = "/api/lookup?symbol=SYNTHETIC&tf=D"
+
+[response]
+status = 503
+
+[response.headers]
+content-type = "application/json"
+referrer-policy = "no-referrer"
+x-content-type-options = "nosniff"
+x-frame-options = "DENY"

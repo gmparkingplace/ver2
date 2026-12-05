@@ -1,0 +1,27 @@
+[package]
+name = "chart-collector"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[dependencies]
+chrono = { version = "0.4.45", default-features = false, features = ["std", "clock"] }
+chrono-tz = "0.10.4"
+serde_json = { version = "1.0.154", features = ["preserve_order", "float_roundtrip"] }
+chart-yahoo-fetch = { path = "../yahoo-fetch" }
+chart-market-response = { path = "../market-response" }
+chart-frame-meta = { path = "../frame-meta" }
+chart-market-store = { path = "../market-store" }
+chart-market-cache = { path = "../market-cache" }
+chart-market-universe = { path = "../market-universe" }
+chart-json-compat = { path = "../json-compat" }
+rusqlite = { version = "=0.32.1", features = ["bundled"] }
+
+[lib]
+name = "chart_collector"
+
+[[bin]]
+name = "collector-replay"
+path = "src/main.rs"

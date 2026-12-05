@@ -1,0 +1,27 @@
+[package]
+name = "chart-frame-meta"
+version = "0.1.0"
+edition = "2021"
+publish = false
+license = "Apache-2.0"
+description = "Daily price-basis and fresh-frame metadata ported from scripts/time_contract.py"
+
+# Independent workspace: this crate lives under rust/ but must not change or
+# join the existing chart-assistant workspace root.
+[workspace]
+resolver = "2"
+
+[lib]
+name = "chart_frame_meta"
+path = "src/lib.rs"
+
+[dependencies]
+chart-market-calendar = { path = "../market-calendar" }
+chrono = { version = "0.4.45", default-features = false, features = ["std"] }
+serde_json = { version = "=1.0.154", features = ["preserve_order", "arbitrary_precision"] }
+
+[dev-dependencies]
+# Canonical finite JSON serializer shared by the product wire contract; used by
+# the oracle test so byte comparison follows CPython's separators and floats
+# instead of serde_json's compact form.
+chart-json-compat = { path = "../json-compat" }

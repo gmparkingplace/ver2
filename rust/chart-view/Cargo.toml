@@ -1,0 +1,14 @@
+[package]
+name = "chart-view"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Pure Rust view-model library for the chart assistant: frame selection, time presets, observation labels, marker layout, and chart interaction state transitions."
+
+[lib]
+name = "chart_view"
+path = "src/lib.rs"
+
+[dependencies]
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"

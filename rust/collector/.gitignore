@@ -1,0 +1,2 @@
+# 검증 실행마다 만드는 명시적 임시 DB와 진단 로그
+/verification/runs/

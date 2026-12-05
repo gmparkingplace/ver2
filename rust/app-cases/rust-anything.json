@@ -1,0 +1,15 @@
+{
+  "schema": "rust-anything/app-cases@1",
+  "name": "offline_server",
+  "run": [
+    "python3",
+    "-I",
+    "-S",
+    "-B",
+    "offline_server.py",
+    "--port",
+    "{port}"
+  ],
+  "timeout_secs": 30,
+  "http": {}
+}

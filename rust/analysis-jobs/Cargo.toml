@@ -1,0 +1,22 @@
+[package]
+name = "chart-analysis-jobs"
+version = "0.1.0"
+edition = "2021"
+description = "Rust port of scripts/analysis_jobs.py: in-memory asynchronous lookup jobs and their local HTTP boundary"
+publish = false
+
+# 루트 작업공간을 수정하지 않는 독립 크레이트다.
+[workspace]
+
+[lib]
+name = "chart_analysis_jobs"
+path = "src/lib.rs"
+
+[dependencies]
+base64 = "=0.22.1"
+chart-market-universe = { path = "../market-universe" }
+chart-offline-server = { path = "../offline-server" }
+chrono = { version = "=0.4.45", default-features = false, features = ["std"] }
+getrandom = "=0.4.3"
+serde_json = { version = "=1.0.154", features = ["preserve_order", "float_roundtrip", "arbitrary_precision"] }
+subtle = "=2.6.1"

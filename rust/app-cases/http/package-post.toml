@@ -1,0 +1,16 @@
+[request]
+method = "POST"
+path = "/api/package"
+body = "{}"
+
+[request.headers]
+Content-Type = "application/json"
+
+[response]
+status = 404
+
+[response.headers]
+content-type = "text/html;charset=utf-8"
+referrer-policy = "no-referrer"
+x-content-type-options = "nosniff"
+x-frame-options = "DENY"

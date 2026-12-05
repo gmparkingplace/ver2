@@ -1,0 +1,15 @@
+[package]
+name = "chart-request-scheduler"
+version = "0.1.0"
+edition = "2021"
+description = "Rust port of scripts/request_scheduler.py single-flight bounded provider queues"
+
+[workspace]
+
+[lib]
+name = "chart_request_scheduler"
+path = "src/lib.rs"
+
+[dependencies]
+serde_json = { version = "1", features = ["preserve_order"] }
+indexmap = "=2.14.2"

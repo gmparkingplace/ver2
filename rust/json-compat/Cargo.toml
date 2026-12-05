@@ -1,0 +1,9 @@
+[package]
+name = "chart-json-compat"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+ryu = "=1.0.23"
+serde_json = { version = "=1.0.154", features = ["preserve_order", "arbitrary_precision"] }

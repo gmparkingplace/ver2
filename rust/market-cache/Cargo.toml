@@ -1,0 +1,16 @@
+[package]
+name = "chart-market-cache"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[dependencies]
+chart-market-store = { path = "../market-store" }
+chart-request-scheduler = { path = "../request-scheduler" }
+serde_json = { version = "1.0.154", features = ["preserve_order", "float_roundtrip", "arbitrary_precision"] }
+
+[dev-dependencies]
+chart-json-compat = { path = "../json-compat" }
+rusqlite = { version = "=0.32.1", features = ["bundled"] }

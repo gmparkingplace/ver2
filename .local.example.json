@@ -1,0 +1,10 @@
+{
+  "tossCredentialsFile": "",
+  "marketProvider": "yfinance",
+  "h4Provider": "yfinance",
+  "sharedMarketCache": true,
+  "horizontalPatterns": true,
+  "flagPatterns": true,
+  "serverMonitor": true,
+  "trianglePatterns": true
+}

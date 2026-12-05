@@ -1,0 +1,16 @@
+[request]
+method = "PUT"
+path = "/api/control/tabs"
+body = ""
+
+[request.headers]
+X-Chart-Control = "1"
+
+[response]
+status = 501
+
+[response.headers]
+content-type = "text/html;charset=utf-8"
+referrer-policy = "no-referrer"
+x-content-type-options = "nosniff"
+x-frame-options = "DENY"

@@ -1,0 +1,27 @@
+[package]
+name = "chart-market-response"
+version = "0.1.0"
+edition = "2021"
+publish = false
+license = "Apache-2.0"
+description = "Request assembly ported from scripts/serve_dashboard.py _with_meta (lines 294-312)"
+
+# Independent workspace: lives under rust/ but must not join or change the
+# existing chart-assistant workspace root or its Cargo.lock.
+[workspace]
+resolver = "2"
+
+[lib]
+name = "chart_market_response"
+path = "src/lib.rs"
+
+[dependencies]
+chart-market-calendar = { path = "../market-calendar" }
+chart-frame-meta = { path = "../frame-meta" }
+chrono = { version = "0.4.45", default-features = false, features = ["std"] }
+serde_json = { version = "=1.0.154", features = ["preserve_order", "arbitrary_precision"] }
+
+[dev-dependencies]
+# Canonical finite JSON serializer used by the product wire contract; the
+# oracle test compares CPython's json.dumps separators and float text.
+chart-json-compat = { path = "../json-compat" }

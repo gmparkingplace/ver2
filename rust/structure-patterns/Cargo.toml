@@ -1,0 +1,16 @@
+[package]
+name = "chart-structure-patterns"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[dependencies]
+serde_json = { version = "=1.0.154", features = ["preserve_order", "float_roundtrip", "arbitrary_precision"] }
+chart-pattern-engine = { path = "../pattern-engine" }
+chart-pattern-profiles = { path = "../pattern-profiles" }
+chart-market-store = { path = "../market-store" }
+
+[dev-dependencies]
+chart-json-compat = { path = "../json-compat" }

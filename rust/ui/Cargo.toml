@@ -1,0 +1,72 @@
+[package]
+name = "chart-ui"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "차트 보조기 화면(페이지 셸·패널·차트 연결)을 Rust에서 WebAssembly로 옮긴다."
+
+[lib]
+name = "chart_ui"
+crate-type = ["cdylib", "rlib"]
+
+[workspace]
+
+[features]
+default = []
+wasm = [
+  "dep:chart-renderer",
+  "dep:wasm-bindgen",
+  "dep:js-sys",
+  "dep:web-sys",
+  "chart-renderer/wasm",
+]
+
+[dev-dependencies]
+chrono = { version = "=0.4.45", default-features = false, features = ["std", "clock"] }
+# 네이티브 전용(고정 자료 생성·교차 검산). low-entry는 rusqlite(bundled) 의존이라
+# wasm에 넣지 않고, 고정 자료에 그 검증된 패널 출력을 미리 담는다.
+chart-low-entry = { path = "../low-entry" }
+chart-calc-core = { path = "../calc-core" }
+
+[dependencies]
+chart-renderer = { path = "../renderer", default-features = false, optional = true }
+chart-entry-core = { path = "../core" }
+# volume-profile.js 이식(97/97 원본 대조). wasm에서 직접 호출한다.
+chart-volume-profile = { path = "../volume-profile" }
+chart-observation-core = { path = "../observation" }
+serde_json = "=1.0.154"
+wasm-bindgen = { version = "=0.2.130", optional = true }
+js-sys = { version = "=0.3.107", optional = true }
+web-sys = { version = "=0.3.107", optional = true, features = [
+  "CanvasGradient",
+  "CanvasRenderingContext2d",
+  "CssStyleDeclaration",
+  "Crypto",
+  "Document",
+  "DomRect",
+  "HtmlDetailsElement",
+  "Element",
+  "Event",
+  "EventSource",
+  "Headers",
+  "EventTarget",
+  "HtmlCanvasElement",
+  "HtmlElement",
+  "HtmlInputElement",
+  "HtmlSelectElement",
+  "HtmlDialogElement",
+  "KeyboardEvent",
+  "Location",
+  "console",
+  "MessageEvent",
+  "MouseEvent",
+  "Node",
+  "NodeList",
+  "Request",
+  "RequestInit",
+  "Response",
+  "Storage",
+  "Text",
+  "WheelEvent",
+  "Window",
+] }

@@ -1,0 +1,19 @@
+[package]
+name = "chart-low-entry"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+serde_json = { version = "1.0.154", features = ["preserve_order", "float_roundtrip"] }
+chrono = { version = "0.4.45", default-features = false, features = ["std"] }
+chart-js-json = { path = "../js-json" }
+rusqlite = { version = "0.32.1", features = ["bundled"] }
+chart-entry-core = { path = "../core" }
+
+[lib]
+name = "chart_low_entry"
+
+[[bin]]
+name = "chart-low-entry"
+path = "src/main.rs"

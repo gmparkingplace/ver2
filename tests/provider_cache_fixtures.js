@@ -1,0 +1,12 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
+const html=fs.readFileSync(path.join(__dirname,'../results/dashboard/chart-first.html'),'utf8');
+const saved=new Map([['cf_h4_NVDA',JSON.stringify({data:{source:'toss'}})]]);
+const ctx={S:{intraProvider:'yfinance'},Date,localStorage:{getItem:k=>saved.get(k)||null,setItem:(k,v)=>saved.set(k,v)}};
+vm.createContext(ctx);vm.runInContext(html.slice(html.indexOf('function h4CacheGet('),html.indexOf('/* Only H4')),ctx);
+assert.equal(ctx.h4CacheGet('NVDA'),null,'과거 비분리 토스 캐시 사용 금지');
+ctx.h4CacheSet('NVDA',{source:'toss',candles:[1]});assert.equal(ctx.h4CacheGet('NVDA'),null,'Yahoo 키에 토스 봉 저장 금지');
+ctx.h4CacheSet('NVDA',{source:'yfinance',candles:[2]});assert.equal(ctx.h4CacheGet('NVDA').data.source,'yfinance');
+ctx.S.intraProvider='auto';assert.equal(ctx.h4CacheGet('NVDA'),null);ctx.h4CacheSet('NVDA',{source:'toss',candles:[3]});
+assert.equal(ctx.h4CacheGet('NVDA').data.source,'toss');ctx.S.intraProvider='yfinance';assert.equal(ctx.h4CacheGet('NVDA').data.candles[0],2,'공급처별 저장 분리');
+console.log('Yahoo 과거 봉과 토스 봉 브라우저 저장 분리 검사 통과');

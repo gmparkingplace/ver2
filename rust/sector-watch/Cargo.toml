@@ -1,0 +1,27 @@
+[workspace]
+members = ["."]
+resolver = "2"
+
+[package]
+name = "chart-sector-watch"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+chart-json-compat = { path = "../json-compat" }
+chart-market-calendar = { path = "../market-calendar" }
+chart-market-store = { path = "../market-store" }
+chart-service-policy = { path = "../service-policy" }
+chart-sector-catalog = { path = "../sector-catalog" }
+chart-offline-server = { path = "../offline-server" }
+chrono = "=0.4.45"
+serde = "=1.0.229"
+serde_json = { version = "=1.0.154", features = ["preserve_order", "float_roundtrip", "arbitrary_precision"] }
+
+[dev-dependencies]
+sha2 = "=0.10.9"
+
+[[example]]
+name = "replay"
+path = "verification/replay.rs"

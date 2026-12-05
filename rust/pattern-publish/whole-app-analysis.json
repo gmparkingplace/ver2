@@ -1,0 +1,4826 @@
+{
+  "schema": "rust-anything/analyze@1",
+  "language": "python",
+  "summary": {
+    "packages": 1,
+    "source_files": 183,
+    "test_files": 94,
+    "ui_files": 0,
+    "loc": 31479,
+    "units": 31,
+    "ready": 21,
+    "caution": 5,
+    "blocked": 5,
+    "keep": 0,
+    "parse_errors": 0
+  },
+  "packages": [
+    {
+      "name": "root",
+      "dir": "",
+      "order": 1,
+      "runtime": "portable",
+      "workspace_deps": [],
+      "test_files": 94,
+      "units": [
+        "desktop.py",
+        "desktop_qt.py",
+        "lab/",
+        "lab/accounting/",
+        "lab/api/",
+        "lab/compare/",
+        "lab/engine/",
+        "lab/execution/",
+        "lab/ledger/",
+        "lab/research/",
+        "prototype/fixture/",
+        "run.py",
+        "rust/analysis-jobs/verification/",
+        "rust/low-entry/verification/",
+        "rust/low-entry/verification/isolated/skills/chart-assistant/scripts/",
+        "rust/market-cache/oracle/",
+        "rust/market-calendar/tools/",
+        "rust/pattern-engine/oracle/",
+        "rust/request-scheduler/verification/",
+        "rust/screener-data/oracle/",
+        "rust/sector-explorer/verification/",
+        "rust/verification/offline-http/",
+        "rust/verification/pattern-api/",
+        "rust/verification/screener-http/",
+        "rust/verification/tab-flow/",
+        "rust/volume-profile/oracle/",
+        "scripts/",
+        "scripts/ai_research/",
+        "skills/chart-assistant/scripts/",
+        "skills/toss-api-skill/scripts/",
+        "tools/"
+      ]
+    }
+  ],
+  "units": [
+    {
+      "id": "desktop.py",
+      "package": "root",
+      "files": [
+        "desktop.py"
+      ],
+      "loc": 260,
+      "wave": 1,
+      "readiness": 73,
+      "status": "ready",
+      "bridge": "pyo3",
+      "platforms": [],
+      "risks": [
+        {
+          "risk": "string-offsets",
+          "severity": "high",
+          "count": 1,
+          "samples": [
+            "desktop.py:64"
+          ]
+        },
+        {
+          "risk": "dynamic-typing",
+          "severity": "medium",
+          "count": 11,
+          "samples": [
+            "desktop.py:29",
+            "desktop.py:42",
+            "desktop.py:59"
+          ]
+        },
+        {
+          "risk": "concurrency",
+          "severity": "medium",
+          "count": 1,
+          "samples": [
+            "desktop.py:251"
+          ]
+        },
+        {
+          "risk": "exceptions",
+          "severity": "low",
+          "count": 16,
+          "samples": [
+            "desktop.py:32",
+            "desktop.py:47",
+            "desktop.py:62"
+          ]
+        }
+      ],
+      "internal_deps": [
+        "run.py"
+      ],
+      "workspace_deps": [],
+      "external_deps": [
+        "monitor-service",
+        "webview"
+      ],
+      "direct_tests": 0,
+      "fan_in": 0,
+      "density": 3.5,
+      "priority": 61,
+      "exports": 13,
+      "bridgeable": 12,
+      "notes": [
+        "2 PyPI dependencies not in the crate table: check them by hand."
+      ]
+    },
+    {
+      "id": "desktop_qt.py",
+      "package": "root",
+      "files": [
+        "desktop_qt.py"
+      ],
+      "loc": 565,
+      "wave": 1,
+      "readiness": 51,
+      "status": "ready",
+      "bridge": "pyo3",
+      "platforms": [],
+      "risks": [
+        {
+          "risk": "string-offsets",
+          "severity": "high",
+          "count": 2,
+          "samples": [
+            "desktop_qt.py:61",
+            "desktop_qt.py:600"
+          ]
+        },
+        {
+          "risk": "dynamic-typing",
+          "severity": "medium",
+          "count": 17,
+          "samples": [
+            "desktop_qt.py:35",
+            "desktop_qt.py:55",
+            "desktop_qt.py:84"
+          ]
+        },
+        {
+          "risk": "class-inheritance",
+          "severity": "medium",
+          "count": 3,
+          "samples": [
+            "desktop_qt.py:215",
+            "desktop_qt.py:218",
+            "desktop_qt.py:251"
+          ]
+        },
+        {
+          "risk": "concurrency",
+          "severity": "medium",
+          "count": 2,
+          "samples": [
+            "desktop_qt.py:158",
+            "desktop_qt.py:391"
+          ]
+        },
+        {
+          "risk": "exceptions",
+          "severity": "low",
+          "count": 27,
+          "samples": [
+            "desktop_qt.py:38",
+            "desktop_qt.py:44",
+            "desktop_qt.py:59"
+          ]
+        },
+        {
+          "risk": "number-semantics",
+          "severity": "low",
+          "count": 1,
+          "samples": [
+            "desktop_qt.py:240"
+          ]
+        }
+      ],
+      "internal_deps": [
+        "run.py"
+      ],
+      "workspace_deps": [],
+      "external_deps": [
+        "monitor-service",
+        "pyside6",
+        "research-supervisor"
+      ],
+      "direct_tests": 0,
+      "fan_in": 0,
+      "density": 1.2,
+      "priority": 45,
+      "exports": 14,
+      "bridgeable": 12,
+      "notes": [
+        "3 PyPI dependencies not in the crate table: check them by hand."
+      ]
+    },
+    {
+      "id": "lab/",
+      "package": "root",
+      "files": [
+        "lab/__init__.py",
+        "lab/compat.py"
+      ],
+      "loc": 72,
+      "wave": 2,
+      "readiness": 98,
+      "status": "ready",
+      "bridge": "pyo3",
+      "platforms": [],
+      "risks": [
+        {
+          "risk": "string-offsets",
+          "severity": "high",
+          "count": 1,
+          "samples": [
+            "lab/compat.py:70"
+          ]
+        },
+        {
+          "risk": "unordered-iteration",
+          "severity": "high",
+          "count": 1,
+          "samples": [
+            "lab/compat.py:62"
+          ]
+        },
+        {
+          "risk": "exceptions",
+          "severity": "low",
+          "count": 1,
+          "samples": [
+            "lab/compat.py:70"
+          ]
+        }
+      ],
+      "internal_deps": [
+        "lab/compare/"
+      ],
+      "workspace_deps": [],
+      "external_deps": [],
+      "direct_tests": 1,
+      "fan_in": 1,
+      "density": 12.5,
+      "priority": 98,
+      "exports": 5,
+      "bridgeable": 5,
+      "notes": [
+        "1 test files import it directly."
+      ]
+    },
+    {
+      "id": "lab/accounting/",
+      "package": "root",
+      "files": [
+        "lab/accounting/__init__.py",
+        "lab/accounting/fees.py",
+        "lab/accounting/lots.py",
+        "lab/accounting/position.py"
+      ],
+      "loc": 421,
+      "wave": 0,
+      "readiness": 91,
+      "status": "caution",
+      "bridge": "pyo3",
+      "platforms": [],
+      "risks": [
+        {
+          "risk": "reflection",
+          "severity": "medium",
+          "count": 4,
+          "samples": [
+            "lab/accounting/fees.py:411",
+            "lab/accounting/lots.py:81",
+            "lab/accounting/lots.py:81"
+          ]
+        },
+        {
+          "risk": "exceptions",
+          "severity": "low",
+          "count": 3,
+          "samples": [
+            "lab/accounting/lots.py:29",
+            "lab/accounting/lots.py:45",
+            "lab/accounting/position.py:239"
+          ]
+        },
+        {
+          "risk": "number-semantics",
+          "severity": "low",
+          "count": 1,
+          "samples": [
+            "lab/accounting/position.py:147"
+          ]
+        }
+      ],
+      "internal_deps": [],
+      "workspace_deps": [],
+      "external_deps": [],
+      "direct_tests": 1,
+      "fan_in": 1,
+      "density": 1.9,
+      "priority": 74,
+      "exports": 7,
+      "bridgeable": 0,
+      "notes": [
+        "Every export is JS-shaped (functions, plugin objects, iterators): porting the logic means adding a data-only function, an API change.",
+        "Leaf: imports no other unit.",
+        "1 test files import it directly."
+      ]
+    },
+    {
+      "id": "lab/api/",
+      "package": "root",
+      "files": [
+        "lab/api/__init__.py",
+        "lab/api/export.py",
+        "lab/api/finalize.py"
+      ],
+      "loc": 289,
+      "wave": 2,
+      "readiness": 77,
+      "status": "ready",
+      "bridge": "pyo3",
+      "platforms": [],
+      "risks": [
+        {
+          "risk": "unordered-iteration",
+          "severity": "high",
+          "count": 18,
+          "samples": [
+            "lab/api/export.py:41",
+            "lab/api/export.py:41",
+            "lab/api/export.py:43"
+          ]
+        },
+        {
+          "risk": "dynamic-typing",
+          "severity": "medium",
+          "count": 3,
+          "samples": [
+            "lab/api/export.py:71",
+            "lab/api/export.py:74",
+            "lab/api/export.py:78"
+          ]
+        },
+        {
+          "risk": "exceptions",
+          "severity": "low",
+          "count": 5,
+          "samples": [
+            "lab/api/finalize.py:46",
+            "lab/api/finalize.py:61",
+            "lab/api/finalize.py:86"
+          ]
+        },
+        {
+          "risk": "number-semantics",
+          "severity": "low",
+          "count": 1,
+          "samples": [
+            "lab/api/export.py:43"
+          ]
+        }
+      ],
+      "internal_deps": [
+        "lab/compare/",
+        "lab/execution/",
+        "lab/ledger/"
+      ],
+      "workspace_deps": [],
+      "external_deps": [],
+      "direct_tests": 1,
+      "fan_in": 1,
+      "density": 5.2,
+      "priority": 74,
+      "exports": 10,
+      "bridgeable": 10,
+      "notes": [
+        "1 test files import it directly."
+      ]
+    },
+    {
+      "id": "lab/compare/",
+      "package": "root",
+      "files": [
+        "lab/compare/__init__.py",
+        "lab/compare/performance.py",
+        "lab/compare/scenario.py"
+      ],
+      "loc": 302,
+      "wave": 1,
+      "readiness": 76,
+      "status": "ready",
+      "bridge": "pyo3",
+      "platforms": [],
+      "risks": [
+        {
+          "risk": "string-offsets",
+          "severity": "high",
+          "count": 6,
+          "samples": [
+            "lab/compare/performance.py:86",
+            "lab/compare/performance.py:86",
+            "lab/compare/performance.py:87"
+          ]
+        },
+        {
+          "risk": "unordered-iteration",
+          "severity": "high",
+          "count": 1,
+          "samples": [
+            "lab/compare/scenario.py:122"
+          ]
+        },
+        {
+          "risk": "division-semantics",
+          "severity": "medium",
+          "count": 1,
+          "samples": [
+            "lab/compare/performance.py:81"
+          ]
+        },
+        {
+          "risk": "exceptions",
+          "severity": "low",
+          "count": 7,
+          "samples": [
+            "lab/compare/performance.py:70",
+            "lab/compare/performance.py:74",
+            "lab/compare/scenario.py:86"
+          ]
+        }
+      ],
+      "internal_deps": [
+        "lab/accounting/"
+      ],
+      "workspace_deps": [],
+      "external_deps": [],
+      "direct_tests": 4,
+      "fan_in": 4,
+      "density": 5.3,
+      "priority": 74,
+      "exports": 10,
+      "bridgeable": 7,
+      "notes": [
+        "4 test files import it directly."
+      ]
+    },
+    {
+      "id": "lab/engine/",
+      "package": "root",
+      "files": [
+        "lab/engine/__init__.py",
+        "lab/engine/adjustments.py"
+      ],
+      "loc": 371,
+      "wave": 0,
+      "readiness": 77,
+      "status": "ready",
+      "bridge": "pyo3",
+      "platforms": [],
+      "risks": [
+        {
+          "risk": "unordered-iteration",
+          "severity": "high",
+          "count": 4,
+          "samples": [
+            "lab/engine/adjustments.py:53",
+            "lab/engine/adjustments.py:53",
+            "lab/engine/adjustments.py:54"
+          ]
+        },
+        {
+          "risk": "string-offsets",
+          "severity": "high",
+          "count": 1,
+          "samples": [
+            "lab/engine/adjustments.py:395"
+          ]
+        },
+        {
+          "risk": "integer-semantics",
+          "severity": "medium",
+          "count": 4,
+          "samples": [
+            "lab/engine/adjustments.py:320",
+            "lab/engine/adjustments.py:414",
+            "lab/engine/adjustments.py:423"
+          ]
+        },
+        {
+          "risk": "dynamic-typing",
+          "severity": "medium",
+          "count": 2,
+          "samples": [
+            "lab/engine/adjustments.py:384",
+            "lab/engine/adjustments.py:385"
+          ]
+        },
+        {
+          "risk": "exceptions",
+          "severity": "low",
+          "count": 6,
+          "samples": [
+            "lab/engine/adjustments.py:58",
+            "lab/engine/adjustments.py:63",
+            "lab/engine/adjustments.py:119"
+          ]
+        }
+      ],
+      "internal_deps": [],
+      "workspace_deps": [],
+      "external_deps": [
+        "numpy",
+        "pandas"
+      ],
+      "direct_tests": 1,
+      "fan_in": 0,
+      "density": 4.6,
+      "priority": 73,
+      "exports": 5,
+      "bridgeable": 4,
+      "notes": [
+        "Leaf: imports no other unit.",
+        "1 test files import it directly."
+      ]
+    },
+    {
+      "id": "lab/execution/",
+      "package": "root",
+      "files": [
+        "lab/execution/__init__.py",
+        "lab/execution/run_paths.py",
+        "lab/execution/snapshot.py"
+      ],
+      "loc": 194,
+      "wave": 0,
+      "readiness": 87,
+      "status": "ready",
+      "bridge": "pyo3",
+      "platforms": [],
+      "risks": [
+        {
+          "risk": "string-offsets",
+          "severity": "high",
+          "count": 2,
+          "samples": [
+            "lab/execution/snapshot.py:67",
+            "lab/execution/snapshot.py:67"
+          ]
+        },
+        {
+          "risk": "unordered-iteration",
+          "severity": "high",
+          "count": 2,
+          "samples": [
+            "lab/execution/snapshot.py:52",
+            "lab/execution/snapshot.py:57"
+          ]
+        },
+        {
+          "risk": "exceptions",
+          "severity": "low",
+          "count": 9,
+          "samples": [
+            "lab/execution/run_paths.py:51",
+            "lab/execution/run_paths.py:102",
+            "lab/execution/run_paths.py:107"
+          ]
+        },
+        {
+          "risk": "number-semantics",
+          "severity": "low",
+          "count": 2,
+          "samples": [
+            "lab/execution/run_paths.py:42",
+            "lab/execution/snapshot.py:76"
+          ]
+        }
+      ],
+      "internal_deps": [],
+      "workspace_deps": [],
+      "external_deps": [],
+      "direct_tests": 1,
+      "fan_in": 1,
+      "density": 4.6,
+      "priority": 78,
+      "exports": 9,
+      "bridgeable": 8,
+      "notes": [
+        "Leaf: imports no other unit.",
+        "1 test files import it directly."
+      ]
+    },
+    {
+      "id": "lab/ledger/",
+      "package": "root",
+      "files": [
+        "lab/ledger/__init__.py",
+        "lab/ledger/event.py",
+        "lab/ledger/manifest.py"
+      ],
+      "loc": 772,
+      "wave": 0,
+      "readiness": 49,
+      "status": "blocked",
+      "bridge": "pyo3",
+      "platforms": [],
+      "risks": [
+        {
+          "risk": "unordered-iteration",
+          "severity": "high",
+          "count": 5,
+          "samples": [
+            "lab/ledger/event.py:283",
+            "lab/ledger/event.py:284",
+            "lab/ledger/manifest.py:361"
+          ]
+        },
+        {
+          "risk": "string-offsets",
+          "severity": "high",
+          "count": 1,
+          "samples": [
+            "lab/ledger/manifest.py:174"
+          ]
+        },
+        {
+          "risk": "dynamic-code",
+          "severity": "high",
+          "count": 1,
+          "samples": [
+            "lab/ledger/manifest.py:150"
+          ]
+        },
+        {
+          "risk": "dynamic-typing",
+          "severity": "medium",
+          "count": 10,
+          "samples": [
+            "lab/ledger/event.py:41",
+            "lab/ledger/event.py:43",
+            "lab/ledger/event.py:45"
+          ]
+        },
+        {
+          "risk": "generators",
+          "severity": "medium",
+          "count": 4,
+          "samples": [
+            "lab/ledger/event.py:336",
+            "lab/ledger/event.py:336",
+            "lab/ledger/event.py:339"
+          ]
+        },
+        {
+          "risk": "class-inheritance",
+          "severity": "medium",
+          "count": 2,
+          "samples": [
+            "lab/ledger/event.py:86",
+            "lab/ledger/event.py:157"
+          ]
+        },
+        {
+          "risk": "number-semantics",
+          "severity": "low",
+          "count": 13,
+          "samples": [
+            "lab/ledger/event.py:223",
+            "lab/ledger/event.py:224",
+            "lab/ledger/event.py:230"
+          ]
+        },
+        {
+          "risk": "exceptions",
+          "severity": "low",
+          "count": 7,
+          "samples": [
+            "lab/ledger/event.py:328",
+            "lab/ledger/manifest.py:112",
+            "lab/ledger/manifest.py:149"
+          ]
+        }
+      ],
+      "internal_deps": [],
+      "workspace_deps": [],
+      "external_deps": [
+        "numpy"
+      ],
+      "direct_tests": 3,
+      "fan_in": 2,
+      "density": 4.9,
+      "priority": 54,
+      "exports": 0,
+      "bridgeable": 0,
+      "notes": [
+        "Uses dynamic code (eval, new Function or computed imports).",
+        "Leaf: imports no other unit.",
+        "3 test files import it directly."
+      ]
+    },
+    {
+      "id": "lab/research/",
+      "package": "root",
+      "files": [
+        "lab/research/__init__.py",
+        "lab/research/phases.py"
+      ],
+      "loc": 171,
+      "wave": 2,
+      "readiness": 89,
+      "status": "ready",
+      "bridge": "pyo3",
+      "platforms": [],
+      "risks": [
+        {
+          "risk": "string-offsets",
+          "severity": "high",
+          "count": 6,
+          "samples": [
+            "lab/research/phases.py:101",
+            "lab/research/phases.py:101",
+            "lab/research/phases.py:102"
+          ]
+        },
+        {
+          "risk": "generators",
+          "severity": "medium",
+          "count": 2,
+          "samples": [
+            "lab/research/phases.py:181",
+            "lab/research/phases.py:181"
+          ]
+        },
+        {
+          "risk": "exceptions",
+          "severity": "low",
+          "count": 6,
+          "samples": [
+            "lab/research/phases.py:58",
+            "lab/research/phases.py:62",
+            "lab/research/phases.py:64"
+          ]
+        }
+      ],
+      "internal_deps": [
+        "lab/compare/",
+        "lab/ledger/"
+      ],
+      "workspace_deps": [],
+      "external_deps": [],
+      "direct_tests": 2,
+      "fan_in": 0,
+      "density": 8.2,
+      "priority": 86,
+      "exports": 7,
+      "bridgeable": 5,
+      "notes": [
+        "2 test files import it directly."
+      ]
+    },
+    {
+      "id": "prototype/fixture/",
+      "package": "root",
+      "files": [
+        "prototype/fixture/golden.py"
+      ],
+      "loc": 68,
+      "wave": 0,
+      "readiness": 89,
+      "status": "ready",
+      "bridge": "pyo3",
+      "platforms": [],
+      "risks": [
+        {
+          "risk": "dynamic-typing",
+          "severity": "medium",
+          "count": 3,
+          "samples": [
+            "prototype/fixture/golden.py:22",
+            "prototype/fixture/golden.py:27",
+            "prototype/fixture/golden.py:42"
+          ]
+        },
+        {
+          "risk": "exceptions",
+          "severity": "low",
+          "count": 1,
+          "samples": [
+            "prototype/fixture/golden.py:28"
+          ]
+        }
+      ],
+      "internal_deps": [],
+      "workspace_deps": [],
+      "external_deps": [
+        "indicators",
+        "kr-p5",
+        "pandas"
+      ],
+      "direct_tests": 0,
+      "fan_in": 0,
+      "density": 14.7,
+      "priority": 86,
+      "exports": 3,
+      "bridgeable": 2,
+      "notes": [
+        "2 PyPI dependencies not in the crate table: check them by hand.",
+        "Leaf: imports no other unit."
+      ]
+    },
+    {
+      "id": "run.py",
+      "package": "root",
+      "files": [
+        "run.py"
+      ],
+      "loc": 137,
+      "wave": 0,
+      "readiness": 67,
+      "status": "ready",
+      "bridge": "pyo3",
+      "platforms": [],
+      "risks": [
+        {
+          "risk": "string-offsets",
+          "severity": "high",
+          "count": 1,
+          "samples": [
+            "run.py:107"
+          ]
+        },
+        {
+          "risk": "dynamic-typing",
+          "severity": "medium",
+          "count": 5,
+          "samples": [
+            "run.py:18",
+            "run.py:39",
+            "run.py:57"
+          ]
+        },
+        {
+          "risk": "class-inheritance",
+          "severity": "medium",
+          "count": 2,
+          "samples": [
+            "run.py:46",
+            "run.py:54"
+          ]
+        },
+        {
+          "risk": "concurrency",
+          "severity": "medium",
+          "count": 1,
+          "samples": [
+            "run.py:122"
+          ]
+        },
+        {
+          "risk": "exceptions",
+          "severity": "low",
+          "count": 5,
+          "samples": [
+            "run.py:21",
+            "run.py:65",
+            "run.py:112"
+          ]
+        }
+      ],
+      "internal_deps": [],
+      "workspace_deps": [],
+      "external_deps": [
+        "chart-control",
+        "local-http",
+        "monitor-service",
+        "research-supervisor",
+        "serve-dashboard"
+      ],
+      "direct_tests": 1,
+      "fan_in": 2,
+      "density": 1.5,
+      "priority": 61,
+      "exports": 4,
+      "bridgeable": 3,
+      "notes": [
+        "5 PyPI dependencies not in the crate table: check them by hand.",
+        "Leaf: imports no other unit.",
+        "1 test files import it directly."
+      ]
+    },
+    {
+      "id": "rust/analysis-jobs/verification/",
+      "package": "root",
+      "files": [
+        "rust/analysis-jobs/verification/record.py"
+      ],
+      "loc": 449,
+      "wave": 0,
+      "readiness": 68,
+      "status": "ready",
+      "bridge": "pyo3",
+      "platforms": [],
+      "risks": [
+        {
+          "risk": "dynamic-typing",
+          "severity": "medium",
+          "count": 17,
+          "samples": [
+            "rust/analysis-jobs/verification/record.py:64",
+            "rust/analysis-jobs/verification/record.py:82",
+            "rust/analysis-jobs/verification/record.py:88"
+          ]
+        },
+        {
+          "risk": "class-inheritance",
+          "severity": "medium",
+          "count": 1,
+          "samples": [
+            "rust/analysis-jobs/verification/record.py:68"
+          ]
+        },
+        {
+          "risk": "exceptions",
+          "severity": "low",
+          "count": 6,
+          "samples": [
+            "rust/analysis-jobs/verification/record.py:93",
+            "rust/analysis-jobs/verification/record.py:97",
+            "rust/analysis-jobs/verification/record.py:111"
+          ]
+        }
+      ],
+      "internal_deps": [],
+      "workspace_deps": [],
+      "external_deps": [
+        "analysis-jobs",
+        "market-cache",
+        "request-scheduler"
+      ],
+      "direct_tests": 0,
+      "fan_in": 0,
+      "density": 1.3,
+      "priority": 54,
+      "exports": 21,
+      "bridgeable": 15,
+      "notes": [
+        "3 PyPI dependencies not in the crate table: check them by hand.",
+        "Leaf: imports no other unit."
+      ]
+    },
+    {
+      "id": "rust/low-entry/verification/",
+      "package": "root",
+      "files": [
+        "rust/low-entry/verification/cli_record.py",
+        "rust/low-entry/verification/compare.py"
+      ],
+      "loc": 105,
+      "wave": 0,
+      "readiness": 89,
+      "status": "ready",
+      "bridge": "pyo3",
+      "platforms": [],
+      "risks": [
+        {
+          "risk": "string-offsets",
+          "severity": "high",
+          "count": 1,
+          "samples": [
+            "rust/low-entry/verification/compare.py:37"
+          ]
+        },
+        {
+          "risk": "dynamic-typing",
+          "severity": "medium",
+          "count": 9,
+          "samples": [
+            "rust/low-entry/verification/compare.py:16",
+            "rust/low-entry/verification/compare.py:17",
+            "rust/low-entry/verification/compare.py:17"
+          ]
+        },
+        {
+          "risk": "exceptions",
+          "severity": "low",
+          "count": 2,
+          "samples": [
+            "rust/low-entry/verification/compare.py:13",
+            "rust/low-entry/verification/compare.py:38"
+          ]
+        }
+      ],
+      "internal_deps": [],
+      "workspace_deps": [],
+      "external_deps": [],
+      "direct_tests": 0,
+      "fan_in": 0,
+      "density": 21.9,
+      "priority": 87,
+      "exports": 1,
+      "bridgeable": 1,
+      "notes": [
+        "Leaf: imports no other unit."
+      ]
+    },
+    {
+      "id": "rust/low-entry/verification/isolated/skills/chart-assistant/scripts/",
+      "package": "root",
+      "files": [
+        "rust/low-entry/verification/isolated/skills/chart-assistant/scripts/chartctl.py"
+      ],
+      "loc": 163,
+      "wave": 0,
+      "readiness": 80,
+      "status": "ready",
+      "bridge": "pyo3",
+      "platforms": [],
+      "risks": [
+        {
+          "risk": "string-offsets",
+          "severity": "high",
+          "count": 4,
+          "samples": [
+            "rust/low-entry/verification/isolated/skills/chart-assistant/scripts/chartctl.py:19",
+            "rust/low-entry/verification/isolated/skills/chart-assistant/scripts/chartctl.py:71",
+            "rust/low-entry/verification/isolated/skills/chart-assistant/scripts/chartctl.py:73"
+          ]
+        },
+        {
+          "risk": "dynamic-typing",
+          "severity": "medium",
+          "count": 8,
+          "samples": [
+            "rust/low-entry/verification/isolated/skills/chart-assistant/scripts/chartctl.py:10",
+            "rust/low-entry/verification/isolated/skills/chart-assistant/scripts/chartctl.py:18",
+            "rust/low-entry/verification/isolated/skills/chart-assistant/scripts/chartctl.py:20"
+          ]
+        },
+        {
+          "risk": "exceptions",
+          "severity": "low",
+          "count": 25,
+          "samples": [
+            "rust/low-entry/verification/isolated/skills/chart-assistant/scripts/chartctl.py:11",
+            "rust/low-entry/verification/isolated/skills/chart-assistant/scripts/chartctl.py:15",
+            "rust/low-entry/verification/isolated/skills/chart-assistant/scripts/chartctl.py:17"
+          ]
+        }
+      ],
+      "internal_deps": [],
+      "workspace_deps": [],
+      "external_deps": [],
+      "direct_tests": 0,
+      "fan_in": 0,
+      "density": 6.1,
+      "priority": 70,
+      "exports": 3,
+      "bridgeable": 2,
+      "notes": [
+        "Leaf: imports no other unit."
+      ]
+    },
+    {
+      "id": "rust/market-cache/oracle/",
+      "package": "root",
+      "files": [
+        "rust/market-cache/oracle/concurrency.py",
+        "rust/market-cache/oracle/lifecycle.py",
+        "rust/market-cache/oracle/record.py"
+      ],
+      "loc": 254,
+      "wave": 0,
+      "readiness": 71,
+      "status": "ready",
+      "bridge": "pyo3",
+      "platforms": [],
+      "risks": [
+        {
+          "risk": "dynamic-typing",
+          "severity": "medium",
+          "count": 15,
+          "samples": [
+            "rust/market-cache/oracle/concurrency.py:15",
+            "rust/market-cache/oracle/concurrency.py:27",
+            "rust/market-cache/oracle/lifecycle.py:22"
+          ]
+        },
+        {
+          "risk": "class-inheritance",
+          "severity": "medium",
+          "count": 1,
+          "samples": [
+            "rust/market-cache/oracle/lifecycle.py:13"
+          ]
+        },
+        {
+          "risk": "concurrency",
+          "severity": "medium",
+          "count": 1,
+          "samples": [
+            "rust/market-cache/oracle/lifecycle.py:74"
+          ]
+        },
+        {
+          "risk": "exceptions",
+          "severity": "low",
+          "count": 8,
+          "samples": [
+            "rust/market-cache/oracle/concurrency.py:31",
+            "rust/market-cache/oracle/concurrency.py:33",
+            "rust/market-cache/oracle/lifecycle.py:23"
+          ]
+        }
+      ],
+      "internal_deps": [],
+      "workspace_deps": [],
+      "external_deps": [
+        "market-cache",
+        "record",
+        "request-scheduler"
+      ],
+      "direct_tests": 0,
+      "fan_in": 0,
+      "density": 2.4,
+      "priority": 58,
+      "exports": 11,
+      "bridgeable": 4,
+      "notes": [
+        "3 PyPI dependencies not in the crate table: check them by hand.",
+        "Leaf: imports no other unit."
+      ]
+    },
+    {
+      "id": "rust/market-calendar/tools/",
+      "package": "root",
+      "files": [
+        "rust/market-calendar/tools/compare_queries.py",
+        "rust/market-calendar/tools/generate_calendar_data.py",
+        "rust/market-calendar/tools/reference_queries.py",
+        "rust/market-calendar/tools/reference_table.py"
+      ],
+      "loc": 1020,
+      "wave": 0,
+      "readiness": 20,
+      "status": "blocked",
+      "bridge": "pyo3",
+      "platforms": [],
+      "risks": [
+        {
+          "risk": "string-offsets",
+          "severity": "high",
+          "count": 3,
+          "samples": [
+            "rust/market-calendar/tools/compare_queries.py:54",
+            "rust/market-calendar/tools/generate_calendar_data.py:208",
+            "rust/market-calendar/tools/reference_queries.py:160"
+          ]
+        },
+        {
+          "risk": "unordered-iteration",
+          "severity": "high",
+          "count": 2,
+          "samples": [
+            "rust/market-calendar/tools/compare_queries.py:21",
+            "rust/market-calendar/tools/compare_queries.py:21"
+          ]
+        },
+        {
+          "risk": "dynamic-code",
+          "severity": "high",
+          "count": 1,
+          "samples": [
+            "rust/market-calendar/tools/reference_queries.py:580"
+          ]
+        },
+        {
+          "risk": "dynamic-typing",
+          "severity": "medium",
+          "count": 18,
+          "samples": [
+            "rust/market-calendar/tools/compare_queries.py:14",
+            "rust/market-calendar/tools/compare_queries.py:17",
+            "rust/market-calendar/tools/compare_queries.py:17"
+          ]
+        },
+        {
+          "risk": "division-semantics",
+          "severity": "medium",
+          "count": 1,
+          "samples": [
+            "rust/market-calendar/tools/generate_calendar_data.py:184"
+          ]
+        },
+        {
+          "risk": "exceptions",
+          "severity": "low",
+          "count": 18,
+          "samples": [
+            "rust/market-calendar/tools/generate_calendar_data.py:47",
+            "rust/market-calendar/tools/generate_calendar_data.py:60",
+            "rust/market-calendar/tools/generate_calendar_data.py:63"
+          ]
+        },
+        {
+          "risk": "number-semantics",
+          "severity": "low",
+          "count": 4,
+          "samples": [
+            "rust/market-calendar/tools/compare_queries.py:21",
+            "rust/market-calendar/tools/generate_calendar_data.py:49",
+            "rust/market-calendar/tools/generate_calendar_data.py:52"
+          ]
+        }
+      ],
+      "internal_deps": [],
+      "workspace_deps": [],
+      "external_deps": [
+        "exchange-calendars",
+        "numpy",
+        "pandas",
+        "pyluach",
+        "screener-data",
+        "sector-screener",
+        "time-contract",
+        "toss-market"
+      ],
+      "direct_tests": 0,
+      "fan_in": 0,
+      "density": 4.2,
+      "priority": 31,
+      "exports": 0,
+      "bridgeable": 0,
+      "notes": [
+        "Uses dynamic code (eval, new Function or computed imports).",
+        "6 PyPI dependencies not in the crate table: check them by hand.",
+        "Leaf: imports no other unit."
+      ]
+    },
+    {
+      "id": "rust/pattern-engine/oracle/",
+      "package": "root",
+      "files": [
+        "rust/pattern-engine/oracle/record.py"
+      ],
+      "loc": 317,
+      "wave": 0,
+      "readiness": 65,
+      "status": "ready",
+      "bridge": "pyo3",
+      "platforms": [],
+      "risks": [
+        {
+          "risk": "string-offsets",
+          "severity": "high",
+          "count": 4,
+          "samples": [
+            "rust/pattern-engine/oracle/record.py:166",
+            "rust/pattern-engine/oracle/record.py:182",
+            "rust/pattern-engine/oracle/record.py:184"
+          ]
+        },
+        {
+          "risk": "dynamic-typing",
+          "severity": "medium",
+          "count": 8,
+          "samples": [
+            "rust/pattern-engine/oracle/record.py:41",
+            "rust/pattern-engine/oracle/record.py:54",
+            "rust/pattern-engine/oracle/record.py:58"
+          ]
+        },
+        {
+          "risk": "division-semantics",
+          "severity": "medium",
+          "count": 4,
+          "samples": [
+            "rust/pattern-engine/oracle/record.py:233",
+            "rust/pattern-engine/oracle/record.py:233",
+            "rust/pattern-engine/oracle/record.py:295"
+          ]
+        },
+        {
+          "risk": "exceptions",
+          "severity": "low",
+          "count": 4,
+          "samples": [
+            "rust/pattern-engine/oracle/record.py:93",
+            "rust/pattern-engine/oracle/record.py:98",
+            "rust/pattern-engine/oracle/record.py:103"
+          ]
+        }
+      ],
+      "internal_deps": [],
+      "workspace_deps": [],
+      "external_deps": [
+        "horizontal-patterns",
+        "pattern-math"
+      ],
+      "direct_tests": 0,
+      "fan_in": 0,
+      "density": 9.5,
+      "priority": 69,
+      "exports": 11,
+      "bridgeable": 10,
+      "notes": [
+        "2 PyPI dependencies not in the crate table: check them by hand.",
+        "Leaf: imports no other unit."
+      ]
+    },
+    {
+      "id": "rust/request-scheduler/verification/",
+      "package": "root",
+      "files": [
+        "rust/request-scheduler/verification/compare.py",
+        "rust/request-scheduler/verification/oracle.py"
+      ],
+      "loc": 385,
+      "wave": 0,
+      "readiness": 72,
+      "status": "ready",
+      "bridge": "pyo3",
+      "platforms": [],
+      "risks": [
+        {
+          "risk": "unordered-iteration",
+          "severity": "high",
+          "count": 2,
+          "samples": [
+            "rust/request-scheduler/verification/compare.py:34",
+            "rust/request-scheduler/verification/compare.py:34"
+          ]
+        },
+        {
+          "risk": "dynamic-typing",
+          "severity": "medium",
+          "count": 22,
+          "samples": [
+            "rust/request-scheduler/verification/compare.py:11",
+            "rust/request-scheduler/verification/compare.py:12",
+            "rust/request-scheduler/verification/compare.py:23"
+          ]
+        },
+        {
+          "risk": "concurrency",
+          "severity": "medium",
+          "count": 2,
+          "samples": [
+            "rust/request-scheduler/verification/oracle.py:169",
+            "rust/request-scheduler/verification/oracle.py:217"
+          ]
+        },
+        {
+          "risk": "exceptions",
+          "severity": "low",
+          "count": 11,
+          "samples": [
+            "rust/request-scheduler/verification/compare.py:158",
+            "rust/request-scheduler/verification/oracle.py:16",
+            "rust/request-scheduler/verification/oracle.py:77"
+          ]
+        },
+        {
+          "risk": "number-semantics",
+          "severity": "low",
+          "count": 1,
+          "samples": [
+            "rust/request-scheduler/verification/compare.py:34"
+          ]
+        }
+      ],
+      "internal_deps": [],
+      "workspace_deps": [],
+      "external_deps": [],
+      "direct_tests": 0,
+      "fan_in": 0,
+      "density": 2.9,
+      "priority": 59,
+      "exports": 4,
+      "bridgeable": 3,
+      "notes": [
+        "Leaf: imports no other unit."
+      ]
+    },
+    {
+      "id": "rust/screener-data/oracle/",
+      "package": "root",
+      "files": [
+        "rust/screener-data/oracle/race.py",
+        "rust/screener-data/oracle/record.py",
+        "rust/screener-data/oracle/time_formats.py"
+      ],
+      "loc": 189,
+      "wave": 0,
+      "readiness": 81,
+      "status": "ready",
+      "bridge": "pyo3",
+      "platforms": [],
+      "risks": [
+        {
+          "risk": "dynamic-typing",
+          "severity": "medium",
+          "count": 7,
+          "samples": [
+            "rust/screener-data/oracle/race.py:19",
+            "rust/screener-data/oracle/record.py:43",
+            "rust/screener-data/oracle/record.py:51"
+          ]
+        },
+        {
+          "risk": "concurrency",
+          "severity": "medium",
+          "count": 1,
+          "samples": [
+            "rust/screener-data/oracle/race.py:23"
+          ]
+        },
+        {
+          "risk": "exceptions",
+          "severity": "low",
+          "count": 7,
+          "samples": [
+            "rust/screener-data/oracle/race.py:26",
+            "rust/screener-data/oracle/record.py:31",
+            "rust/screener-data/oracle/record.py:52"
+          ]
+        }
+      ],
+      "internal_deps": [],
+      "workspace_deps": [],
+      "external_deps": [
+        "market-cache",
+        "screener-data"
+      ],
+      "direct_tests": 0,
+      "fan_in": 0,
+      "density": 10.1,
+      "priority": 78,
+      "exports": 2,
+      "bridgeable": 1,
+      "notes": [
+        "2 PyPI dependencies not in the crate table: check them by hand.",
+        "Leaf: imports no other unit."
+      ]
+    },
+    {
+      "id": "rust/sector-explorer/verification/",
+      "package": "root",
+      "files": [
+        "rust/sector-explorer/verification/isolated.py",
+        "rust/sector-explorer/verification/record_original.py"
+      ],
+      "loc": 260,
+      "wave": 0,
+      "readiness": 64,
+      "status": "caution",
+      "bridge": "pyo3",
+      "platforms": [],
+      "risks": [
+        {
+          "risk": "string-offsets",
+          "severity": "high",
+          "count": 2,
+          "samples": [
+            "rust/sector-explorer/verification/record_original.py:51",
+            "rust/sector-explorer/verification/record_original.py:62"
+          ]
+        },
+        {
+          "risk": "dynamic-typing",
+          "severity": "medium",
+          "count": 10,
+          "samples": [
+            "rust/sector-explorer/verification/record_original.py:21",
+            "rust/sector-explorer/verification/record_original.py:28",
+            "rust/sector-explorer/verification/record_original.py:30"
+          ]
+        },
+        {
+          "risk": "class-inheritance",
+          "severity": "medium",
+          "count": 1,
+          "samples": [
+            "rust/sector-explorer/verification/record_original.py:35"
+          ]
+        },
+        {
+          "risk": "exceptions",
+          "severity": "low",
+          "count": 3,
+          "samples": [
+            "rust/sector-explorer/verification/isolated.py:32",
+            "rust/sector-explorer/verification/record_original.py:79",
+            "rust/sector-explorer/verification/record_original.py:84"
+          ]
+        }
+      ],
+      "internal_deps": [],
+      "workspace_deps": [],
+      "external_deps": [
+        "sector-catalog",
+        "sector-explorer",
+        "sector-reply",
+        "sector-screener"
+      ],
+      "direct_tests": 0,
+      "fan_in": 0,
+      "density": 8.5,
+      "priority": 67,
+      "exports": 3,
+      "bridgeable": 0,
+      "notes": [
+        "Every export is JS-shaped (functions, plugin objects, iterators): porting the logic means adding a data-only function, an API change.",
+        "4 PyPI dependencies not in the crate table: check them by hand.",
+        "Leaf: imports no other unit."
+      ]
+    },
+    {
+      "id": "rust/verification/offline-http/",
+      "package": "root",
+      "files": [
+        "rust/verification/offline-http/offline_server.py",
+        "rust/verification/offline-http/verify.py"
+      ],
+      "loc": 265,
+      "wave": 0,
+      "readiness": 69,
+      "status": "ready",
+      "bridge": "pyo3",
+      "platforms": [],
+      "risks": [
+        {
+          "risk": "unordered-iteration",
+          "severity": "high",
+          "count": 7,
+          "samples": [
+            "rust/verification/offline-http/offline_server.py:21",
+            "rust/verification/offline-http/offline_server.py:23",
+            "rust/verification/offline-http/verify.py:156"
+          ]
+        },
+        {
+          "risk": "string-offsets",
+          "severity": "high",
+          "count": 1,
+          "samples": [
+            "rust/verification/offline-http/verify.py:171"
+          ]
+        },
+        {
+          "risk": "dynamic-typing",
+          "severity": "medium",
+          "count": 10,
+          "samples": [
+            "rust/verification/offline-http/offline_server.py:31",
+            "rust/verification/offline-http/offline_server.py:34",
+            "rust/verification/offline-http/offline_server.py:38"
+          ]
+        },
+        {
+          "risk": "exceptions",
+          "severity": "low",
+          "count": 14,
+          "samples": [
+            "rust/verification/offline-http/offline_server.py:37",
+            "rust/verification/offline-http/offline_server.py:39",
+            "rust/verification/offline-http/offline_server.py:41"
+          ]
+        },
+        {
+          "risk": "number-semantics",
+          "severity": "low",
+          "count": 4,
+          "samples": [
+            "rust/verification/offline-http/offline_server.py:40",
+            "rust/verification/offline-http/offline_server.py:40",
+            "rust/verification/offline-http/offline_server.py:40"
+          ]
+        }
+      ],
+      "internal_deps": [],
+      "workspace_deps": [],
+      "external_deps": [],
+      "direct_tests": 0,
+      "fan_in": 0,
+      "density": 9.4,
+      "priority": 71,
+      "exports": 11,
+      "bridgeable": 8,
+      "notes": [
+        "Leaf: imports no other unit."
+      ]
+    },
+    {
+      "id": "rust/verification/pattern-api/",
+      "package": "root",
+      "files": [
+        "rust/verification/pattern-api/cases.py",
+        "rust/verification/pattern-api/common.py",
+        "rust/verification/pattern-api/compare_chartctl.py",
+        "rust/verification/pattern-api/fixture.py",
+        "rust/verification/pattern-api/host.py",
+        "rust/verification/pattern-api/record.py",
+        "rust/verification/pattern-api/replay.py",
+        "rust/verification/pattern-api/spec.py"
+      ],
+      "loc": 2635,
+      "wave": 0,
+      "readiness": 0,
+      "status": "caution",
+      "bridge": "pyo3",
+      "platforms": [],
+      "risks": [
+        {
+          "risk": "string-offsets",
+          "severity": "high",
+          "count": 14,
+          "samples": [
+            "rust/verification/pattern-api/common.py:188",
+            "rust/verification/pattern-api/common.py:498",
+            "rust/verification/pattern-api/common.py:499"
+          ]
+        },
+        {
+          "risk": "unordered-iteration",
+          "severity": "high",
+          "count": 6,
+          "samples": [
+            "rust/verification/pattern-api/common.py:451",
+            "rust/verification/pattern-api/common.py:451",
+            "rust/verification/pattern-api/compare_chartctl.py:16"
+          ]
+        },
+        {
+          "risk": "dynamic-regex",
+          "severity": "high",
+          "count": 2,
+          "samples": [
+            "rust/verification/pattern-api/common.py:327",
+            "rust/verification/pattern-api/common.py:327"
+          ]
+        },
+        {
+          "risk": "dynamic-typing",
+          "severity": "medium",
+          "count": 66,
+          "samples": [
+            "rust/verification/pattern-api/cases.py:7",
+            "rust/verification/pattern-api/cases.py:11",
+            "rust/verification/pattern-api/common.py:47"
+          ]
+        },
+        {
+          "risk": "concurrency",
+          "severity": "medium",
+          "count": 3,
+          "samples": [
+            "rust/verification/pattern-api/common.py:161",
+            "rust/verification/pattern-api/common.py:162",
+            "rust/verification/pattern-api/host.py:183"
+          ]
+        },
+        {
+          "risk": "class-inheritance",
+          "severity": "medium",
+          "count": 1,
+          "samples": [
+            "rust/verification/pattern-api/host.py:149"
+          ]
+        },
+        {
+          "risk": "exceptions",
+          "severity": "low",
+          "count": 52,
+          "samples": [
+            "rust/verification/pattern-api/common.py:51",
+            "rust/verification/pattern-api/common.py:66",
+            "rust/verification/pattern-api/common.py:136"
+          ]
+        },
+        {
+          "risk": "number-semantics",
+          "severity": "low",
+          "count": 2,
+          "samples": [
+            "rust/verification/pattern-api/common.py:451",
+            "rust/verification/pattern-api/record.py:104"
+          ]
+        }
+      ],
+      "internal_deps": [],
+      "workspace_deps": [],
+      "external_deps": [
+        "analysis-jobs",
+        "cases",
+        "common",
+        "local-http",
+        "market-cache",
+        "market-store",
+        "pattern-profiles",
+        "pattern-service",
+        "spec"
+      ],
+      "direct_tests": 0,
+      "fan_in": 0,
+      "density": 3.6,
+      "priority": 20,
+      "exports": 27,
+      "bridgeable": 21,
+      "notes": [
+        "9 PyPI dependencies not in the crate table: check them by hand.",
+        "Leaf: imports no other unit."
+      ]
+    },
+    {
+      "id": "rust/verification/screener-http/",
+      "package": "root",
+      "files": [
+        "rust/verification/screener-http/baseline.py",
+        "rust/verification/screener-http/cases.py",
+        "rust/verification/screener-http/harness.py",
+        "rust/verification/screener-http/record.py"
+      ],
+      "loc": 1683,
+      "wave": 0,
+      "readiness": 0,
+      "status": "blocked",
+      "bridge": "pyo3",
+      "platforms": [],
+      "risks": [
+        {
+          "risk": "dynamic-code",
+          "severity": "high",
+          "count": 8,
+          "samples": [
+            "rust/verification/screener-http/baseline.py:178",
+            "rust/verification/screener-http/record.py:109",
+            "rust/verification/screener-http/record.py:110"
+          ]
+        },
+        {
+          "risk": "string-offsets",
+          "severity": "high",
+          "count": 3,
+          "samples": [
+            "rust/verification/screener-http/harness.py:511",
+            "rust/verification/screener-http/harness.py:658",
+            "rust/verification/screener-http/record.py:127"
+          ]
+        },
+        {
+          "risk": "monkeypatching",
+          "severity": "high",
+          "count": 1,
+          "samples": [
+            "rust/verification/screener-http/harness.py:436"
+          ]
+        },
+        {
+          "risk": "dynamic-typing",
+          "severity": "medium",
+          "count": 62,
+          "samples": [
+            "rust/verification/screener-http/baseline.py:34",
+            "rust/verification/screener-http/baseline.py:39",
+            "rust/verification/screener-http/baseline.py:45"
+          ]
+        },
+        {
+          "risk": "concurrency",
+          "severity": "medium",
+          "count": 2,
+          "samples": [
+            "rust/verification/screener-http/harness.py:447",
+            "rust/verification/screener-http/harness.py:713"
+          ]
+        },
+        {
+          "risk": "class-inheritance",
+          "severity": "medium",
+          "count": 1,
+          "samples": [
+            "rust/verification/screener-http/harness.py:341"
+          ]
+        },
+        {
+          "risk": "exceptions",
+          "severity": "low",
+          "count": 38,
+          "samples": [
+            "rust/verification/screener-http/baseline.py:108",
+            "rust/verification/screener-http/baseline.py:210",
+            "rust/verification/screener-http/baseline.py:329"
+          ]
+        }
+      ],
+      "internal_deps": [],
+      "workspace_deps": [],
+      "external_deps": [
+        "cases",
+        "harness",
+        "local-http",
+        "market-cache",
+        "market-store",
+        "screener-data",
+        "serve-dashboard",
+        "time-contract"
+      ],
+      "direct_tests": 0,
+      "fan_in": 0,
+      "density": 3.9,
+      "priority": 20,
+      "exports": 0,
+      "bridgeable": 0,
+      "notes": [
+        "Uses dynamic code (eval, new Function or computed imports).",
+        "8 PyPI dependencies not in the crate table: check them by hand.",
+        "Leaf: imports no other unit."
+      ]
+    },
+    {
+      "id": "rust/verification/tab-flow/",
+      "package": "root",
+      "files": [
+        "rust/verification/tab-flow/verify.py"
+      ],
+      "loc": 1243,
+      "wave": 0,
+      "readiness": 33,
+      "status": "caution",
+      "bridge": "pyo3",
+      "platforms": [],
+      "risks": [
+        {
+          "risk": "unordered-iteration",
+          "severity": "high",
+          "count": 32,
+          "samples": [
+            "rust/verification/tab-flow/verify.py:47",
+            "rust/verification/tab-flow/verify.py:115",
+            "rust/verification/tab-flow/verify.py:157"
+          ]
+        },
+        {
+          "risk": "dynamic-typing",
+          "severity": "medium",
+          "count": 57,
+          "samples": [
+            "rust/verification/tab-flow/verify.py:119",
+            "rust/verification/tab-flow/verify.py:125",
+            "rust/verification/tab-flow/verify.py:146"
+          ]
+        },
+        {
+          "risk": "concurrency",
+          "severity": "medium",
+          "count": 1,
+          "samples": [
+            "rust/verification/tab-flow/verify.py:1207"
+          ]
+        },
+        {
+          "risk": "exceptions",
+          "severity": "low",
+          "count": 34,
+          "samples": [
+            "rust/verification/tab-flow/verify.py:135",
+            "rust/verification/tab-flow/verify.py:191",
+            "rust/verification/tab-flow/verify.py:196"
+          ]
+        },
+        {
+          "risk": "number-semantics",
+          "severity": "low",
+          "count": 1,
+          "samples": [
+            "rust/verification/tab-flow/verify.py:157"
+          ]
+        }
+      ],
+      "internal_deps": [],
+      "workspace_deps": [],
+      "external_deps": [],
+      "direct_tests": 0,
+      "fan_in": 0,
+      "density": 2.3,
+      "priority": 34,
+      "exports": 18,
+      "bridgeable": 15,
+      "notes": [
+        "Leaf: imports no other unit."
+      ]
+    },
+    {
+      "id": "rust/volume-profile/oracle/",
+      "package": "root",
+      "files": [
+        "rust/volume-profile/oracle/payload_cases.py"
+      ],
+      "loc": 205,
+      "wave": 0,
+      "readiness": 86,
+      "status": "ready",
+      "bridge": "pyo3",
+      "platforms": [],
+      "risks": [
+        {
+          "risk": "string-offsets",
+          "severity": "high",
+          "count": 2,
+          "samples": [
+            "rust/volume-profile/oracle/payload_cases.py:119",
+            "rust/volume-profile/oracle/payload_cases.py:125"
+          ]
+        },
+        {
+          "risk": "dynamic-typing",
+          "severity": "medium",
+          "count": 4,
+          "samples": [
+            "rust/volume-profile/oracle/payload_cases.py:70",
+            "rust/volume-profile/oracle/payload_cases.py:212",
+            "rust/volume-profile/oracle/payload_cases.py:215"
+          ]
+        },
+        {
+          "risk": "exceptions",
+          "severity": "low",
+          "count": 2,
+          "samples": [
+            "rust/volume-profile/oracle/payload_cases.py:224",
+            "rust/volume-profile/oracle/payload_cases.py:236"
+          ]
+        }
+      ],
+      "internal_deps": [],
+      "workspace_deps": [],
+      "external_deps": [],
+      "direct_tests": 0,
+      "fan_in": 0,
+      "density": 5.4,
+      "priority": 71,
+      "exports": 4,
+      "bridgeable": 2,
+      "notes": [
+        "Leaf: imports no other unit."
+      ]
+    },
+    {
+      "id": "scripts/",
+      "package": "root",
+      "files": [
+        "scripts/analysis_jobs.py",
+        "scripts/backtest_p4.py",
+        "scripts/build_dashboard.py",
+        "scripts/build_lab_entry.py",
+        "scripts/candle_collection.py",
+        "scripts/chart_control.py",
+        "scripts/chart_p3.py",
+        "scripts/commentary.py",
+        "scripts/context_p2b.py",
+        "scripts/exchange_sessions.py",
+        "scripts/fetch_snapshot.py",
+        "scripts/flag_patterns.py",
+        "scripts/h4_sessions.py",
+        "scripts/horizontal_patterns.py",
+        "scripts/indicators.py",
+        "scripts/intraday_timeframes.py",
+        "scripts/journal_p2c.py",
+        "scripts/kr_p5.py",
+        "scripts/live_check.py",
+        "scripts/local_http.py",
+        "scripts/market_cache.py",
+        "scripts/market_store.py",
+        "scripts/minute_collection.py",
+        "scripts/monitor_service.py",
+        "scripts/opt_in.py",
+        "scripts/ornith_check.py",
+        "scripts/pattern_async.py",
+        "scripts/pattern_math.py",
+        "scripts/pattern_profiles.py",
+        "scripts/pattern_service.py",
+        "scripts/pattern_window.py",
+        "scripts/perf_probe.py",
+        "scripts/portfolio_exp007.py",
+        "scripts/provider_budget.py",
+        "scripts/request_metrics.py",
+        "scripts/request_scheduler.py",
+        "scripts/research_analyze.py",
+        "scripts/research_exhibits.py",
+        "scripts/research_ingest.py",
+        "scripts/research_market.py",
+        "scripts/research_relative.py",
+        "scripts/research_service.py",
+        "scripts/research_sources.py",
+        "scripts/research_supervisor.py",
+        "scripts/screener_data.py",
+        "scripts/sector_catalog.py",
+        "scripts/sector_explorer.py",
+        "scripts/sector_feature.py",
+        "scripts/sector_reply.py",
+        "scripts/sector_screener.py",
+        "scripts/sector_watch.py",
+        "scripts/serve_dashboard.py",
+        "scripts/signal_snapshot.py",
+        "scripts/signals.py",
+        "scripts/structure_compare.py",
+        "scripts/structure_evidence_v2.py",
+        "scripts/structure_geometry_v2.py",
+        "scripts/structure_lifecycle_v2.py",
+        "scripts/structure_patterns.py",
+        "scripts/structure_v2_profiles.py",
+        "scripts/time_contract.py",
+        "scripts/toss_catalog.py",
+        "scripts/toss_market.py",
+        "scripts/toss_stream.py",
+        "scripts/trades_p3.py",
+        "scripts/triangle_patterns.py",
+        "scripts/universe.py",
+        "scripts/verify_commentary.py",
+        "scripts/verify_exp004.py",
+        "scripts/verify_exp005.py",
+        "scripts/verify_exp006.py",
+        "scripts/verify_exp007.py",
+        "scripts/verify_exp008.py",
+        "scripts/verify_p2.py",
+        "scripts/verify_p2b.py",
+        "scripts/verify_p2c.py",
+        "scripts/verify_p3.py",
+        "scripts/verify_p4.py",
+        "scripts/verify_p5kr.py",
+        "scripts/yahoo_quality.py"
+      ],
+      "loc": 12052,
+      "wave": 3,
+      "readiness": 0,
+      "status": "blocked",
+      "bridge": "pyo3",
+      "platforms": [],
+      "risks": [
+        {
+          "risk": "string-offsets",
+          "severity": "high",
+          "count": 169,
+          "samples": [
+            "scripts/backtest_p4.py:81",
+            "scripts/backtest_p4.py:81",
+            "scripts/backtest_p4.py:82"
+          ]
+        },
+        {
+          "risk": "unordered-iteration",
+          "severity": "high",
+          "count": 154,
+          "samples": [
+            "scripts/analysis_jobs.py:78",
+            "scripts/build_dashboard.py:66",
+            "scripts/candle_collection.py:17"
+          ]
+        },
+        {
+          "risk": "dynamic-regex",
+          "severity": "high",
+          "count": 2,
+          "samples": [
+            "scripts/sector_catalog.py:184",
+            "scripts/sector_screener.py:432"
+          ]
+        },
+        {
+          "risk": "dynamic-code",
+          "severity": "high",
+          "count": 1,
+          "samples": [
+            "scripts/research_service.py:81"
+          ]
+        },
+        {
+          "risk": "dynamic-typing",
+          "severity": "medium",
+          "count": 572,
+          "samples": [
+            "scripts/analysis_jobs.py:18",
+            "scripts/analysis_jobs.py:40",
+            "scripts/analysis_jobs.py:47"
+          ]
+        },
+        {
+          "risk": "division-semantics",
+          "severity": "medium",
+          "count": 23,
+          "samples": [
+            "scripts/backtest_p4.py:67",
+            "scripts/backtest_p4.py:108",
+            "scripts/build_dashboard.py:165"
+          ]
+        },
+        {
+          "risk": "class-inheritance",
+          "severity": "medium",
+          "count": 14,
+          "samples": [
+            "scripts/local_http.py:9",
+            "scripts/request_scheduler.py:9",
+            "scripts/request_scheduler.py:22"
+          ]
+        },
+        {
+          "risk": "integer-semantics",
+          "severity": "medium",
+          "count": 10,
+          "samples": [
+            "scripts/context_p2b.py:33",
+            "scripts/monitor_service.py:238",
+            "scripts/pattern_math.py:87"
+          ]
+        },
+        {
+          "risk": "concurrency",
+          "severity": "medium",
+          "count": 7,
+          "samples": [
+            "scripts/analysis_jobs.py:37",
+            "scripts/monitor_service.py:247",
+            "scripts/pattern_async.py:180"
+          ]
+        },
+        {
+          "risk": "exceptions",
+          "severity": "low",
+          "count": 521,
+          "samples": [
+            "scripts/analysis_jobs.py:29",
+            "scripts/analysis_jobs.py:32",
+            "scripts/analysis_jobs.py:42"
+          ]
+        },
+        {
+          "risk": "number-semantics",
+          "severity": "low",
+          "count": 83,
+          "samples": [
+            "scripts/chart_p3.py:30",
+            "scripts/chart_p3.py:58",
+            "scripts/context_p2b.py:30"
+          ]
+        }
+      ],
+      "internal_deps": [
+        "lab/",
+        "lab/api/",
+        "lab/compare/"
+      ],
+      "workspace_deps": [],
+      "external_deps": [
+        "analysis-jobs",
+        "backtest-p4",
+        "candle-collection",
+        "commentary",
+        "context-p2b",
+        "exchange-calendars",
+        "exchange-sessions",
+        "fetch-snapshot",
+        "flag-patterns",
+        "h4-sessions",
+        "horizontal-patterns",
+        "indicators",
+        "intraday-timeframes",
+        "journal-p2c",
+        "kr-p5",
+        "local-http",
+        "market-cache",
+        "market-store",
+        "minute-collection",
+        "monitor-service",
+        "numpy",
+        "opt-in",
+        "pandas",
+        "pattern-async",
+        "pattern-math",
+        "pattern-profiles",
+        "pattern-service",
+        "pattern-window",
+        "perf-probe",
+        "provider-budget",
+        "request-metrics",
+        "request-scheduler",
+        "screener-data",
+        "sector-catalog",
+        "sector-explorer",
+        "sector-feature",
+        "sector-reply",
+        "sector-screener",
+        "sector-watch",
+        "serve-dashboard",
+        "signal-snapshot",
+        "signals",
+        "structure-evidence-v2",
+        "structure-geometry-v2",
+        "structure-lifecycle-v2",
+        "structure-patterns",
+        "structure-v2-profiles",
+        "time-contract",
+        "toss-catalog",
+        "toss-market",
+        "toss-stream",
+        "trades-p3",
+        "triangle-patterns",
+        "universe",
+        "verify-p2",
+        "verify-p2b",
+        "verify-p3",
+        "websockets",
+        "yahoo-quality",
+        "yfinance"
+      ],
+      "direct_tests": 1,
+      "fan_in": 0,
+      "density": 8.2,
+      "priority": 36,
+      "exports": 0,
+      "bridgeable": 0,
+      "notes": [
+        "Uses dynamic code (eval, new Function or computed imports).",
+        "58 PyPI dependencies not in the crate table: check them by hand.",
+        "9 imports use aliases or virtual modules and were not followed.",
+        "1 test files import it directly."
+      ]
+    },
+    {
+      "id": "scripts/ai_research/",
+      "package": "root",
+      "files": [
+        "scripts/ai_research/__init__.py",
+        "scripts/ai_research/analysis.py",
+        "scripts/ai_research/analysis_history.py",
+        "scripts/ai_research/chart_bridge.py",
+        "scripts/ai_research/cli.py",
+        "scripts/ai_research/contracts.py",
+        "scripts/ai_research/edgar.py",
+        "scripts/ai_research/evidence.py",
+        "scripts/ai_research/exhibits.py",
+        "scripts/ai_research/facts.py",
+        "scripts/ai_research/imports.py",
+        "scripts/ai_research/ingest.py",
+        "scripts/ai_research/market.py",
+        "scripts/ai_research/path_import.py",
+        "scripts/ai_research/price_zone.py",
+        "scripts/ai_research/prompts.py",
+        "scripts/ai_research/providers.py",
+        "scripts/ai_research/relative.py",
+        "scripts/ai_research/research_api.py",
+        "scripts/ai_research/run_jobs.py",
+        "scripts/ai_research/scenarios.py",
+        "scripts/ai_research/service_contract.py",
+        "scripts/ai_research/sources.py",
+        "scripts/ai_research/store.py",
+        "scripts/ai_research/synthesis.py",
+        "scripts/ai_research/valuation.py"
+      ],
+      "loc": 4126,
+      "wave": 0,
+      "readiness": 0,
+      "status": "caution",
+      "bridge": "pyo3",
+      "platforms": [],
+      "risks": [
+        {
+          "risk": "unordered-iteration",
+          "severity": "high",
+          "count": 66,
+          "samples": [
+            "scripts/ai_research/analysis.py:21",
+            "scripts/ai_research/analysis_history.py:38",
+            "scripts/ai_research/analysis_history.py:38"
+          ]
+        },
+        {
+          "risk": "string-offsets",
+          "severity": "high",
+          "count": 45,
+          "samples": [
+            "scripts/ai_research/analysis.py:38",
+            "scripts/ai_research/analysis.py:39",
+            "scripts/ai_research/analysis.py:47"
+          ]
+        },
+        {
+          "risk": "dynamic-regex",
+          "severity": "high",
+          "count": 3,
+          "samples": [
+            "scripts/ai_research/exhibits.py:53",
+            "scripts/ai_research/exhibits.py:67",
+            "scripts/ai_research/imports.py:31"
+          ]
+        },
+        {
+          "risk": "dynamic-typing",
+          "severity": "medium",
+          "count": 290,
+          "samples": [
+            "scripts/ai_research/analysis.py:20",
+            "scripts/ai_research/analysis.py:27",
+            "scripts/ai_research/analysis.py:36"
+          ]
+        },
+        {
+          "risk": "class-inheritance",
+          "severity": "medium",
+          "count": 12,
+          "samples": [
+            "scripts/ai_research/contracts.py:49",
+            "scripts/ai_research/edgar.py:29",
+            "scripts/ai_research/exhibits.py:25"
+          ]
+        },
+        {
+          "risk": "integer-semantics",
+          "severity": "medium",
+          "count": 2,
+          "samples": [
+            "scripts/ai_research/edgar.py:191",
+            "scripts/ai_research/edgar.py:197"
+          ]
+        },
+        {
+          "risk": "concurrency",
+          "severity": "medium",
+          "count": 1,
+          "samples": [
+            "scripts/ai_research/run_jobs.py:56"
+          ]
+        },
+        {
+          "risk": "exceptions",
+          "severity": "low",
+          "count": 187,
+          "samples": [
+            "scripts/ai_research/analysis.py:32",
+            "scripts/ai_research/analysis.py:43",
+            "scripts/ai_research/analysis.py:63"
+          ]
+        },
+        {
+          "risk": "number-semantics",
+          "severity": "low",
+          "count": 18,
+          "samples": [
+            "scripts/ai_research/analysis_history.py:38",
+            "scripts/ai_research/contracts.py:185",
+            "scripts/ai_research/contracts.py:186"
+          ]
+        }
+      ],
+      "internal_deps": [],
+      "workspace_deps": [],
+      "external_deps": [
+        "yfinance"
+      ],
+      "direct_tests": 0,
+      "fan_in": 0,
+      "density": 6.7,
+      "priority": 26,
+      "exports": 119,
+      "bridgeable": 92,
+      "notes": [
+        "1 PyPI dependencies not in the crate table: check them by hand.",
+        "Leaf: imports no other unit."
+      ]
+    },
+    {
+      "id": "skills/chart-assistant/scripts/",
+      "package": "root",
+      "files": [
+        "skills/chart-assistant/scripts/chartctl.py"
+      ],
+      "loc": 163,
+      "wave": 0,
+      "readiness": 80,
+      "status": "ready",
+      "bridge": "pyo3",
+      "platforms": [],
+      "risks": [
+        {
+          "risk": "string-offsets",
+          "severity": "high",
+          "count": 4,
+          "samples": [
+            "skills/chart-assistant/scripts/chartctl.py:19",
+            "skills/chart-assistant/scripts/chartctl.py:71",
+            "skills/chart-assistant/scripts/chartctl.py:73"
+          ]
+        },
+        {
+          "risk": "dynamic-typing",
+          "severity": "medium",
+          "count": 8,
+          "samples": [
+            "skills/chart-assistant/scripts/chartctl.py:10",
+            "skills/chart-assistant/scripts/chartctl.py:18",
+            "skills/chart-assistant/scripts/chartctl.py:20"
+          ]
+        },
+        {
+          "risk": "exceptions",
+          "severity": "low",
+          "count": 25,
+          "samples": [
+            "skills/chart-assistant/scripts/chartctl.py:11",
+            "skills/chart-assistant/scripts/chartctl.py:15",
+            "skills/chart-assistant/scripts/chartctl.py:17"
+          ]
+        }
+      ],
+      "internal_deps": [],
+      "workspace_deps": [],
+      "external_deps": [],
+      "direct_tests": 0,
+      "fan_in": 0,
+      "density": 6.1,
+      "priority": 70,
+      "exports": 3,
+      "bridgeable": 2,
+      "notes": [
+        "Leaf: imports no other unit."
+      ]
+    },
+    {
+      "id": "skills/toss-api-skill/scripts/",
+      "package": "root",
+      "files": [
+        "skills/toss-api-skill/scripts/chartctl.py"
+      ],
+      "loc": 163,
+      "wave": 0,
+      "readiness": 80,
+      "status": "ready",
+      "bridge": "pyo3",
+      "platforms": [],
+      "risks": [
+        {
+          "risk": "string-offsets",
+          "severity": "high",
+          "count": 4,
+          "samples": [
+            "skills/toss-api-skill/scripts/chartctl.py:19",
+            "skills/toss-api-skill/scripts/chartctl.py:71",
+            "skills/toss-api-skill/scripts/chartctl.py:73"
+          ]
+        },
+        {
+          "risk": "dynamic-typing",
+          "severity": "medium",
+          "count": 8,
+          "samples": [
+            "skills/toss-api-skill/scripts/chartctl.py:10",
+            "skills/toss-api-skill/scripts/chartctl.py:18",
+            "skills/toss-api-skill/scripts/chartctl.py:20"
+          ]
+        },
+        {
+          "risk": "exceptions",
+          "severity": "low",
+          "count": 25,
+          "samples": [
+            "skills/toss-api-skill/scripts/chartctl.py:11",
+            "skills/toss-api-skill/scripts/chartctl.py:15",
+            "skills/toss-api-skill/scripts/chartctl.py:17"
+          ]
+        }
+      ],
+      "internal_deps": [],
+      "workspace_deps": [],
+      "external_deps": [],
+      "direct_tests": 0,
+      "fan_in": 0,
+      "density": 6.1,
+      "priority": 70,
+      "exports": 3,
+      "bridgeable": 2,
+      "notes": [
+        "Leaf: imports no other unit."
+      ]
+    },
+    {
+      "id": "tools/",
+      "package": "root",
+      "files": [
+        "tools/audit-pattern-profiles.py",
+        "tools/audit-patterns.py",
+        "tools/audit-source-lines.py",
+        "tools/audit-strategies.py",
+        "tools/bench-sector-explorer.py",
+        "tools/build-package.py",
+        "tools/build-public-release.py",
+        "tools/check-public-tree.py",
+        "tools/configure-import-roots.py",
+        "tools/configure-toss.py",
+        "tools/install-chart-skill.py",
+        "tools/install-desktop-shortcut.py",
+        "tools/install-sector-engine.py",
+        "tools/verify-package.py"
+      ],
+      "loc": 2180,
+      "wave": 0,
+      "readiness": 0,
+      "status": "blocked",
+      "bridge": "pyo3",
+      "platforms": [],
+      "risks": [
+        {
+          "risk": "unordered-iteration",
+          "severity": "high",
+          "count": 48,
+          "samples": [
+            "tools/audit-pattern-profiles.py:41",
+            "tools/audit-pattern-profiles.py:44",
+            "tools/audit-patterns.py:126"
+          ]
+        },
+        {
+          "risk": "string-offsets",
+          "severity": "high",
+          "count": 26,
+          "samples": [
+            "tools/audit-pattern-profiles.py:35",
+            "tools/audit-patterns.py:58",
+            "tools/audit-patterns.py:65"
+          ]
+        },
+        {
+          "risk": "dynamic-code",
+          "severity": "high",
+          "count": 1,
+          "samples": [
+            "tools/bench-sector-explorer.py:770"
+          ]
+        },
+        {
+          "risk": "dynamic-typing",
+          "severity": "medium",
+          "count": 75,
+          "samples": [
+            "tools/audit-pattern-profiles.py:18",
+            "tools/audit-patterns.py:30",
+            "tools/audit-patterns.py:102"
+          ]
+        },
+        {
+          "risk": "division-semantics",
+          "severity": "medium",
+          "count": 12,
+          "samples": [
+            "tools/bench-sector-explorer.py:221",
+            "tools/bench-sector-explorer.py:222",
+            "tools/bench-sector-explorer.py:223"
+          ]
+        },
+        {
+          "risk": "class-inheritance",
+          "severity": "medium",
+          "count": 2,
+          "samples": [
+            "tools/bench-sector-explorer.py:66",
+            "tools/bench-sector-explorer.py:743"
+          ]
+        },
+        {
+          "risk": "concurrency",
+          "severity": "medium",
+          "count": 1,
+          "samples": [
+            "tools/audit-patterns.py:202"
+          ]
+        },
+        {
+          "risk": "exceptions",
+          "severity": "low",
+          "count": 61,
+          "samples": [
+            "tools/audit-pattern-profiles.py:20",
+            "tools/audit-pattern-profiles.py:44",
+            "tools/audit-patterns.py:110"
+          ]
+        },
+        {
+          "risk": "number-semantics",
+          "severity": "low",
+          "count": 2,
+          "samples": [
+            "tools/audit-strategies.py:42",
+            "tools/build-public-release.py:36"
+          ]
+        }
+      ],
+      "internal_deps": [],
+      "workspace_deps": [],
+      "external_deps": [
+        "exchange-calendars",
+        "flag-patterns",
+        "horizontal-patterns",
+        "local-http",
+        "market-cache",
+        "market-store",
+        "pandas",
+        "pattern-profiles",
+        "pattern-service",
+        "pattern-window",
+        "screener-data",
+        "sector-catalog",
+        "sector-explorer",
+        "sector-feature",
+        "sector-screener",
+        "signals",
+        "toss-market",
+        "triangle-patterns"
+      ],
+      "direct_tests": 0,
+      "fan_in": 0,
+      "density": 9.6,
+      "priority": 32,
+      "exports": 0,
+      "bridgeable": 0,
+      "notes": [
+        "Uses dynamic code (eval, new Function or computed imports).",
+        "17 PyPI dependencies not in the crate table: check them by hand.",
+        "Leaf: imports no other unit."
+      ]
+    }
+  ],
+  "start_here": [
+    "lab/",
+    "rust/low-entry/verification/",
+    "prototype/fixture/",
+    "lab/research/",
+    "lab/execution/",
+    "rust/screener-data/oracle/",
+    "lab/api/",
+    "lab/compare/",
+    "lab/engine/",
+    "rust/volume-profile/oracle/"
+  ],
+  "dependencies": [
+    {
+      "name": "market-cache",
+      "used_by": 7,
+      "crates": null,
+      "fit": "unknown",
+      "note": ""
+    },
+    {
+      "name": "local-http",
+      "used_by": 5,
+      "crates": null,
+      "fit": "unknown",
+      "note": ""
+    },
+    {
+      "name": "screener-data",
+      "used_by": 5,
+      "crates": null,
+      "fit": "unknown",
+      "note": ""
+    },
+    {
+      "name": "market-store",
+      "used_by": 4,
+      "crates": null,
+      "fit": "unknown",
+      "note": ""
+    },
+    {
+      "name": "monitor-service",
+      "used_by": 4,
+      "crates": null,
+      "fit": "unknown",
+      "note": ""
+    },
+    {
+      "name": "sector-screener",
+      "used_by": 4,
+      "crates": null,
+      "fit": "unknown",
+      "note": ""
+    },
+    {
+      "name": "analysis-jobs",
+      "used_by": 3,
+      "crates": null,
+      "fit": "unknown",
+      "note": ""
+    },
+    {
+      "name": "exchange-calendars",
+      "used_by": 3,
+      "crates": null,
+      "fit": "unknown",
+      "note": ""
+    },
+    {
+      "name": "horizontal-patterns",
+      "used_by": 3,
+      "crates": null,
+      "fit": "unknown",
+      "note": ""
+    },
+    {
+      "name": "pattern-profiles",
+      "used_by": 3,
+      "crates": null,
+      "fit": "unknown",
+      "note": ""
+    },
+    {
+      "name": "pattern-service",
+      "used_by": 3,
+      "crates": null,
+      "fit": "unknown",
+      "note": ""
+    },
+    {
+      "name": "request-scheduler",
+      "used_by": 3,
+      "crates": null,
+      "fit": "unknown",
+      "note": ""
+    },
+    {
+      "name": "sector-catalog",
+      "used_by": 3,
+      "crates": null,
+      "fit": "unknown",
+      "note": ""
+    },
+    {
+      "name": "sector-explorer",
+      "used_by": 3,
+      "crates": null,
+      "fit": "unknown",
+      "note": ""
+    },
+    {
+      "name": "serve-dashboard",
+      "used_by": 3,
+      "crates": null,
+      "fit": "unknown",
+      "note": ""
+    },
+    {
+      "name": "time-contract",
+      "used_by": 3,
+      "crates": null,
+      "fit": "unknown",
+      "note": ""
+    },
+    {
+      "name": "toss-market",
+      "used_by": 3,
+      "crates": null,
+      "fit": "unknown",
+      "note": ""
+    },
+    {
+      "name": "cases",
+      "used_by": 2,
+      "crates": null,
+      "fit": "unknown",
+      "note": ""
+    },
+    {
+      "name": "flag-patterns",
+      "used_by": 2,
+      "crates": null,
+      "fit": "unknown",
+      "note": ""
+    },
+    {
+      "name": "indicators",
+      "used_by": 2,
+      "crates": null,
+      "fit": "unknown",
+      "note": ""
+    },
+    {
+      "name": "kr-p5",
+      "used_by": 2,
+      "crates": null,
+      "fit": "unknown",
+      "note": ""
+    },
+    {
+      "name": "pattern-math",
+      "used_by": 2,
+      "crates": null,
+      "fit": "unknown",
+      "note": ""
+    },
+    {
+      "name": "pattern-window",
+      "used_by": 2,
+      "crates": null,
+      "fit": "unknown",
+      "note": ""
+    },
+    {
+      "name": "research-supervisor",
+      "used_by": 2,
+      "crates": null,
+      "fit": "unknown",
+      "note": ""
+    },
+    {
+      "name": "sector-feature",
+      "used_by": 2,
+      "crates": null,
+      "fit": "unknown",
+      "note": ""
+    },
+    {
+      "name": "sector-reply",
+      "used_by": 2,
+      "crates": null,
+      "fit": "unknown",
+      "note": ""
+    },
+    {
+      "name": "signals",
+      "used_by": 2,
+      "crates": null,
+      "fit": "unknown",
+      "note": ""
+    },
+    {
+      "name": "triangle-patterns",
+      "used_by": 2,
+      "crates": null,
+      "fit": "unknown",
+      "note": ""
+    },
+    {
+      "name": "yfinance",
+      "used_by": 2,
+      "crates": null,
+      "fit": "unknown",
+      "note": ""
+    },
+    {
+      "name": "backtest-p4",
+      "used_by": 1,
+      "crates": null,
+      "fit": "unknown",
+      "note": ""
+    },
+    {
+      "name": "candle-collection",
+      "used_by": 1,
+      "crates": null,
+      "fit": "unknown",
+      "note": ""
+    },
+    {
+      "name": "chart-control",
+      "used_by": 1,
+      "crates": null,
+      "fit": "unknown",
+      "note": ""
+    },
+    {
+      "name": "commentary",
+      "used_by": 1,
+      "crates": null,
+      "fit": "unknown",
+      "note": ""
+    },
+    {
+      "name": "common",
+      "used_by": 1,
+      "crates": null,
+      "fit": "unknown",
+      "note": ""
+    },
+    {
+      "name": "context-p2b",
+      "used_by": 1,
+      "crates": null,
+      "fit": "unknown",
+      "note": ""
+    },
+    {
+      "name": "exchange-sessions",
+      "used_by": 1,
+      "crates": null,
+      "fit": "unknown",
+      "note": ""
+    },
+    {
+      "name": "fetch-snapshot",
+      "used_by": 1,
+      "crates": null,
+      "fit": "unknown",
+      "note": ""
+    },
+    {
+      "name": "h4-sessions",
+      "used_by": 1,
+      "crates": null,
+      "fit": "unknown",
+      "note": ""
+    },
+    {
+      "name": "harness",
+      "used_by": 1,
+      "crates": null,
+      "fit": "unknown",
+      "note": ""
+    },
+    {
+      "name": "intraday-timeframes",
+      "used_by": 1,
+      "crates": null,
+      "fit": "unknown",
+      "note": ""
+    },
+    {
+      "name": "journal-p2c",
+      "used_by": 1,
+      "crates": null,
+      "fit": "unknown",
+      "note": ""
+    },
+    {
+      "name": "minute-collection",
+      "used_by": 1,
+      "crates": null,
+      "fit": "unknown",
+      "note": ""
+    },
+    {
+      "name": "opt-in",
+      "used_by": 1,
+      "crates": null,
+      "fit": "unknown",
+      "note": ""
+    },
+    {
+      "name": "pattern-async",
+      "used_by": 1,
+      "crates": null,
+      "fit": "unknown",
+      "note": ""
+    },
+    {
+      "name": "perf-probe",
+      "used_by": 1,
+      "crates": null,
+      "fit": "unknown",
+      "note": ""
+    },
+    {
+      "name": "provider-budget",
+      "used_by": 1,
+      "crates": null,
+      "fit": "unknown",
+      "note": ""
+    },
+    {
+      "name": "pyluach",
+      "used_by": 1,
+      "crates": null,
+      "fit": "unknown",
+      "note": ""
+    },
+    {
+      "name": "pyside6",
+      "used_by": 1,
+      "crates": null,
+      "fit": "unknown",
+      "note": ""
+    },
+    {
+      "name": "record",
+      "used_by": 1,
+      "crates": null,
+      "fit": "unknown",
+      "note": ""
+    },
+    {
+      "name": "request-metrics",
+      "used_by": 1,
+      "crates": null,
+      "fit": "unknown",
+      "note": ""
+    },
+    {
+      "name": "sector-watch",
+      "used_by": 1,
+      "crates": null,
+      "fit": "unknown",
+      "note": ""
+    },
+    {
+      "name": "signal-snapshot",
+      "used_by": 1,
+      "crates": null,
+      "fit": "unknown",
+      "note": ""
+    },
+    {
+      "name": "spec",
+      "used_by": 1,
+      "crates": null,
+      "fit": "unknown",
+      "note": ""
+    },
+    {
+      "name": "structure-evidence-v2",
+      "used_by": 1,
+      "crates": null,
+      "fit": "unknown",
+      "note": ""
+    },
+    {
+      "name": "structure-geometry-v2",
+      "used_by": 1,
+      "crates": null,
+      "fit": "unknown",
+      "note": ""
+    },
+    {
+      "name": "structure-lifecycle-v2",
+      "used_by": 1,
+      "crates": null,
+      "fit": "unknown",
+      "note": ""
+    },
+    {
+      "name": "structure-patterns",
+      "used_by": 1,
+      "crates": null,
+      "fit": "unknown",
+      "note": ""
+    },
+    {
+      "name": "structure-v2-profiles",
+      "used_by": 1,
+      "crates": null,
+      "fit": "unknown",
+      "note": ""
+    },
+    {
+      "name": "toss-catalog",
+      "used_by": 1,
+      "crates": null,
+      "fit": "unknown",
+      "note": ""
+    },
+    {
+      "name": "toss-stream",
+      "used_by": 1,
+      "crates": null,
+      "fit": "unknown",
+      "note": ""
+    },
+    {
+      "name": "trades-p3",
+      "used_by": 1,
+      "crates": null,
+      "fit": "unknown",
+      "note": ""
+    },
+    {
+      "name": "universe",
+      "used_by": 1,
+      "crates": null,
+      "fit": "unknown",
+      "note": ""
+    },
+    {
+      "name": "verify-p2",
+      "used_by": 1,
+      "crates": null,
+      "fit": "unknown",
+      "note": ""
+    },
+    {
+      "name": "verify-p2b",
+      "used_by": 1,
+      "crates": null,
+      "fit": "unknown",
+      "note": ""
+    },
+    {
+      "name": "verify-p3",
+      "used_by": 1,
+      "crates": null,
+      "fit": "unknown",
+      "note": ""
+    },
+    {
+      "name": "websockets",
+      "used_by": 1,
+      "crates": null,
+      "fit": "unknown",
+      "note": ""
+    },
+    {
+      "name": "webview",
+      "used_by": 1,
+      "crates": null,
+      "fit": "unknown",
+      "note": ""
+    },
+    {
+      "name": "yahoo-quality",
+      "used_by": 1,
+      "crates": null,
+      "fit": "unknown",
+      "note": ""
+    },
+    {
+      "name": "pandas",
+      "used_by": 5,
+      "crates": "polars",
+      "fit": "partial",
+      "note": "Different API; port by behavior, not by call."
+    },
+    {
+      "name": "numpy",
+      "used_by": 4,
+      "crates": "ndarray",
+      "fit": "partial",
+      "note": "Broadcasting and dtype rules differ; check numerics."
+    }
+  ],
+  "whole_app": {
+    "shape": "server",
+    "entry_points": [
+      {
+        "kind": "cli",
+        "path": "desktop.py",
+        "evidence": "`if __name__ == '__main__'` at desktop.py:295"
+      },
+      {
+        "kind": "server",
+        "path": "desktop_qt.py",
+        "evidence": "`.listen(` at desktop_qt.py:615"
+      },
+      {
+        "kind": "cli",
+        "path": "prototype/fixture/golden.py",
+        "evidence": "`if __name__ == \"__main__\"` at prototype/fixture/golden.py:77"
+      },
+      {
+        "kind": "server",
+        "path": "run.py",
+        "evidence": "`HTTPServer(` at run.py:94"
+      },
+      {
+        "kind": "cli",
+        "path": "rust/analysis-jobs/verification/record.py",
+        "evidence": "`if __name__ == \"__main__\"` at rust/analysis-jobs/verification/record.py:527"
+      },
+      {
+        "kind": "cli",
+        "path": "rust/low-entry/verification/isolated/skills/chart-assistant/scripts/chartctl.py",
+        "evidence": "`if __name__=='__main__'` at rust/low-entry/verification/isolated/skills/chart-assistant/scripts/chartctl.py:173"
+      },
+      {
+        "kind": "cli",
+        "path": "rust/market-cache/oracle/concurrency.py",
+        "evidence": "`if __name__ == '__main__'` at rust/market-cache/oracle/concurrency.py:57"
+      },
+      {
+        "kind": "cli",
+        "path": "rust/market-cache/oracle/lifecycle.py",
+        "evidence": "`if __name__=='__main__'` at rust/market-cache/oracle/lifecycle.py:85"
+      },
+      {
+        "kind": "cli",
+        "path": "rust/market-cache/oracle/record.py",
+        "evidence": "`if __name__ == '__main__'` at rust/market-cache/oracle/record.py:140"
+      },
+      {
+        "kind": "cli",
+        "path": "rust/market-calendar/tools/compare_queries.py",
+        "evidence": "`if __name__ == \"__main__\"` at rust/market-calendar/tools/compare_queries.py:62"
+      },
+      {
+        "kind": "cli",
+        "path": "rust/market-calendar/tools/generate_calendar_data.py",
+        "evidence": "`if __name__ == \"__main__\"` at rust/market-calendar/tools/generate_calendar_data.py:384"
+      },
+      {
+        "kind": "cli",
+        "path": "rust/market-calendar/tools/reference_queries.py",
+        "evidence": "`if __name__ == \"__main__\"` at rust/market-calendar/tools/reference_queries.py:593"
+      },
+      {
+        "kind": "cli",
+        "path": "rust/market-calendar/tools/reference_table.py",
+        "evidence": "`if __name__ == \"__main__\"` at rust/market-calendar/tools/reference_table.py:89"
+      },
+      {
+        "kind": "cli",
+        "path": "rust/pattern-engine/oracle/record.py",
+        "evidence": "`if __name__ == \"__main__\"` at rust/pattern-engine/oracle/record.py:355"
+      },
+      {
+        "kind": "cli",
+        "path": "rust/screener-data/oracle/record.py",
+        "evidence": "`if __name__=='__main__'` at rust/screener-data/oracle/record.py:136"
+      },
+      {
+        "kind": "cli",
+        "path": "rust/sector-explorer/verification/record_original.py",
+        "evidence": "`if __name__ == '__main__'` at rust/sector-explorer/verification/record_original.py:230"
+      },
+      {
+        "kind": "cli",
+        "path": "rust/verification/offline-http/offline_server.py",
+        "evidence": "`if __name__ == '__main__'` at rust/verification/offline-http/offline_server.py:65"
+      },
+      {
+        "kind": "cli",
+        "path": "rust/verification/offline-http/verify.py",
+        "evidence": "`if __name__ == '__main__'` at rust/verification/offline-http/verify.py:227"
+      },
+      {
+        "kind": "cli",
+        "path": "rust/verification/pattern-api/compare_chartctl.py",
+        "evidence": "`if __name__ == \"__main__\"` at rust/verification/pattern-api/compare_chartctl.py:259"
+      },
+      {
+        "kind": "cli",
+        "path": "rust/verification/pattern-api/fixture.py",
+        "evidence": "`if __name__ == \"__main__\"` at rust/verification/pattern-api/fixture.py:276"
+      },
+      {
+        "kind": "server",
+        "path": "rust/verification/pattern-api/host.py",
+        "evidence": "`HTTPServer(` at rust/verification/pattern-api/host.py:179"
+      },
+      {
+        "kind": "cli",
+        "path": "rust/verification/pattern-api/record.py",
+        "evidence": "`if __name__ == \"__main__\"` at rust/verification/pattern-api/record.py:382"
+      },
+      {
+        "kind": "cli",
+        "path": "rust/verification/pattern-api/replay.py",
+        "evidence": "`if __name__ == \"__main__\"` at rust/verification/pattern-api/replay.py:356"
+      },
+      {
+        "kind": "cli",
+        "path": "rust/verification/screener-http/baseline.py",
+        "evidence": "`if __name__ == '__main__'` at rust/verification/screener-http/baseline.py:417"
+      },
+      {
+        "kind": "server",
+        "path": "rust/verification/screener-http/harness.py",
+        "evidence": "`HTTPServer(` at rust/verification/screener-http/harness.py:445"
+      },
+      {
+        "kind": "cli",
+        "path": "rust/verification/screener-http/record.py",
+        "evidence": "`if __name__ == '__main__'` at rust/verification/screener-http/record.py:177"
+      },
+      {
+        "kind": "cli",
+        "path": "rust/verification/tab-flow/verify.py",
+        "evidence": "`if __name__ == '__main__'` at rust/verification/tab-flow/verify.py:1361"
+      },
+      {
+        "kind": "cli",
+        "path": "rust/volume-profile/oracle/payload_cases.py",
+        "evidence": "`if __name__ == '__main__'` at rust/volume-profile/oracle/payload_cases.py:254"
+      },
+      {
+        "kind": "cli",
+        "path": "scripts/backtest_p4.py",
+        "evidence": "`if __name__ == \"__main__\"` at scripts/backtest_p4.py:130"
+      },
+      {
+        "kind": "cli",
+        "path": "scripts/build_dashboard.py",
+        "evidence": "`if __name__ == \"__main__\"` at scripts/build_dashboard.py:168"
+      },
+      {
+        "kind": "cli",
+        "path": "scripts/build_lab_entry.py",
+        "evidence": "`if __name__ == \"__main__\"` at scripts/build_lab_entry.py:101"
+      },
+      {
+        "kind": "cli",
+        "path": "scripts/chart_p3.py",
+        "evidence": "`if __name__ == \"__main__\"` at scripts/chart_p3.py:163"
+      },
+      {
+        "kind": "cli",
+        "path": "scripts/commentary.py",
+        "evidence": "`if __name__ == \"__main__\"` at scripts/commentary.py:134"
+      },
+      {
+        "kind": "cli",
+        "path": "scripts/context_p2b.py",
+        "evidence": "`if __name__ == \"__main__\"` at scripts/context_p2b.py:85"
+      },
+      {
+        "kind": "cli",
+        "path": "scripts/fetch_snapshot.py",
+        "evidence": "`if __name__ == \"__main__\"` at scripts/fetch_snapshot.py:125"
+      },
+      {
+        "kind": "cli",
+        "path": "scripts/indicators.py",
+        "evidence": "`if __name__ == \"__main__\"` at scripts/indicators.py:116"
+      },
+      {
+        "kind": "cli",
+        "path": "scripts/journal_p2c.py",
+        "evidence": "`if __name__ == \"__main__\"` at scripts/journal_p2c.py:119"
+      },
+      {
+        "kind": "cli",
+        "path": "scripts/kr_p5.py",
+        "evidence": "`if __name__ == \"__main__\"` at scripts/kr_p5.py:543"
+      },
+      {
+        "kind": "cli",
+        "path": "scripts/live_check.py",
+        "evidence": "`if __name__ == \"__main__\"` at scripts/live_check.py:69"
+      },
+      {
+        "kind": "server",
+        "path": "scripts/local_http.py",
+        "evidence": "`HTTPServer(` at scripts/local_http.py:9"
+      },
+      {
+        "kind": "cli",
+        "path": "scripts/ornith_check.py",
+        "evidence": "`if __name__ == \"__main__\"` at scripts/ornith_check.py:77"
+      },
+      {
+        "kind": "cli",
+        "path": "scripts/portfolio_exp007.py",
+        "evidence": "`if __name__ == \"__main__\"` at scripts/portfolio_exp007.py:48"
+      },
+      {
+        "kind": "cli",
+        "path": "scripts/research_analyze.py",
+        "evidence": "`if __name__ == '__main__'` at scripts/research_analyze.py:101"
+      },
+      {
+        "kind": "cli",
+        "path": "scripts/research_exhibits.py",
+        "evidence": "`if __name__ == '__main__'` at scripts/research_exhibits.py:37"
+      },
+      {
+        "kind": "cli",
+        "path": "scripts/research_ingest.py",
+        "evidence": "`if __name__ == '__main__'` at scripts/research_ingest.py:59"
+      },
+      {
+        "kind": "cli",
+        "path": "scripts/research_market.py",
+        "evidence": "`if __name__ == '__main__'` at scripts/research_market.py:52"
+      },
+      {
+        "kind": "cli",
+        "path": "scripts/research_relative.py",
+        "evidence": "`if __name__ == '__main__'` at scripts/research_relative.py:39"
+      },
+      {
+        "kind": "server",
+        "path": "scripts/research_service.py",
+        "evidence": "`HTTPServer(` at scripts/research_service.py:282"
+      },
+      {
+        "kind": "cli",
+        "path": "scripts/research_sources.py",
+        "evidence": "`if __name__ == '__main__'` at scripts/research_sources.py:73"
+      },
+      {
+        "kind": "cli",
+        "path": "scripts/serve_dashboard.py",
+        "evidence": "`if __name__ == \"__main__\"` at scripts/serve_dashboard.py:903"
+      },
+      {
+        "kind": "cli",
+        "path": "scripts/structure_compare.py",
+        "evidence": "`if __name__ == '__main__'` at scripts/structure_compare.py:288"
+      },
+      {
+        "kind": "cli",
+        "path": "scripts/trades_p3.py",
+        "evidence": "`if __name__ == \"__main__\"` at scripts/trades_p3.py:211"
+      },
+      {
+        "kind": "cli",
+        "path": "scripts/verify_commentary.py",
+        "evidence": "`if __name__ == \"__main__\"` at scripts/verify_commentary.py:55"
+      },
+      {
+        "kind": "cli",
+        "path": "scripts/verify_exp004.py",
+        "evidence": "`if __name__ == \"__main__\"` at scripts/verify_exp004.py:131"
+      },
+      {
+        "kind": "cli",
+        "path": "scripts/verify_exp005.py",
+        "evidence": "`if __name__ == \"__main__\"` at scripts/verify_exp005.py:153"
+      },
+      {
+        "kind": "cli",
+        "path": "scripts/verify_exp006.py",
+        "evidence": "`if __name__ == \"__main__\"` at scripts/verify_exp006.py:169"
+      },
+      {
+        "kind": "cli",
+        "path": "scripts/verify_exp007.py",
+        "evidence": "`if __name__ == \"__main__\"` at scripts/verify_exp007.py:175"
+      },
+      {
+        "kind": "cli",
+        "path": "scripts/verify_exp008.py",
+        "evidence": "`if __name__ == \"__main__\"` at scripts/verify_exp008.py:190"
+      },
+      {
+        "kind": "cli",
+        "path": "scripts/verify_p2.py",
+        "evidence": "`if __name__ == \"__main__\"` at scripts/verify_p2.py:119"
+      },
+      {
+        "kind": "cli",
+        "path": "scripts/verify_p2b.py",
+        "evidence": "`if __name__ == \"__main__\"` at scripts/verify_p2b.py:81"
+      },
+      {
+        "kind": "cli",
+        "path": "scripts/verify_p2c.py",
+        "evidence": "`if __name__ == \"__main__\"` at scripts/verify_p2c.py:64"
+      },
+      {
+        "kind": "cli",
+        "path": "scripts/verify_p3.py",
+        "evidence": "`if __name__ == \"__main__\"` at scripts/verify_p3.py:127"
+      },
+      {
+        "kind": "cli",
+        "path": "scripts/verify_p4.py",
+        "evidence": "`if __name__ == \"__main__\"` at scripts/verify_p4.py:79"
+      },
+      {
+        "kind": "cli",
+        "path": "scripts/verify_p5kr.py",
+        "evidence": "`if __name__ == \"__main__\"` at scripts/verify_p5kr.py:125"
+      },
+      {
+        "kind": "cli",
+        "path": "skills/chart-assistant/scripts/chartctl.py",
+        "evidence": "`if __name__=='__main__'` at skills/chart-assistant/scripts/chartctl.py:173"
+      },
+      {
+        "kind": "cli",
+        "path": "skills/toss-api-skill/scripts/chartctl.py",
+        "evidence": "`if __name__=='__main__'` at skills/toss-api-skill/scripts/chartctl.py:173"
+      },
+      {
+        "kind": "cli",
+        "path": "tools/audit-pattern-profiles.py",
+        "evidence": "`if __name__=='__main__'` at tools/audit-pattern-profiles.py:63"
+      },
+      {
+        "kind": "cli",
+        "path": "tools/audit-patterns.py",
+        "evidence": "`if __name__ == '__main__'` at tools/audit-patterns.py:216"
+      },
+      {
+        "kind": "cli",
+        "path": "tools/audit-source-lines.py",
+        "evidence": "`if __name__ == '__main__'` at tools/audit-source-lines.py:56"
+      },
+      {
+        "kind": "cli",
+        "path": "tools/audit-strategies.py",
+        "evidence": "`if __name__=='__main__'` at tools/audit-strategies.py:104"
+      },
+      {
+        "kind": "server",
+        "path": "tools/bench-sector-explorer.py",
+        "evidence": "`HTTPServer(` at tools/bench-sector-explorer.py:769"
+      },
+      {
+        "kind": "cli",
+        "path": "tools/build-public-release.py",
+        "evidence": "`if __name__ == '__main__'` at tools/build-public-release.py:188"
+      },
+      {
+        "kind": "cli",
+        "path": "tools/check-public-tree.py",
+        "evidence": "`if __name__ == '__main__'` at tools/check-public-tree.py:50"
+      },
+      {
+        "kind": "cli",
+        "path": "tools/configure-import-roots.py",
+        "evidence": "`if __name__ == '__main__'` at tools/configure-import-roots.py:39"
+      },
+      {
+        "kind": "cli",
+        "path": "tools/install-desktop-shortcut.py",
+        "evidence": "`if __name__ == '__main__'` at tools/install-desktop-shortcut.py:103"
+      },
+      {
+        "kind": "cli",
+        "path": "tools/install-sector-engine.py",
+        "evidence": "`if __name__ == '__main__'` at tools/install-sector-engine.py:63"
+      },
+      {
+        "kind": "cli",
+        "path": "tools/verify-package.py",
+        "evidence": "`if __name__ == '__main__'` at tools/verify-package.py:95"
+      }
+    ],
+    "dependencies": [
+      {
+        "name": "market-cache",
+        "declared": false,
+        "used_by": 7,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "local-http",
+        "declared": false,
+        "used_by": 5,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "screener-data",
+        "declared": false,
+        "used_by": 5,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "market-store",
+        "declared": false,
+        "used_by": 4,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "monitor-service",
+        "declared": false,
+        "used_by": 4,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "sector-screener",
+        "declared": false,
+        "used_by": 4,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "analysis-jobs",
+        "declared": false,
+        "used_by": 3,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "exchange-calendars",
+        "declared": true,
+        "used_by": 3,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "horizontal-patterns",
+        "declared": false,
+        "used_by": 3,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "pattern-profiles",
+        "declared": false,
+        "used_by": 3,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "pattern-service",
+        "declared": false,
+        "used_by": 3,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "request-scheduler",
+        "declared": false,
+        "used_by": 3,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "sector-catalog",
+        "declared": false,
+        "used_by": 3,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "sector-explorer",
+        "declared": false,
+        "used_by": 3,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "serve-dashboard",
+        "declared": false,
+        "used_by": 3,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "time-contract",
+        "declared": false,
+        "used_by": 3,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "toss-market",
+        "declared": false,
+        "used_by": 3,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "cases",
+        "declared": false,
+        "used_by": 2,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "flag-patterns",
+        "declared": false,
+        "used_by": 2,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "indicators",
+        "declared": false,
+        "used_by": 2,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "kr-p5",
+        "declared": false,
+        "used_by": 2,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "pattern-math",
+        "declared": false,
+        "used_by": 2,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "pattern-window",
+        "declared": false,
+        "used_by": 2,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "research-supervisor",
+        "declared": false,
+        "used_by": 2,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "sector-feature",
+        "declared": false,
+        "used_by": 2,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "sector-reply",
+        "declared": false,
+        "used_by": 2,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "signals",
+        "declared": false,
+        "used_by": 2,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "triangle-patterns",
+        "declared": false,
+        "used_by": 2,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "yfinance",
+        "declared": true,
+        "used_by": 2,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "backtest-p4",
+        "declared": false,
+        "used_by": 1,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "candle-collection",
+        "declared": false,
+        "used_by": 1,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "chart-control",
+        "declared": false,
+        "used_by": 1,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "commentary",
+        "declared": false,
+        "used_by": 1,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "common",
+        "declared": false,
+        "used_by": 1,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "context-p2b",
+        "declared": false,
+        "used_by": 1,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "exchange-sessions",
+        "declared": false,
+        "used_by": 1,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "fetch-snapshot",
+        "declared": false,
+        "used_by": 1,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "h4-sessions",
+        "declared": false,
+        "used_by": 1,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "harness",
+        "declared": false,
+        "used_by": 1,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "intraday-timeframes",
+        "declared": false,
+        "used_by": 1,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "journal-p2c",
+        "declared": false,
+        "used_by": 1,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "minute-collection",
+        "declared": false,
+        "used_by": 1,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "opt-in",
+        "declared": false,
+        "used_by": 1,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "pattern-async",
+        "declared": false,
+        "used_by": 1,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "perf-probe",
+        "declared": false,
+        "used_by": 1,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "provider-budget",
+        "declared": false,
+        "used_by": 1,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "pyluach",
+        "declared": false,
+        "used_by": 1,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "pyside6",
+        "declared": false,
+        "used_by": 1,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "record",
+        "declared": false,
+        "used_by": 1,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "request-metrics",
+        "declared": false,
+        "used_by": 1,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "sector-watch",
+        "declared": false,
+        "used_by": 1,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "signal-snapshot",
+        "declared": false,
+        "used_by": 1,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "spec",
+        "declared": false,
+        "used_by": 1,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "structure-evidence-v2",
+        "declared": false,
+        "used_by": 1,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "structure-geometry-v2",
+        "declared": false,
+        "used_by": 1,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "structure-lifecycle-v2",
+        "declared": false,
+        "used_by": 1,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "structure-patterns",
+        "declared": false,
+        "used_by": 1,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "structure-v2-profiles",
+        "declared": false,
+        "used_by": 1,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "toss-catalog",
+        "declared": false,
+        "used_by": 1,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "toss-stream",
+        "declared": false,
+        "used_by": 1,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "trades-p3",
+        "declared": false,
+        "used_by": 1,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "universe",
+        "declared": false,
+        "used_by": 1,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "verify-p2",
+        "declared": false,
+        "used_by": 1,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "verify-p2b",
+        "declared": false,
+        "used_by": 1,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "verify-p3",
+        "declared": false,
+        "used_by": 1,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "websockets",
+        "declared": true,
+        "used_by": 1,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "webview",
+        "declared": false,
+        "used_by": 1,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "yahoo-quality",
+        "declared": false,
+        "used_by": 1,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "pandas",
+        "declared": true,
+        "used_by": 5,
+        "crates": "polars",
+        "fit": "partial",
+        "note": "Different API; port by behavior, not by call."
+      },
+      {
+        "name": "numpy",
+        "declared": true,
+        "used_by": 4,
+        "crates": "ndarray",
+        "fit": "partial",
+        "note": "Broadcasting and dtype rules differ; check numerics."
+      },
+      {
+        "name": "urllib3",
+        "declared": true,
+        "used_by": 0,
+        "crates": "reqwest",
+        "fit": "good",
+        "note": ""
+      }
+    ],
+    "pieces": [
+      {
+        "wave": 0,
+        "units": [
+          "lab/accounting/"
+        ],
+        "loc": 421,
+        "tangled": false
+      },
+      {
+        "wave": 0,
+        "units": [
+          "lab/engine/"
+        ],
+        "loc": 371,
+        "tangled": false
+      },
+      {
+        "wave": 0,
+        "units": [
+          "lab/execution/"
+        ],
+        "loc": 194,
+        "tangled": false
+      },
+      {
+        "wave": 0,
+        "units": [
+          "lab/ledger/"
+        ],
+        "loc": 772,
+        "tangled": false
+      },
+      {
+        "wave": 0,
+        "units": [
+          "prototype/fixture/"
+        ],
+        "loc": 68,
+        "tangled": false
+      },
+      {
+        "wave": 0,
+        "units": [
+          "run.py"
+        ],
+        "loc": 137,
+        "tangled": false
+      },
+      {
+        "wave": 0,
+        "units": [
+          "rust/analysis-jobs/verification/"
+        ],
+        "loc": 449,
+        "tangled": false
+      },
+      {
+        "wave": 0,
+        "units": [
+          "rust/low-entry/verification/"
+        ],
+        "loc": 105,
+        "tangled": false
+      },
+      {
+        "wave": 0,
+        "units": [
+          "rust/low-entry/verification/isolated/skills/chart-assistant/scripts/"
+        ],
+        "loc": 163,
+        "tangled": false
+      },
+      {
+        "wave": 0,
+        "units": [
+          "rust/market-cache/oracle/"
+        ],
+        "loc": 254,
+        "tangled": false
+      },
+      {
+        "wave": 0,
+        "units": [
+          "rust/market-calendar/tools/"
+        ],
+        "loc": 1020,
+        "tangled": false
+      },
+      {
+        "wave": 0,
+        "units": [
+          "rust/pattern-engine/oracle/"
+        ],
+        "loc": 317,
+        "tangled": false
+      },
+      {
+        "wave": 0,
+        "units": [
+          "rust/request-scheduler/verification/"
+        ],
+        "loc": 385,
+        "tangled": false
+      },
+      {
+        "wave": 0,
+        "units": [
+          "rust/screener-data/oracle/"
+        ],
+        "loc": 189,
+        "tangled": false
+      },
+      {
+        "wave": 0,
+        "units": [
+          "rust/sector-explorer/verification/"
+        ],
+        "loc": 260,
+        "tangled": false
+      },
+      {
+        "wave": 0,
+        "units": [
+          "rust/verification/offline-http/"
+        ],
+        "loc": 265,
+        "tangled": false
+      },
+      {
+        "wave": 0,
+        "units": [
+          "rust/verification/pattern-api/"
+        ],
+        "loc": 2635,
+        "tangled": false
+      },
+      {
+        "wave": 0,
+        "units": [
+          "rust/verification/screener-http/"
+        ],
+        "loc": 1683,
+        "tangled": false
+      },
+      {
+        "wave": 0,
+        "units": [
+          "rust/verification/tab-flow/"
+        ],
+        "loc": 1243,
+        "tangled": false
+      },
+      {
+        "wave": 0,
+        "units": [
+          "rust/volume-profile/oracle/"
+        ],
+        "loc": 205,
+        "tangled": false
+      },
+      {
+        "wave": 0,
+        "units": [
+          "scripts/ai_research/"
+        ],
+        "loc": 4126,
+        "tangled": false
+      },
+      {
+        "wave": 0,
+        "units": [
+          "skills/chart-assistant/scripts/"
+        ],
+        "loc": 163,
+        "tangled": false
+      },
+      {
+        "wave": 0,
+        "units": [
+          "skills/toss-api-skill/scripts/"
+        ],
+        "loc": 163,
+        "tangled": false
+      },
+      {
+        "wave": 0,
+        "units": [
+          "tools/"
+        ],
+        "loc": 2180,
+        "tangled": false
+      },
+      {
+        "wave": 1,
+        "units": [
+          "desktop.py"
+        ],
+        "loc": 260,
+        "tangled": false
+      },
+      {
+        "wave": 1,
+        "units": [
+          "desktop_qt.py"
+        ],
+        "loc": 565,
+        "tangled": false
+      },
+      {
+        "wave": 1,
+        "units": [
+          "lab/compare/"
+        ],
+        "loc": 302,
+        "tangled": false
+      },
+      {
+        "wave": 2,
+        "units": [
+          "lab/"
+        ],
+        "loc": 72,
+        "tangled": false
+      },
+      {
+        "wave": 2,
+        "units": [
+          "lab/api/"
+        ],
+        "loc": 289,
+        "tangled": false
+      },
+      {
+        "wave": 2,
+        "units": [
+          "lab/research/"
+        ],
+        "loc": 171,
+        "tangled": false
+      },
+      {
+        "wave": 3,
+        "units": [
+          "scripts/"
+        ],
+        "loc": 12052,
+        "tangled": false
+      }
+    ],
+    "decisions": [
+      {
+        "id": "D1",
+        "topic": "shape",
+        "question": "The app is a server, entered through desktop.py, desktop_qt.py, prototype/fixture/golden.py, run.py, rust/analysis-jobs/verification/record.py, rust/low-entry/verification/isolated/skills/chart-assistant/scripts/chartctl.py, rust/market-cache/oracle/concurrency.py, rust/market-cache/oracle/lifecycle.py, rust/market-cache/oracle/record.py, rust/market-calendar/tools/compare_queries.py, rust/market-calendar/tools/generate_calendar_data.py, rust/market-calendar/tools/reference_queries.py, rust/market-calendar/tools/reference_table.py, rust/pattern-engine/oracle/record.py, rust/screener-data/oracle/record.py, rust/sector-explorer/verification/record_original.py, rust/verification/offline-http/offline_server.py, rust/verification/offline-http/verify.py, rust/verification/pattern-api/compare_chartctl.py, rust/verification/pattern-api/fixture.py, rust/verification/pattern-api/host.py, rust/verification/pattern-api/record.py, rust/verification/pattern-api/replay.py, rust/verification/screener-http/baseline.py, rust/verification/screener-http/harness.py, rust/verification/screener-http/record.py, rust/verification/tab-flow/verify.py, rust/volume-profile/oracle/payload_cases.py, scripts/backtest_p4.py, scripts/build_dashboard.py, scripts/build_lab_entry.py, scripts/chart_p3.py, scripts/commentary.py, scripts/context_p2b.py, scripts/fetch_snapshot.py, scripts/indicators.py, scripts/journal_p2c.py, scripts/kr_p5.py, scripts/live_check.py, scripts/local_http.py, scripts/ornith_check.py, scripts/portfolio_exp007.py, scripts/research_analyze.py, scripts/research_exhibits.py, scripts/research_ingest.py, scripts/research_market.py, scripts/research_relative.py, scripts/research_service.py, scripts/research_sources.py, scripts/serve_dashboard.py, scripts/structure_compare.py, scripts/trades_p3.py, scripts/verify_commentary.py, scripts/verify_exp004.py, scripts/verify_exp005.py, scripts/verify_exp006.py, scripts/verify_exp007.py, scripts/verify_exp008.py, scripts/verify_p2.py, scripts/verify_p2b.py, scripts/verify_p2c.py, scripts/verify_p3.py, scripts/verify_p4.py, scripts/verify_p5kr.py, skills/chart-assistant/scripts/chartctl.py, skills/toss-api-skill/scripts/chartctl.py, tools/audit-pattern-profiles.py, tools/audit-patterns.py, tools/audit-source-lines.py, tools/audit-strategies.py, tools/bench-sector-explorer.py, tools/build-public-release.py, tools/check-public-tree.py, tools/configure-import-roots.py, tools/install-desktop-shortcut.py, tools/install-sector-engine.py, tools/verify-package.py. Port every entry point, in that shape?",
+        "recommendation": "Yes: an axum front door (`app front-door`) takes the server over first"
+      },
+      {
+        "id": "D2",
+        "topic": "blocked lab/ledger/",
+        "question": "lab/ledger/ is blocked: Uses dynamic code (eval, new Function or computed imports). Rework that part in Rust, or keep the unit outside?",
+        "recommendation": "Research the blocker first; then port it with the piece that uses it"
+      },
+      {
+        "id": "D3",
+        "topic": "blocked rust/market-calendar/tools/",
+        "question": "rust/market-calendar/tools/ is blocked: Uses dynamic code (eval, new Function or computed imports). Rework that part in Rust, or keep the unit outside?",
+        "recommendation": "Research the blocker first; then port it with the piece that uses it"
+      },
+      {
+        "id": "D4",
+        "topic": "blocked rust/verification/screener-http/",
+        "question": "rust/verification/screener-http/ is blocked: Uses dynamic code (eval, new Function or computed imports). Rework that part in Rust, or keep the unit outside?",
+        "recommendation": "Research the blocker first; then port it with the piece that uses it"
+      },
+      {
+        "id": "D5",
+        "topic": "blocked scripts/",
+        "question": "scripts/ is blocked: Uses dynamic code (eval, new Function or computed imports). Rework that part in Rust, or keep the unit outside?",
+        "recommendation": "Research the blocker first; then port it with the piece that uses it"
+      },
+      {
+        "id": "D6",
+        "topic": "blocked tools/",
+        "question": "tools/ is blocked: Uses dynamic code (eval, new Function or computed imports). Rework that part in Rust, or keep the unit outside?",
+        "recommendation": "Research the blocker first; then port it with the piece that uses it"
+      },
+      {
+        "id": "D7",
+        "topic": "dependency market-cache",
+        "question": "Which crate replaces market-cache (used by 7 units)?",
+        "recommendation": "Research it against primary sources into rust/research/market-cache.md before porting what uses it"
+      },
+      {
+        "id": "D8",
+        "topic": "dependency local-http",
+        "question": "Which crate replaces local-http (used by 5 units)?",
+        "recommendation": "Research it against primary sources into rust/research/local-http.md before porting what uses it"
+      },
+      {
+        "id": "D9",
+        "topic": "dependency screener-data",
+        "question": "Which crate replaces screener-data (used by 5 units)?",
+        "recommendation": "Research it against primary sources into rust/research/screener-data.md before porting what uses it"
+      },
+      {
+        "id": "D10",
+        "topic": "dependency market-store",
+        "question": "Which crate replaces market-store (used by 4 units)?",
+        "recommendation": "Research it against primary sources into rust/research/market-store.md before porting what uses it"
+      },
+      {
+        "id": "D11",
+        "topic": "dependency monitor-service",
+        "question": "Which crate replaces monitor-service (used by 4 units)?",
+        "recommendation": "Research it against primary sources into rust/research/monitor-service.md before porting what uses it"
+      },
+      {
+        "id": "D12",
+        "topic": "dependency sector-screener",
+        "question": "Which crate replaces sector-screener (used by 4 units)?",
+        "recommendation": "Research it against primary sources into rust/research/sector-screener.md before porting what uses it"
+      },
+      {
+        "id": "D13",
+        "topic": "dependency analysis-jobs",
+        "question": "Which crate replaces analysis-jobs (used by 3 units)?",
+        "recommendation": "Research it against primary sources into rust/research/analysis-jobs.md before porting what uses it"
+      },
+      {
+        "id": "D14",
+        "topic": "dependency exchange-calendars",
+        "question": "Which crate replaces exchange-calendars (used by 3 units)?",
+        "recommendation": "Research it against primary sources into rust/research/exchange-calendars.md before porting what uses it"
+      },
+      {
+        "id": "D15",
+        "topic": "dependency horizontal-patterns",
+        "question": "Which crate replaces horizontal-patterns (used by 3 units)?",
+        "recommendation": "Research it against primary sources into rust/research/horizontal-patterns.md before porting what uses it"
+      },
+      {
+        "id": "D16",
+        "topic": "dependency pattern-profiles",
+        "question": "Which crate replaces pattern-profiles (used by 3 units)?",
+        "recommendation": "Research it against primary sources into rust/research/pattern-profiles.md before porting what uses it"
+      },
+      {
+        "id": "D17",
+        "topic": "dependency pattern-service",
+        "question": "Which crate replaces pattern-service (used by 3 units)?",
+        "recommendation": "Research it against primary sources into rust/research/pattern-service.md before porting what uses it"
+      },
+      {
+        "id": "D18",
+        "topic": "dependency request-scheduler",
+        "question": "Which crate replaces request-scheduler (used by 3 units)?",
+        "recommendation": "Research it against primary sources into rust/research/request-scheduler.md before porting what uses it"
+      },
+      {
+        "id": "D19",
+        "topic": "dependency sector-catalog",
+        "question": "Which crate replaces sector-catalog (used by 3 units)?",
+        "recommendation": "Research it against primary sources into rust/research/sector-catalog.md before porting what uses it"
+      },
+      {
+        "id": "D20",
+        "topic": "dependency sector-explorer",
+        "question": "Which crate replaces sector-explorer (used by 3 units)?",
+        "recommendation": "Research it against primary sources into rust/research/sector-explorer.md before porting what uses it"
+      },
+      {
+        "id": "D21",
+        "topic": "dependency serve-dashboard",
+        "question": "Which crate replaces serve-dashboard (used by 3 units)?",
+        "recommendation": "Research it against primary sources into rust/research/serve-dashboard.md before porting what uses it"
+      },
+      {
+        "id": "D22",
+        "topic": "dependency time-contract",
+        "question": "Which crate replaces time-contract (used by 3 units)?",
+        "recommendation": "Research it against primary sources into rust/research/time-contract.md before porting what uses it"
+      },
+      {
+        "id": "D23",
+        "topic": "dependency toss-market",
+        "question": "Which crate replaces toss-market (used by 3 units)?",
+        "recommendation": "Research it against primary sources into rust/research/toss-market.md before porting what uses it"
+      },
+      {
+        "id": "D24",
+        "topic": "dependency cases",
+        "question": "Which crate replaces cases (used by 2 units)?",
+        "recommendation": "Research it against primary sources into rust/research/cases.md before porting what uses it"
+      },
+      {
+        "id": "D25",
+        "topic": "dependency flag-patterns",
+        "question": "Which crate replaces flag-patterns (used by 2 units)?",
+        "recommendation": "Research it against primary sources into rust/research/flag-patterns.md before porting what uses it"
+      },
+      {
+        "id": "D26",
+        "topic": "dependency indicators",
+        "question": "Which crate replaces indicators (used by 2 units)?",
+        "recommendation": "Research it against primary sources into rust/research/indicators.md before porting what uses it"
+      },
+      {
+        "id": "D27",
+        "topic": "dependency kr-p5",
+        "question": "Which crate replaces kr-p5 (used by 2 units)?",
+        "recommendation": "Research it against primary sources into rust/research/kr-p5.md before porting what uses it"
+      },
+      {
+        "id": "D28",
+        "topic": "dependency pattern-math",
+        "question": "Which crate replaces pattern-math (used by 2 units)?",
+        "recommendation": "Research it against primary sources into rust/research/pattern-math.md before porting what uses it"
+      },
+      {
+        "id": "D29",
+        "topic": "dependency pattern-window",
+        "question": "Which crate replaces pattern-window (used by 2 units)?",
+        "recommendation": "Research it against primary sources into rust/research/pattern-window.md before porting what uses it"
+      },
+      {
+        "id": "D30",
+        "topic": "dependency research-supervisor",
+        "question": "Which crate replaces research-supervisor (used by 2 units)?",
+        "recommendation": "Research it against primary sources into rust/research/research-supervisor.md before porting what uses it"
+      },
+      {
+        "id": "D31",
+        "topic": "dependency sector-feature",
+        "question": "Which crate replaces sector-feature (used by 2 units)?",
+        "recommendation": "Research it against primary sources into rust/research/sector-feature.md before porting what uses it"
+      },
+      {
+        "id": "D32",
+        "topic": "dependency sector-reply",
+        "question": "Which crate replaces sector-reply (used by 2 units)?",
+        "recommendation": "Research it against primary sources into rust/research/sector-reply.md before porting what uses it"
+      },
+      {
+        "id": "D33",
+        "topic": "dependency signals",
+        "question": "Which crate replaces signals (used by 2 units)?",
+        "recommendation": "Research it against primary sources into rust/research/signals.md before porting what uses it"
+      },
+      {
+        "id": "D34",
+        "topic": "dependency triangle-patterns",
+        "question": "Which crate replaces triangle-patterns (used by 2 units)?",
+        "recommendation": "Research it against primary sources into rust/research/triangle-patterns.md before porting what uses it"
+      },
+      {
+        "id": "D35",
+        "topic": "dependency yfinance",
+        "question": "Which crate replaces yfinance (used by 2 units)?",
+        "recommendation": "Research it against primary sources into rust/research/yfinance.md before porting what uses it"
+      },
+      {
+        "id": "D36",
+        "topic": "dependency backtest-p4",
+        "question": "Which crate replaces backtest-p4 (used by 1 unit)?",
+        "recommendation": "Research it against primary sources into rust/research/backtest-p4.md before porting what uses it"
+      },
+      {
+        "id": "D37",
+        "topic": "dependency candle-collection",
+        "question": "Which crate replaces candle-collection (used by 1 unit)?",
+        "recommendation": "Research it against primary sources into rust/research/candle-collection.md before porting what uses it"
+      },
+      {
+        "id": "D38",
+        "topic": "dependency chart-control",
+        "question": "Which crate replaces chart-control (used by 1 unit)?",
+        "recommendation": "Research it against primary sources into rust/research/chart-control.md before porting what uses it"
+      },
+      {
+        "id": "D39",
+        "topic": "dependency commentary",
+        "question": "Which crate replaces commentary (used by 1 unit)?",
+        "recommendation": "Research it against primary sources into rust/research/commentary.md before porting what uses it"
+      },
+      {
+        "id": "D40",
+        "topic": "dependency common",
+        "question": "Which crate replaces common (used by 1 unit)?",
+        "recommendation": "Research it against primary sources into rust/research/common.md before porting what uses it"
+      },
+      {
+        "id": "D41",
+        "topic": "dependency context-p2b",
+        "question": "Which crate replaces context-p2b (used by 1 unit)?",
+        "recommendation": "Research it against primary sources into rust/research/context-p2b.md before porting what uses it"
+      },
+      {
+        "id": "D42",
+        "topic": "dependency exchange-sessions",
+        "question": "Which crate replaces exchange-sessions (used by 1 unit)?",
+        "recommendation": "Research it against primary sources into rust/research/exchange-sessions.md before porting what uses it"
+      },
+      {
+        "id": "D43",
+        "topic": "dependency fetch-snapshot",
+        "question": "Which crate replaces fetch-snapshot (used by 1 unit)?",
+        "recommendation": "Research it against primary sources into rust/research/fetch-snapshot.md before porting what uses it"
+      },
+      {
+        "id": "D44",
+        "topic": "dependency h4-sessions",
+        "question": "Which crate replaces h4-sessions (used by 1 unit)?",
+        "recommendation": "Research it against primary sources into rust/research/h4-sessions.md before porting what uses it"
+      },
+      {
+        "id": "D45",
+        "topic": "dependency harness",
+        "question": "Which crate replaces harness (used by 1 unit)?",
+        "recommendation": "Research it against primary sources into rust/research/harness.md before porting what uses it"
+      },
+      {
+        "id": "D46",
+        "topic": "dependency intraday-timeframes",
+        "question": "Which crate replaces intraday-timeframes (used by 1 unit)?",
+        "recommendation": "Research it against primary sources into rust/research/intraday-timeframes.md before porting what uses it"
+      },
+      {
+        "id": "D47",
+        "topic": "dependency journal-p2c",
+        "question": "Which crate replaces journal-p2c (used by 1 unit)?",
+        "recommendation": "Research it against primary sources into rust/research/journal-p2c.md before porting what uses it"
+      },
+      {
+        "id": "D48",
+        "topic": "dependency minute-collection",
+        "question": "Which crate replaces minute-collection (used by 1 unit)?",
+        "recommendation": "Research it against primary sources into rust/research/minute-collection.md before porting what uses it"
+      },
+      {
+        "id": "D49",
+        "topic": "dependency opt-in",
+        "question": "Which crate replaces opt-in (used by 1 unit)?",
+        "recommendation": "Research it against primary sources into rust/research/opt-in.md before porting what uses it"
+      },
+      {
+        "id": "D50",
+        "topic": "dependency pattern-async",
+        "question": "Which crate replaces pattern-async (used by 1 unit)?",
+        "recommendation": "Research it against primary sources into rust/research/pattern-async.md before porting what uses it"
+      },
+      {
+        "id": "D51",
+        "topic": "dependency perf-probe",
+        "question": "Which crate replaces perf-probe (used by 1 unit)?",
+        "recommendation": "Research it against primary sources into rust/research/perf-probe.md before porting what uses it"
+      },
+      {
+        "id": "D52",
+        "topic": "dependency provider-budget",
+        "question": "Which crate replaces provider-budget (used by 1 unit)?",
+        "recommendation": "Research it against primary sources into rust/research/provider-budget.md before porting what uses it"
+      },
+      {
+        "id": "D53",
+        "topic": "dependency pyluach",
+        "question": "Which crate replaces pyluach (used by 1 unit)?",
+        "recommendation": "Research it against primary sources into rust/research/pyluach.md before porting what uses it"
+      },
+      {
+        "id": "D54",
+        "topic": "dependency pyside6",
+        "question": "Which crate replaces pyside6 (used by 1 unit)?",
+        "recommendation": "Research it against primary sources into rust/research/pyside6.md before porting what uses it"
+      },
+      {
+        "id": "D55",
+        "topic": "dependency record",
+        "question": "Which crate replaces record (used by 1 unit)?",
+        "recommendation": "Research it against primary sources into rust/research/record.md before porting what uses it"
+      },
+      {
+        "id": "D56",
+        "topic": "dependency request-metrics",
+        "question": "Which crate replaces request-metrics (used by 1 unit)?",
+        "recommendation": "Research it against primary sources into rust/research/request-metrics.md before porting what uses it"
+      },
+      {
+        "id": "D57",
+        "topic": "dependency sector-watch",
+        "question": "Which crate replaces sector-watch (used by 1 unit)?",
+        "recommendation": "Research it against primary sources into rust/research/sector-watch.md before porting what uses it"
+      },
+      {
+        "id": "D58",
+        "topic": "dependency signal-snapshot",
+        "question": "Which crate replaces signal-snapshot (used by 1 unit)?",
+        "recommendation": "Research it against primary sources into rust/research/signal-snapshot.md before porting what uses it"
+      },
+      {
+        "id": "D59",
+        "topic": "dependency spec",
+        "question": "Which crate replaces spec (used by 1 unit)?",
+        "recommendation": "Research it against primary sources into rust/research/spec.md before porting what uses it"
+      },
+      {
+        "id": "D60",
+        "topic": "dependency structure-evidence-v2",
+        "question": "Which crate replaces structure-evidence-v2 (used by 1 unit)?",
+        "recommendation": "Research it against primary sources into rust/research/structure-evidence-v2.md before porting what uses it"
+      },
+      {
+        "id": "D61",
+        "topic": "dependency structure-geometry-v2",
+        "question": "Which crate replaces structure-geometry-v2 (used by 1 unit)?",
+        "recommendation": "Research it against primary sources into rust/research/structure-geometry-v2.md before porting what uses it"
+      },
+      {
+        "id": "D62",
+        "topic": "dependency structure-lifecycle-v2",
+        "question": "Which crate replaces structure-lifecycle-v2 (used by 1 unit)?",
+        "recommendation": "Research it against primary sources into rust/research/structure-lifecycle-v2.md before porting what uses it"
+      },
+      {
+        "id": "D63",
+        "topic": "dependency structure-patterns",
+        "question": "Which crate replaces structure-patterns (used by 1 unit)?",
+        "recommendation": "Research it against primary sources into rust/research/structure-patterns.md before porting what uses it"
+      },
+      {
+        "id": "D64",
+        "topic": "dependency structure-v2-profiles",
+        "question": "Which crate replaces structure-v2-profiles (used by 1 unit)?",
+        "recommendation": "Research it against primary sources into rust/research/structure-v2-profiles.md before porting what uses it"
+      },
+      {
+        "id": "D65",
+        "topic": "dependency toss-catalog",
+        "question": "Which crate replaces toss-catalog (used by 1 unit)?",
+        "recommendation": "Research it against primary sources into rust/research/toss-catalog.md before porting what uses it"
+      },
+      {
+        "id": "D66",
+        "topic": "dependency toss-stream",
+        "question": "Which crate replaces toss-stream (used by 1 unit)?",
+        "recommendation": "Research it against primary sources into rust/research/toss-stream.md before porting what uses it"
+      },
+      {
+        "id": "D67",
+        "topic": "dependency trades-p3",
+        "question": "Which crate replaces trades-p3 (used by 1 unit)?",
+        "recommendation": "Research it against primary sources into rust/research/trades-p3.md before porting what uses it"
+      },
+      {
+        "id": "D68",
+        "topic": "dependency universe",
+        "question": "Which crate replaces universe (used by 1 unit)?",
+        "recommendation": "Research it against primary sources into rust/research/universe.md before porting what uses it"
+      },
+      {
+        "id": "D69",
+        "topic": "dependency verify-p2",
+        "question": "Which crate replaces verify-p2 (used by 1 unit)?",
+        "recommendation": "Research it against primary sources into rust/research/verify-p2.md before porting what uses it"
+      },
+      {
+        "id": "D70",
+        "topic": "dependency verify-p2b",
+        "question": "Which crate replaces verify-p2b (used by 1 unit)?",
+        "recommendation": "Research it against primary sources into rust/research/verify-p2b.md before porting what uses it"
+      },
+      {
+        "id": "D71",
+        "topic": "dependency verify-p3",
+        "question": "Which crate replaces verify-p3 (used by 1 unit)?",
+        "recommendation": "Research it against primary sources into rust/research/verify-p3.md before porting what uses it"
+      },
+      {
+        "id": "D72",
+        "topic": "dependency websockets",
+        "question": "Which crate replaces websockets (used by 1 unit)?",
+        "recommendation": "Research it against primary sources into rust/research/websockets.md before porting what uses it"
+      },
+      {
+        "id": "D73",
+        "topic": "dependency webview",
+        "question": "Which crate replaces webview (used by 1 unit)?",
+        "recommendation": "Research it against primary sources into rust/research/webview.md before porting what uses it"
+      },
+      {
+        "id": "D74",
+        "topic": "dependency yahoo-quality",
+        "question": "Which crate replaces yahoo-quality (used by 1 unit)?",
+        "recommendation": "Research it against primary sources into rust/research/yahoo-quality.md before porting what uses it"
+      },
+      {
+        "id": "D75",
+        "topic": "dependency pandas",
+        "question": "pandas maps to polars only in part (used by 5 units; Different API; port by behavior, not by call). Use it?",
+        "recommendation": "Use polars, and record cases for the behavior it does not cover"
+      },
+      {
+        "id": "D76",
+        "topic": "dependency numpy",
+        "question": "numpy maps to ndarray only in part (used by 4 units; Broadcasting and dtype rules differ; check numerics). Use it?",
+        "recommendation": "Use ndarray, and record cases for the behavior it does not cover"
+      }
+    ]
+  }
+}

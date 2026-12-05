@@ -1,0 +1,33 @@
+[package]
+name = "screener-data-feature-union"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[workspace]
+resolver = "2"
+
+[dependencies]
+chart-screener-data = { path = ".." }
+chart-entry-core = { path = "../../core" }
+chart-pattern-api = { path = "../../pattern-api" }
+chartctl = { path = "../../chartctl" }
+chart-sector-explorer = { path = "../../sector-explorer" }
+chart-json-compat = { path = "../../json-compat" }
+chart-market-store = { path = "../../market-store" }
+chart-market-calendar = { path = "../../market-calendar" }
+chrono = { version = "0.4.45", default-features = false, features = ["std", "serde"] }
+serde_json = { version = "=1.0.154", features = ["preserve_order", "arbitrary_precision", "float_roundtrip"] }
+rusqlite = { version = "=0.32.1", features = ["bundled", "backup"] }
+
+[[test]]
+name = "contract-union"
+path = "../tests/contract.rs"
+
+[[test]]
+name = "race-union"
+path = "../tests/race.rs"
+
+[[test]]
+name = "time-formats-union"
+path = "../tests/time_formats.rs"

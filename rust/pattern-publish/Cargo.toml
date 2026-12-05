@@ -1,0 +1,19 @@
+[package]
+name = "chart-pattern-publish"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[dependencies]
+chart-pattern-engine = { path = "../pattern-engine" }
+chart-pattern-api = { path = "../pattern-api" }
+chart-market-store = { path = "../market-store" }
+chart-market-universe = { path = "../market-universe" }
+chrono = { version = "=0.4.45", default-features = false, features = ["std"] }
+rusqlite = { version = "=0.32.1", features = ["bundled", "backup"] }
+serde_json = { version = "=1.0.154", features = ["preserve_order", "float_roundtrip", "arbitrary_precision"] }
+
+[dev-dependencies]
+chart-json-compat = { path = "../json-compat" }

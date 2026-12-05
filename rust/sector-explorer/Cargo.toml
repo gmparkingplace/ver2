@@ -1,0 +1,28 @@
+[workspace]
+members = ["."]
+resolver = "2"
+
+[package]
+name = "chart-sector-explorer"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+chart-sector-core = { path = "../sector" }
+chart-sector-catalog = { path = "../sector-catalog" }
+chart-json-compat = { path = "../json-compat" }
+chart-market-calendar = { path = "../market-calendar" }
+chart-screener-data = { path = "../screener-data" }
+chrono = { version = "=0.4.45", features = ["serde"] }
+serde = { version = "=1.0.229", features = ["derive"] }
+serde_json = { version = "=1.0.154", features = ["preserve_order", "float_roundtrip", "arbitrary_precision"] }
+sha2 = "=0.10.9"
+
+[dev-dependencies]
+chart-market-store = { path = "../market-store" }
+rusqlite = "=0.32.1"
+
+[[example]]
+name = "native-oracle"
+path = "verification/native_oracle.rs"

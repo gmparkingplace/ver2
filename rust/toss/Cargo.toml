@@ -1,0 +1,25 @@
+[package]
+name = "chart-toss"
+version = "0.1.0"
+edition = "2021"
+description = "명시적 인증 주입을 사용하는 토스 시세 수집기"
+license = "MIT"
+
+[workspace]
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order", "arbitrary_precision"] }
+chrono = { version = "0.4", features = ["serde"] }
+chrono-tz = "0.10"
+ureq = { version = "2.12", default-features = false, features = ["tls"] }
+tungstenite = { version = "0.26", features = ["rustls-tls-webpki-roots"] }
+url = "2"
+unicode-casefold = "0.2"
+chart-market-store = { path = "../market-store" }
+chart-market-cache = { path = "../market-cache" }
+chart-market-calendar = { path = "../market-calendar" }
+chart-request-scheduler = { path = "../request-scheduler" }
+
+[dev-dependencies]
+sha2 = "0.10"

@@ -1,0 +1,13 @@
+[package]
+name = "chart-trades-journal"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "위험 사이징·신호 원장·포트폴리오·규칙 해설의 순수 계산"
+
+[workspace]
+
+[dependencies]
+chart-entry-core = { path = "../core" }
+chart-json-compat = { path = "../json-compat" }
+serde_json = { version = "=1.0.154", features = ["preserve_order", "float_roundtrip", "arbitrary_precision"] }

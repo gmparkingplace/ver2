@@ -1,0 +1,24 @@
+[package]
+name = "chart-market-calendar"
+version = "0.1.0"
+edition = "2021"
+publish = false
+license = "Apache-2.0"
+description = "Offline XNYS/XKRX regular-session calendar ported from exchange_calendars 4.13.2"
+
+# This crate is intentionally its own workspace. It lives under rust/ but must
+# not change, join, or depend on the existing chart-assistant workspace root.
+[workspace]
+
+[dependencies]
+chrono = { version = "0.4.45", default-features = false, features = ["std"] }
+serde_json = { version = "1.0.154", features = ["preserve_order"] }
+sha2 = "0.10.9"
+
+[lib]
+name = "chart_market_calendar"
+path = "src/lib.rs"
+
+[[bin]]
+name = "market-calendar"
+path = "src/bin/market-calendar.rs"

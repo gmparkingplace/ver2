@@ -1,0 +1,24 @@
+[package]
+name = "chart-assistant-desktop"
+version = "0.2.0"
+edition = "2021"
+publish = false
+
+# 독립 워크스페이스: 상위 rust/Cargo.toml의 멤버가 아니다.
+[workspace]
+
+[dependencies]
+tao = "0.38"
+wry = "0.58"
+# wry 가 내부적으로 쓰는 webkit2gtk 와 같은 버전이어야 스냅샷·설정 API에 접근할 수 있다.
+webkit2gtk = "3.1"
+cairo-rs = { version = "0.22", features = ["png"] }
+serde_json = "1.0"
+gtk = "0.19"
+
+[dev-dependencies]
+x11rb = { version = "0.14", features = ["xtest"] }
+
+# 예제 전용 dev-dependency(x11rb)를 lib/bin 이 쓰지 않는다는 Cargo 경고를 끈다.
+[lints.cargo]
+unused_dependencies = "allow"

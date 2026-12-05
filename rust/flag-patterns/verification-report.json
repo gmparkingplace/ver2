@@ -1,0 +1,22 @@
+{
+  "cases": 737,
+  "matched": 718,
+  "differences": 19,
+  "matching_successes": 708,
+  "matching_errors": 10,
+  "remaining": {
+    "shared_fit": 16,
+    "shared_error_text": 3
+  },
+  "files": {
+    "Cargo.toml": "33daa9bdb480161d825ce45383c732e3b611b8bbc5f688a31c96b2c97e8ce93e",
+    "Cargo.lock": "2ce2f03da3ac3b40417e302272027c45ad07da4490e9fe2d3174893ed761538a",
+    "src/lib.rs": "f75a81b38c3cec9bcf4ce70800eb7ed628f723adea25dab8be5886c696a1960e",
+    "tests/original.rs": "b7040489bb509533f69d8adf3aea5611d8bb5a9c667060621d99cf3934471d34",
+    "rustfmt.toml": "93ed1668bb2ca659e88711456b72320bf2f53369ecf278c4a61af0cb63cc3a1e",
+    "oracle/record-report.json": "ff626089572115f1b7e85b4c0936dbdd609de656407f641530ec2ce89838eb6f",
+    "oracle/edges-report.json": "0bae29e84a503f25fb96c37fe481c1d8deb8dba45efd5376590b8530e7f9e7a4",
+    "oracle/segments-report.json": "859900cf1797ba089c0f73116f4b1914444d14f1431e38c4def4aa17ae59bda6",
+    "release-test.log": "554f1672099f2e33a63bb3b7b7c7703e4454e77b3e62d3937e5825d17d7e38d9"
+  }
+}

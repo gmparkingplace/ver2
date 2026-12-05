@@ -1,0 +1,20 @@
+[package]
+name = "chart-calc-core"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[dependencies]
+serde_json = { version = "=1.0.154", features = ["preserve_order", "arbitrary_precision", "float_roundtrip"] }
+chart-json-compat = { path = "../json-compat" }
+chrono = { version = "=0.4.45", default-features = false, features = ["std"] }
+chrono-tz = "=0.10.4"
+
+[lib]
+name = "chart_calc_core"
+
+[[bin]]
+name = "chart-calc"
+path = "src/main.rs"

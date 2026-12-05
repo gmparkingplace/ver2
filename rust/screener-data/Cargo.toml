@@ -1,0 +1,19 @@
+[package]
+name = "chart-screener-data"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[workspace]
+resolver = "2"
+
+[dependencies]
+chart-market-calendar = { path = "../market-calendar" }
+chart-market-universe = { path = "../market-universe" }
+chart-market-store = { path = "../market-store" }
+chart-json-compat = { path = "../json-compat" }
+chrono = { version = "0.4.45", default-features = false, features = ["std"] }
+serde_json = { version = "=1.0.154", features = ["preserve_order", "arbitrary_precision", "float_roundtrip"] }
+
+[dev-dependencies]
+rusqlite = { version = "=0.32.1", features = ["bundled", "backup"] }

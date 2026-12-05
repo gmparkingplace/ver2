@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "benchmark": "IWM",
+  "sectors": [
+    {"symbol": "XLK", "name": "기술", "groups": [
+      {"name": "반도체 장비·소재", "members": [
+        {"symbol": "AEHR", "name": "Aehr Test Systems", "source": "https://stockanalysis.com/stocks/aehr/company/"}
+      ]},
+      {"name": "전자·컴퓨터 유통", "members": [
+        {"symbol": "CLMB", "name": "Climb Global Solutions", "source": "https://stockanalysis.com/stocks/clmb/company/"}
+      ]}
+    ]},
+    {"symbol": "XLF", "name": "금융", "groups": []},
+    {"symbol": "XLV", "name": "헬스케어", "groups": []},
+    {"symbol": "XLY", "name": "경기소비재", "groups": []},
+    {"symbol": "XLP", "name": "필수소비재", "groups": []},
+    {"symbol": "XLE", "name": "에너지", "groups": []},
+    {"symbol": "XLI", "name": "산업재", "groups": [
+      {"name": "특수 산업기계", "members": [
+        {"symbol": "HLIO", "name": "Helios Technologies", "source": "https://stockanalysis.com/stocks/hlio/company/"},
+        {"symbol": "TNC", "name": "Tennant Company", "source": "https://stockanalysis.com/stocks/tnc/company/"}
+      ]}
+    ]},
+    {"symbol": "XLB", "name": "소재", "groups": []},
+    {"symbol": "XLRE", "name": "부동산", "groups": []},
+    {"symbol": "XLU", "name": "유틸리티", "groups": []},
+    {"symbol": "XLC", "name": "커뮤니케이션", "groups": [
+      {"name": "인터넷 콘텐츠·정보", "members": [
+        {"symbol": "EVER", "name": "EverQuote", "source": "https://stockanalysis.com/stocks/ever/company/"},
+        {"symbol": "UPWK", "name": "Upwork", "source": "https://stockanalysis.com/stocks/upwk/company/"}
+      ]}
+    ]}
+  ]
+}

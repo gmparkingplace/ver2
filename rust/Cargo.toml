@@ -1,0 +1,4 @@
+[workspace]
+resolver = "2"
+members = ["app", "core", "sector", "offline-server", "chartctl", "low-entry", "market-store", "volume-profile", "js-json", "json-compat", "observation", "pattern-api", "market-universe", "chart-view", "saved-api", "ian-patterns"]
+exclude = ["ui-assets", "trades-journal", "market-calendar", "sector-catalog", "sector-explorer", "screener-data", "analysis-jobs", "market-cache", "request-scheduler", "frame-meta", "market-response", "pattern-engine", "pattern-publish", "pattern-profiles", "flag-patterns", "triangle-patterns", "structure-patterns", "pattern-async", "service-policy", "aux-api", "research", "renderer", "desktop", "toss", "yahoo-fetch", "collector", "realtime", "structure-evidence", "sector-watch"]

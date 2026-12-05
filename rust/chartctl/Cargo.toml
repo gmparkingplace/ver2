@@ -1,0 +1,19 @@
+[package]
+name = "chartctl"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+ryu = "1.0.23"
+serde_json = { version = "1.0.154", features = ["preserve_order", "float_roundtrip"] }
+chart-volume-profile = { path = "../volume-profile" }
+chart-low-entry = { path = "../low-entry" }
+chart-js-json = { path = "../js-json" }
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "chartctl"
+path = "src/main.rs"

@@ -1,0 +1,17 @@
+[package]
+name = "chart-observation-core"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+serde_json = { version = "1.0.154", features = ["preserve_order", "float_roundtrip"] }
+chart-js-json = { path = "../js-json" }
+
+[lib]
+name = "chart_observation_core"
+path = "src/lib.rs"
+
+[[bin]]
+name = "chart-observe"
+path = "src/bin/chart-observe.rs"

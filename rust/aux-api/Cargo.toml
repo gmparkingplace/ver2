@@ -1,0 +1,20 @@
+[package]
+name = "chart-aux-api"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "시그널 스냅샷·백테스트·모니터 조회의 독립 Rust 경계"
+
+[workspace]
+
+[dependencies]
+chart-analysis-jobs = { path = "../analysis-jobs" }
+chart-market-store = { path = "../market-store" }
+chart-market-universe = { path = "../market-universe" }
+chart-json-compat = { path = "../json-compat" }
+chart-offline-server = { path = "../offline-server" }
+chrono = { version = "=0.4.45", default-features = false, features = ["std"] }
+serde_json = { version = "=1.0.154", features = ["preserve_order", "float_roundtrip", "arbitrary_precision"] }
+
+[dev-dependencies]
+sha2 = "=0.10.9"

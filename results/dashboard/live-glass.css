@@ -1,0 +1,402 @@
+/* live-glass.css — 조작부에만 얇은 유리 질감
+   ------------------------------------------------------------------
+   목적
+     상단 헤더, 상단 도구 버튼, 메인 봉 주기 판, 전략군 전환, 대화상자 머리글,
+     관심종목 관리 요약에만 얇은 유리 표면을 입힌다. 차트·판단 카드·관심목록 행·
+     표·가격 숫자는 불투명 표면을 그대로 유지한다.
+
+   로드 위치
+     stable-layout.css 뒤(마지막). 따라서 이 파일은 레이아웃을 소유하지 않는다.
+     높이·최소높이·그리드·고정 슬롯·position 을 바꾸지 않고 배경·테두리·그림자·
+     필터·전환만 담당한다. (padding 은 430px 이하에서 가로 여백만 미세 조정한다.)
+
+   금지
+     - height/min-height/max-height/grid-template/position 변경
+     - #chart, #chartWrap, #verdictPanel, #entryPanel, .statusbox, #indicatorPanel,
+       #indicatorChart, #watchlistPanel, .wl-row, table, .detailGroup,
+       스크롤 목록·본문, .symbolPrice, #priceChange 에 필터·반투명 적용
+     - 전역 * 규칙, html/body 배경 재정의
+     - 상승/하락 색(한국·미국 설정) 정의
+     - !important (이 파일에는 한 건도 쓰지 않는다)
+
+   중첩 필터 금지
+     backdrop-filter 는 표면 한 겹만 소유한다. 유리 표면 안쪽 버튼은 반투명 배경과
+     1px 테두리·위쪽 하이라이트만 쓰고 자체 blur 를 걸지 않는다.
+
+   폴백
+     @supports not (backdrop-filter) → 불투명 단색
+     prefers-reduced-transparency: reduce → 필터 제거 + 불투명
+     forced-colors: active → 시스템 색
+     :root[data-glass="off"] → 기존 불투명 표면으로 복귀
+     prefers-reduced-motion: reduce → 전환 없음
+   ------------------------------------------------------------------ */
+
+:root {
+  --glass-blur: 10px;
+  --glass-saturate: 1.15;
+  --glass-line: rgba(255, 255, 255, .11);
+  --glass-line-soft: rgba(255, 255, 255, .08);
+  --glass-highlight: rgba(255, 255, 255, .08);
+  --glass-shadow-sm: 0 2px 8px rgba(0, 0, 0, .22);
+  --glass-duration: 140ms;
+}
+
+/* 1) 상단 헤더는 투명하게 둔다.
+   사용자 요청: 위치는 그대로 두고 가격 주변의 그라데이션 박스(배경·링·그림자·블러)를 없앤다.
+   레이아웃 높이와 슬롯은 stable-layout.css 가 그대로 소유한다. */
+.appHeader {
+  background: none;
+  background-image: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+
+/* 2) 상단 도구 버튼
+   #btnRefresh, #btnAuto, #btnLookup, #btnHelp, #openSettings, #openAnalysis 를
+   모두 포함한다. 헤더의 blur 레이어 위에 놓이므로 자체 필터는 쓰지 않는다.
+   :where(button) 로 기본 표면의 specificity 를 0,1,0 으로 낮춰, 기존의
+   button[aria-pressed]·hover·disabled 규칙(0,1,1 이상)이 항상 이기게 한다.
+   (그래서 #btnAuto 의 ON 선택색이 유리 칩에 덮이지 않는다.) */
+.topbar :where(button),
+.workspaceActions :where(button) {
+  background-color: var(--card);
+  background-color: color-mix(in srgb, var(--card) 90%, transparent);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, 0) 72%);
+  border-color: var(--glass-line);
+  box-shadow: inset 0 1px 0 var(--glass-highlight), var(--glass-shadow-sm);
+  transition: background-color var(--glass-duration) ease,
+              border-color var(--glass-duration) ease,
+              box-shadow var(--glass-duration) ease,
+              color var(--glass-duration) ease;
+}
+
+/* 기존 disabled 표면(불투명)을 유지한다. */
+.topbar button:disabled,
+.workspaceActions button:disabled {
+  background-color: var(--card);
+  background-image: none;
+  border-color: var(--line);
+  box-shadow: none;
+}
+
+/* 3) 검색·도구 묶음에는 배경 박스를 두지 않는다(투명). */
+
+/* 4) 메인 봉 주기 판
+   하나의 얇은 테두리 안에서 현재 선택만 불투명하게 남긴다. padding 을 바꾸지 않고
+   바깥 1px 링과 배경만 더한다. 기존 오른쪽 구분선은 링이 대신하므로 색만 비운다. */
+.mainTfBar {
+  background-color: var(--card);
+  background-color: color-mix(in srgb, var(--card) 86%, transparent);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, .04), rgba(255, 255, 255, 0) 80%);
+  border-right-color: transparent;
+  border-radius: 9px;
+  box-shadow: 0 0 0 1px var(--glass-line-soft),
+              inset 0 1px 0 var(--glass-highlight),
+              0 2px 6px rgba(0, 0, 0, .16);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  transition: background-color var(--glass-duration) ease,
+              box-shadow var(--glass-duration) ease;
+}
+
+/* 5) 전략군 전환
+   바깥 판만 유리다. 안쪽 선택 칩은 기존 불투명 선택색을 그대로 쓴다. */
+.strategyFamilySwitch {
+  background-color: var(--surface-secondary);
+  background-color: color-mix(in srgb, var(--surface-secondary) 88%, transparent);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, .05), rgba(255, 255, 255, 0) 72%);
+  border-color: var(--glass-line);
+  box-shadow: inset 0 1px 0 var(--glass-highlight), 0 4px 14px rgba(0, 0, 0, .24);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  transition: background-color var(--glass-duration) ease,
+              border-color var(--glass-duration) ease,
+              box-shadow var(--glass-duration) ease;
+}
+
+/* 6) 관심종목 관리 요약
+   작은 조작 요소 하나만 유리로. 목록·행·표는 손대지 않는다. 테두리 대신 안쪽
+   1px 링을 써서 min-height 28px 슬롯의 크기를 바꾸지 않는다. */
+.watchManage > summary {
+  background-color: var(--card);
+  background-color: color-mix(in srgb, var(--card) 88%, transparent);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, .05), rgba(255, 255, 255, 0) 80%);
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 1px var(--glass-line),
+              inset 0 1px 0 var(--glass-highlight),
+              var(--glass-shadow-sm);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  transition: background-color var(--glass-duration) ease,
+              box-shadow var(--glass-duration) ease;
+}
+
+/* 7) 대화상자 머리글
+   스크롤되는 본문 위에만 한 겹. 본문·표·목록은 불투명 그대로 둔다.
+   dark-workspace.css 의 96% 머리글 규칙보다 높은 specificity 로 90% 한 겹만 남긴다. */
+dialog.workspaceDialog > header.dialogHead,
+dialog.workspaceDialog > .dialogHead {
+  background-color: var(--card);
+  background-color: color-mix(in srgb, var(--card) 90%, transparent);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, .04), rgba(255, 255, 255, 0) 100%);
+  border-bottom-color: var(--glass-line);
+  box-shadow: inset 0 1px 0 var(--glass-highlight), 0 8px 22px rgba(0, 0, 0, .28);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  transition: background-color var(--glass-duration) ease,
+              box-shadow var(--glass-duration) ease;
+}
+
+/* 초점 윤곽은 지우지 않는다. 기존 outline 두께·색은 그대로 두고, 칩 사이 6px
+   간격 안에 들어오도록 offset 만 2px 로 줄인다. */
+.topbar button:focus-visible,
+.workspaceActions button:focus-visible,
+.mainTfBar button:focus-visible,
+.strategyFamilySwitch button:focus-visible,
+.watchManage > summary:focus-visible,
+.workspaceDialog .dialogHead button:focus-visible {
+  outline-offset: 2px;
+}
+
+/* ---------------------------------------------------------------- 폴백 */
+
+/* backdrop-filter 미지원: 불투명 단색 배경으로 되돌린다. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .appHeader {
+    background: none;
+    background-image: none;
+  }
+  .topbar :where(button),
+  .workspaceActions :where(button) {
+    background: var(--card);
+    background-image: none;
+  }
+  .mainTfBar {
+    background: var(--card);
+    background-image: none;
+  }
+  .strategyFamilySwitch {
+    background: var(--surface-secondary);
+    background-image: none;
+  }
+  .watchManage > summary {
+    background: var(--card);
+    background-image: none;
+  }
+  dialog.workspaceDialog > header.dialogHead,
+  dialog.workspaceDialog > .dialogHead {
+    background: var(--card);
+    background-image: none;
+  }
+}
+
+/* 운영체제가 투명도 줄이기를 요청하면 필터를 끄고 불투명 표면을 쓴다. */
+@media (prefers-reduced-transparency: reduce) {
+  .appHeader,
+  .topbar button,
+  .workspaceActions button,
+  .mainTfBar,
+  .strategyFamilySwitch,
+  .watchManage > summary,
+  dialog.workspaceDialog > header.dialogHead,
+  dialog.workspaceDialog > .dialogHead {
+    background-image: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .appHeader {
+    background-color: transparent;
+  }
+  .topbar :where(button),
+  .workspaceActions :where(button) {
+    background-color: var(--card);
+  }
+  .mainTfBar {
+    background-color: var(--card);
+  }
+  .strategyFamilySwitch {
+    background-color: var(--surface-secondary);
+  }
+  .watchManage > summary {
+    background-color: var(--card);
+  }
+  dialog.workspaceDialog > header.dialogHead,
+  dialog.workspaceDialog > .dialogHead {
+    background-color: var(--card);
+  }
+}
+
+/* ---------------------------------------------------------------- 반응형
+   기존 브레이크포인트(1180px, 1000px)에서는 유리 두께·블러만 줄인다.
+   레이아웃·고정 슬롯은 바꾸지 않는다. */
+@media (max-width: 1180px) {
+  :root {
+    --glass-blur: 8px;
+    --glass-saturate: 1.1;
+  }
+  .topbar :where(button),
+  .workspaceActions :where(button) {
+    box-shadow: inset 0 1px 0 var(--glass-highlight), 0 2px 6px rgba(0, 0, 0, .20);
+  }
+}
+
+@media (max-width: 1000px) {
+  :root {
+    --glass-blur: 7px;
+  }
+  .topbar :where(button),
+  .workspaceActions :where(button) {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06);
+  }
+}
+
+/* 390px 근처: 가로 여백만 줄여 헤더 버튼이 조금이라도 덜 밀리게 한다.
+   stable-layout 의 51px/41px 높이 규칙은 건드리지 않는다.
+   (고정 폭 76/100/36px 과 130px 그리드 열은 앞선 파일이 소유하므로 padding 만으로
+   넘침을 완전히 없앨 수는 없다. 상위에서 폭 규칙을 조정해야 한다.) */
+@media (max-width: 430px) {
+  :root {
+    --glass-blur: 6px;
+  }
+  .workspaceActions {
+    padding-left: 6px;
+    margin-left: 2px;
+  }
+  .workspaceActions button {
+    padding-inline: 6px;
+  }
+}
+
+/* 전환은 120~160ms 범위만 쓴다. 움직임 줄이기 설정에서는 전환을 끈다.
+   숫자(.symbolPrice, #priceChange)에는 전환을 걸지 않는다. */
+@media (prefers-reduced-motion: reduce) {
+  .appHeader,
+  .topbar button,
+  .workspaceActions button,
+  .mainTfBar,
+  .strategyFamilySwitch,
+  .watchManage > summary,
+  dialog.workspaceDialog > header.dialogHead,
+  dialog.workspaceDialog > .dialogHead {
+    transition: none;
+  }
+}
+
+/* 표시 설정에서 투명 효과를 끄면 기존 불투명 표면으로 정확히 되돌린다.
+   반응형 블록 뒤에 둔다. 앞선 미디어 규칙의 box-shadow 가 해제 상태를 덮지 않게 하기 위함이다.
+   :where() 로 data-glass 접두의 specificity 를 0 으로 만들어, hover·선택·disabled
+   같은 기존 상태 규칙이 계속 이기도록 한다. */
+:where(:root[data-glass="off"]) .appHeader {
+  background: transparent;
+  background-image: none;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+:where(:root[data-glass="off"]) .appHeader .topbar {
+  border-bottom-color: var(--line);
+}
+:where(:root[data-glass="off"]) .topbar :where(button),
+:where(:root[data-glass="off"]) .workspaceActions :where(button) {
+  background: var(--card);
+  background-image: none;
+  border-color: var(--line);
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+:where(:root[data-glass="off"]) .mainTfBar {
+  background: transparent;
+  background-image: none;
+  border-right-color: var(--line);
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+:where(:root[data-glass="off"]) .strategyFamilySwitch {
+  background: var(--surface-secondary);
+  background-image: none;
+  border-color: var(--line);
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+:where(:root[data-glass="off"]) .watchManage > summary {
+  background: transparent;
+  background-image: none;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+:where(:root[data-glass="off"]) dialog.workspaceDialog > header.dialogHead,
+:where(:root[data-glass="off"]) dialog.workspaceDialog > .dialogHead {
+  background: var(--card);
+  background-image: none;
+  border-bottom-color: var(--line);
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+:where(:root[data-glass="off"]) .symbolControls,
+:where(:root[data-glass="off"]) .toolbarActions {
+  background-image: none;
+}
+
+/* 강제 색상 모드: 시스템 색만 쓰고 필터·그림자를 제거한다.
+   시스템 접근성 설정이 사용자 설정(data-glass=off)보다 우선하므로 항상 마지막에 둔다. */
+@media (forced-colors: active) {
+  .strategyFamilySwitch,
+  .watchManage > summary,
+  dialog.workspaceDialog > header.dialogHead,
+  dialog.workspaceDialog > .dialogHead {
+    background: Canvas;
+    background-image: none;
+    border-color: CanvasText;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    color: CanvasText;
+  }
+  .topbar :where(button),
+  .workspaceActions :where(button),
+  .mainTfBar {
+    background: ButtonFace;
+    background-image: none;
+    border-color: ButtonBorder;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    color: ButtonText;
+  }
+}
+
+/* ------------------------------------------------------------------
+   새로 붙은 관찰 UI 보조 표면. 유리 규칙이 아니라 읽는 영역이며
+   backdrop-filter·반투명 배경을 쓰지 않는다(설계 3.1).
+   ------------------------------------------------------------------ */
+.glassPref {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 12px; color: var(--sub);
+}
+.basisObservationNote {
+  margin: 0 0 8px; font-size: 12px; line-height: 1.6; color: var(--sub);
+}
+#basisObservationBody { overflow-x: auto; scrollbar-gutter: stable; }
+#basisObservationBody:empty { display: none; }
+.basisObservationTable {
+  width: 100%; border-collapse: collapse;
+  font-size: 12px; line-height: 1.6;
+}
+.basisObservationTable th,
+.basisObservationTable td {
+  text-align: left; vertical-align: top;
+  padding: 6px 10px; border-bottom: 1px solid var(--line);
+}
+.basisObservationTable th {
+  width: 34%; max-width: 220px; padding-left: 0;
+  color: var(--sub); font-weight: 500; white-space: normal;
+}
+.basisObservationTable td { color: var(--ink); }
+.basisObservationTable tr:last-child th,
+.basisObservationTable tr:last-child td { border-bottom: 0; }

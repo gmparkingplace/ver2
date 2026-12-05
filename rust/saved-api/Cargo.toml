@@ -1,0 +1,16 @@
+[package]
+name = "chart-saved-api"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+chart-market-calendar = { path = "../market-calendar" }
+chart-market-store = { path = "../market-store" }
+chart-offline-server = { path = "../offline-server" }
+chart-screener-data = { path = "../screener-data" }
+chart-sector-catalog = { path = "../sector-catalog" }
+chart-sector-explorer = { path = "../sector-explorer" }
+chrono = "=0.4.45"
+serde = { version = "=1.0.229", features = ["derive"] }
+serde_json = { version = "=1.0.154", features = ["preserve_order", "float_roundtrip", "arbitrary_precision"] }

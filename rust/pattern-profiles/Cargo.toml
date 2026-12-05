@@ -1,0 +1,14 @@
+[package]
+name = "chart-pattern-profiles"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[dependencies]
+serde_json = { version = "=1.0.154", features = ["preserve_order", "float_roundtrip", "arbitrary_precision"] }
+chart-pattern-engine = { path = "../pattern-engine" }
+
+[dev-dependencies]
+chart-json-compat = { path = "../json-compat" }

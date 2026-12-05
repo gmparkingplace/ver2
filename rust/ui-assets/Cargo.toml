@@ -1,0 +1,11 @@
+# 빌드 생성 파일 — 재생성: python3 -B tools/embed-ui.py
+[package]
+name = "chart-ui-assets"
+version = "0.6.3"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[dependencies]
+chart-offline-server = { path = "../offline-server" }

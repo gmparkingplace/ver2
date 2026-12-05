@@ -1,0 +1,17 @@
+[package]
+name = "chart-research"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[workspace]
+
+[dependencies]
+chart-json-compat = { path = "../json-compat" }
+chart-offline-server = { path = "../offline-server" }
+rusqlite = { version = "=0.32.1", features = ["bundled", "backup"] }
+serde_json = { version = "=1.0.154", features = ["preserve_order", "arbitrary_precision", "float_roundtrip"] }
+chrono = { version = "=0.4.45", default-features = false, features = ["std"] }
+
+[dev-dependencies]
+sha2 = "=0.10.9"

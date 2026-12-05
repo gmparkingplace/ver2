@@ -1,0 +1,18 @@
+[package]
+name = "chart-sector-core"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = { version = "1.0.154", features = ["preserve_order", "float_roundtrip"] }
+chart-entry-core = { path = "../core" }
+
+[lib]
+name = "chart_sector_core"
+path = "src/lib.rs"
+
+[[bin]]
+name = "chart-sector"
+path = "src/bin/chart-sector.rs"

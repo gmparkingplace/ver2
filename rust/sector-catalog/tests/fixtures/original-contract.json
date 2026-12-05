@@ -1,0 +1,1044 @@
+{
+  "record": {
+    "original": "scripts/sector_catalog.py",
+    "consumers": "scripts/sector_explorer.py (catalog only), scripts/sector_screener.py (v1 projection)",
+    "source": "config/sector-catalog-v2.json",
+    "source_sha256": "5242b5218b5af62ebf2e2e4fa8eea4e3787a4e1a15abebbbce9e1c18250254ee",
+    "runs": 2,
+    "independent_processes": true,
+    "python": "3.14.4",
+    "original_sha256": "8d4c864be45bd66341611e6ad4b00987356f0e49a8e073bb6d745502438cb3cc",
+    "explorer_sha256": "46763f2a512671dfd2374488c2648a83fb0b883c438b1d045d9ad64158afdfd0",
+    "screener_sha256": "3c29a5045c305e276633550ec3515b6ead1fd91265d22d423fe907088a70f323",
+    "note": "두 개의 독립 프로세스가 같은 계약을 기록했고 바이트가 같았다."
+  },
+  "constants": {
+    "schema_version": 2,
+    "benchmark": "IWM",
+    "max_file": 262144,
+    "max_nodes": 128,
+    "max_aliases": 20,
+    "max_groups_per_sector": 20,
+    "max_members_per_node": 200,
+    "max_members_per_sector": 200,
+    "max_memberships": 1000,
+    "max_text": 100,
+    "max_source": 500,
+    "sectors": [
+      [
+        "XLK",
+        "기술"
+      ],
+      [
+        "XLF",
+        "금융"
+      ],
+      [
+        "XLV",
+        "헬스케어"
+      ],
+      [
+        "XLY",
+        "경기소비재"
+      ],
+      [
+        "XLP",
+        "필수소비재"
+      ],
+      [
+        "XLE",
+        "에너지"
+      ],
+      [
+        "XLI",
+        "산업재"
+      ],
+      [
+        "XLB",
+        "소재"
+      ],
+      [
+        "XLRE",
+        "부동산"
+      ],
+      [
+        "XLU",
+        "유틸리티"
+      ],
+      [
+        "XLC",
+        "커뮤니케이션"
+      ]
+    ],
+    "sector_ids": [
+      "sector-xlk",
+      "sector-xlf",
+      "sector-xlv",
+      "sector-xly",
+      "sector-xlp",
+      "sector-xle",
+      "sector-xli",
+      "sector-xlb",
+      "sector-xlre",
+      "sector-xlu",
+      "sector-xlc"
+    ]
+  },
+  "catalog": {
+    "revision": "catalog-2026-12-03.1.fbbe27d5",
+    "digest": "fbbe27d5136df45b08cc3dc793d396d820a174de4fb282d0a54ba5e2e024140f",
+    "benchmark": "IWM",
+    "nodes": [
+      {
+        "id": "sector-xlk",
+        "kind": "sector",
+        "parent_id": null,
+        "name": "기술",
+        "etf_symbol": "XLK",
+        "aliases": [],
+        "order": 1,
+        "parent_relation": null,
+        "identity_url": null,
+        "identity_checked_on": null
+      },
+      {
+        "id": "sector-xlf",
+        "kind": "sector",
+        "parent_id": null,
+        "name": "금융",
+        "etf_symbol": "XLF",
+        "aliases": [],
+        "order": 2,
+        "parent_relation": null,
+        "identity_url": null,
+        "identity_checked_on": null
+      },
+      {
+        "id": "sector-xlv",
+        "kind": "sector",
+        "parent_id": null,
+        "name": "헬스케어",
+        "etf_symbol": "XLV",
+        "aliases": [],
+        "order": 3,
+        "parent_relation": null,
+        "identity_url": null,
+        "identity_checked_on": null
+      },
+      {
+        "id": "sector-xly",
+        "kind": "sector",
+        "parent_id": null,
+        "name": "경기소비재",
+        "etf_symbol": "XLY",
+        "aliases": [],
+        "order": 4,
+        "parent_relation": null,
+        "identity_url": null,
+        "identity_checked_on": null
+      },
+      {
+        "id": "sector-xlp",
+        "kind": "sector",
+        "parent_id": null,
+        "name": "필수소비재",
+        "etf_symbol": "XLP",
+        "aliases": [],
+        "order": 5,
+        "parent_relation": null,
+        "identity_url": null,
+        "identity_checked_on": null
+      },
+      {
+        "id": "sector-xle",
+        "kind": "sector",
+        "parent_id": null,
+        "name": "에너지",
+        "etf_symbol": "XLE",
+        "aliases": [],
+        "order": 6,
+        "parent_relation": null,
+        "identity_url": null,
+        "identity_checked_on": null
+      },
+      {
+        "id": "sector-xli",
+        "kind": "sector",
+        "parent_id": null,
+        "name": "산업재",
+        "etf_symbol": "XLI",
+        "aliases": [],
+        "order": 7,
+        "parent_relation": null,
+        "identity_url": null,
+        "identity_checked_on": null
+      },
+      {
+        "id": "sector-xlb",
+        "kind": "sector",
+        "parent_id": null,
+        "name": "소재",
+        "etf_symbol": "XLB",
+        "aliases": [],
+        "order": 8,
+        "parent_relation": null,
+        "identity_url": null,
+        "identity_checked_on": null
+      },
+      {
+        "id": "sector-xlre",
+        "kind": "sector",
+        "parent_id": null,
+        "name": "부동산",
+        "etf_symbol": "XLRE",
+        "aliases": [],
+        "order": 9,
+        "parent_relation": null,
+        "identity_url": null,
+        "identity_checked_on": null
+      },
+      {
+        "id": "sector-xlu",
+        "kind": "sector",
+        "parent_id": null,
+        "name": "유틸리티",
+        "etf_symbol": "XLU",
+        "aliases": [],
+        "order": 10,
+        "parent_relation": null,
+        "identity_url": null,
+        "identity_checked_on": null
+      },
+      {
+        "id": "sector-xlc",
+        "kind": "sector",
+        "parent_id": null,
+        "name": "커뮤니케이션",
+        "etf_symbol": "XLC",
+        "aliases": [],
+        "order": 11,
+        "parent_relation": null,
+        "identity_url": null,
+        "identity_checked_on": null
+      },
+      {
+        "id": "industry-us-semiconductor-equipment",
+        "kind": "industry",
+        "parent_id": "sector-xlk",
+        "name": "반도체 장비·소재",
+        "etf_symbol": null,
+        "aliases": [
+          "반도체 장비",
+          "반도체"
+        ],
+        "order": 12,
+        "parent_relation": "editorial-navigation",
+        "identity_url": null,
+        "identity_checked_on": null
+      },
+      {
+        "id": "industry-us-electronics-distribution",
+        "kind": "industry",
+        "parent_id": "sector-xlk",
+        "name": "전자·컴퓨터 유통",
+        "etf_symbol": null,
+        "aliases": [
+          "전자",
+          "컴퓨터 유통"
+        ],
+        "order": 13,
+        "parent_relation": "editorial-navigation",
+        "identity_url": null,
+        "identity_checked_on": null
+      },
+      {
+        "id": "industry-us-specialty-industrial-machinery",
+        "kind": "industry",
+        "parent_id": "sector-xli",
+        "name": "특수 산업기계",
+        "etf_symbol": null,
+        "aliases": [
+          "산업기계",
+          "특수 기계"
+        ],
+        "order": 14,
+        "parent_relation": "editorial-navigation",
+        "identity_url": null,
+        "identity_checked_on": null
+      },
+      {
+        "id": "industry-us-aerospace-defense",
+        "kind": "industry",
+        "parent_id": "sector-xli",
+        "name": "항공우주·방산",
+        "etf_symbol": "ITA",
+        "aliases": [
+          "항공우주",
+          "방산"
+        ],
+        "order": 15,
+        "parent_relation": "editorial-navigation",
+        "identity_url": "https://www.ishares.com/us/products/239502/ishares-us-aerospace-defense-etf",
+        "identity_checked_on": "2026-12-03"
+      },
+      {
+        "id": "industry-us-internet-content-information",
+        "kind": "industry",
+        "parent_id": "sector-xlc",
+        "name": "인터넷 콘텐츠·정보",
+        "etf_symbol": null,
+        "aliases": [
+          "인터넷 콘텐츠",
+          "인터넷"
+        ],
+        "order": 16,
+        "parent_relation": "editorial-navigation",
+        "identity_url": null,
+        "identity_checked_on": null
+      }
+    ],
+    "memberships": [
+      {
+        "node_id": "industry-us-semiconductor-equipment",
+        "symbol": "AEHR",
+        "name": "Aehr Test Systems",
+        "relation": "editorial-sample",
+        "source_url": "https://stockanalysis.com/stocks/aehr/company/",
+        "verified_on": null,
+        "review_note": "이관 자료·재확인 필요",
+        "valid_from": null,
+        "valid_to": null
+      },
+      {
+        "node_id": "industry-us-electronics-distribution",
+        "symbol": "CLMB",
+        "name": "Climb Global Solutions",
+        "relation": "editorial-sample",
+        "source_url": "https://stockanalysis.com/stocks/clmb/company/",
+        "verified_on": null,
+        "review_note": "이관 자료·재확인 필요",
+        "valid_from": null,
+        "valid_to": null
+      },
+      {
+        "node_id": "industry-us-specialty-industrial-machinery",
+        "symbol": "HLIO",
+        "name": "Helios Technologies",
+        "relation": "editorial-sample",
+        "source_url": "https://stockanalysis.com/stocks/hlio/company/",
+        "verified_on": null,
+        "review_note": "이관 자료·재확인 필요",
+        "valid_from": null,
+        "valid_to": null
+      },
+      {
+        "node_id": "industry-us-specialty-industrial-machinery",
+        "symbol": "TNC",
+        "name": "Tennant Company",
+        "relation": "editorial-sample",
+        "source_url": "https://stockanalysis.com/stocks/tnc/company/",
+        "verified_on": null,
+        "review_note": "이관 자료·재확인 필요",
+        "valid_from": null,
+        "valid_to": null
+      },
+      {
+        "node_id": "industry-us-internet-content-information",
+        "symbol": "EVER",
+        "name": "EverQuote",
+        "relation": "editorial-sample",
+        "source_url": "https://stockanalysis.com/stocks/ever/company/",
+        "verified_on": null,
+        "review_note": "이관 자료·재확인 필요",
+        "valid_from": null,
+        "valid_to": null
+      },
+      {
+        "node_id": "industry-us-internet-content-information",
+        "symbol": "UPWK",
+        "name": "Upwork",
+        "relation": "editorial-sample",
+        "source_url": "https://stockanalysis.com/stocks/upwk/company/",
+        "verified_on": null,
+        "review_note": "이관 자료·재확인 필요",
+        "valid_from": null,
+        "valid_to": null
+      }
+    ],
+    "node_ids": [
+      "sector-xlk",
+      "sector-xlf",
+      "sector-xlv",
+      "sector-xly",
+      "sector-xlp",
+      "sector-xle",
+      "sector-xli",
+      "sector-xlb",
+      "sector-xlre",
+      "sector-xlu",
+      "sector-xlc",
+      "industry-us-semiconductor-equipment",
+      "industry-us-electronics-distribution",
+      "industry-us-specialty-industrial-machinery",
+      "industry-us-aerospace-defense",
+      "industry-us-internet-content-information"
+    ],
+    "sector_nodes": [
+      "sector-xlk",
+      "sector-xlf",
+      "sector-xlv",
+      "sector-xly",
+      "sector-xlp",
+      "sector-xle",
+      "sector-xli",
+      "sector-xlb",
+      "sector-xlre",
+      "sector-xlu",
+      "sector-xlc"
+    ],
+    "industry_nodes": [
+      "industry-us-semiconductor-equipment",
+      "industry-us-electronics-distribution",
+      "industry-us-specialty-industrial-machinery",
+      "industry-us-aerospace-defense",
+      "industry-us-internet-content-information"
+    ],
+    "children": {
+      "sector-xlk": [
+        "industry-us-semiconductor-equipment",
+        "industry-us-electronics-distribution"
+      ],
+      "sector-xlf": [],
+      "sector-xlv": [],
+      "sector-xly": [],
+      "sector-xlp": [],
+      "sector-xle": [],
+      "sector-xli": [
+        "industry-us-specialty-industrial-machinery",
+        "industry-us-aerospace-defense"
+      ],
+      "sector-xlb": [],
+      "sector-xlre": [],
+      "sector-xlu": [],
+      "sector-xlc": [
+        "industry-us-internet-content-information"
+      ],
+      "industry-us-semiconductor-equipment": [],
+      "industry-us-electronics-distribution": [],
+      "industry-us-specialty-industrial-machinery": [],
+      "industry-us-aerospace-defense": [],
+      "industry-us-internet-content-information": []
+    },
+    "members": {
+      "sector-xlk": [],
+      "sector-xlf": [],
+      "sector-xlv": [],
+      "sector-xly": [],
+      "sector-xlp": [],
+      "sector-xle": [],
+      "sector-xli": [],
+      "sector-xlb": [],
+      "sector-xlre": [],
+      "sector-xlu": [],
+      "sector-xlc": [],
+      "industry-us-semiconductor-equipment": [
+        "AEHR"
+      ],
+      "industry-us-electronics-distribution": [
+        "CLMB"
+      ],
+      "industry-us-specialty-industrial-machinery": [
+        "HLIO",
+        "TNC"
+      ],
+      "industry-us-aerospace-defense": [],
+      "industry-us-internet-content-information": [
+        "EVER",
+        "UPWK"
+      ]
+    },
+    "member_symbols": {
+      "sector-xlk": [
+        "AEHR",
+        "CLMB"
+      ],
+      "sector-xlf": [],
+      "sector-xlv": [],
+      "sector-xly": [],
+      "sector-xlp": [],
+      "sector-xle": [],
+      "sector-xli": [
+        "HLIO",
+        "TNC"
+      ],
+      "sector-xlb": [],
+      "sector-xlre": [],
+      "sector-xlu": [],
+      "sector-xlc": [
+        "EVER",
+        "UPWK"
+      ],
+      "industry-us-semiconductor-equipment": [
+        "AEHR"
+      ],
+      "industry-us-electronics-distribution": [
+        "CLMB"
+      ],
+      "industry-us-specialty-industrial-machinery": [
+        "HLIO",
+        "TNC"
+      ],
+      "industry-us-aerospace-defense": [],
+      "industry-us-internet-content-information": [
+        "EVER",
+        "UPWK"
+      ]
+    },
+    "member_count": {
+      "sector-xlk": 2,
+      "sector-xlf": 0,
+      "sector-xlv": 0,
+      "sector-xly": 0,
+      "sector-xlp": 0,
+      "sector-xle": 0,
+      "sector-xli": 2,
+      "sector-xlb": 0,
+      "sector-xlre": 0,
+      "sector-xlu": 0,
+      "sector-xlc": 2,
+      "industry-us-semiconductor-equipment": 1,
+      "industry-us-electronics-distribution": 1,
+      "industry-us-specialty-industrial-machinery": 2,
+      "industry-us-aerospace-defense": 0,
+      "industry-us-internet-content-information": 2
+    },
+    "assets": {
+      "sector-xlk": [
+        {
+          "symbol": "AEHR",
+          "name": "Aehr Test Systems",
+          "kind": "stock",
+          "group": "반도체 장비·소재"
+        },
+        {
+          "symbol": "CLMB",
+          "name": "Climb Global Solutions",
+          "kind": "stock",
+          "group": "전자·컴퓨터 유통"
+        }
+      ],
+      "sector-xlf": [],
+      "sector-xlv": [],
+      "sector-xly": [],
+      "sector-xlp": [],
+      "sector-xle": [],
+      "sector-xli": [
+        {
+          "symbol": "HLIO",
+          "name": "Helios Technologies",
+          "kind": "stock",
+          "group": "특수 산업기계"
+        },
+        {
+          "symbol": "TNC",
+          "name": "Tennant Company",
+          "kind": "stock",
+          "group": "특수 산업기계"
+        }
+      ],
+      "sector-xlb": [],
+      "sector-xlre": [],
+      "sector-xlu": [],
+      "sector-xlc": [
+        {
+          "symbol": "EVER",
+          "name": "EverQuote",
+          "kind": "stock",
+          "group": "인터넷 콘텐츠·정보"
+        },
+        {
+          "symbol": "UPWK",
+          "name": "Upwork",
+          "kind": "stock",
+          "group": "인터넷 콘텐츠·정보"
+        }
+      ],
+      "industry-us-semiconductor-equipment": [
+        {
+          "symbol": "AEHR",
+          "name": "Aehr Test Systems",
+          "kind": "stock",
+          "group": "반도체 장비·소재"
+        }
+      ],
+      "industry-us-electronics-distribution": [
+        {
+          "symbol": "CLMB",
+          "name": "Climb Global Solutions",
+          "kind": "stock",
+          "group": "전자·컴퓨터 유통"
+        }
+      ],
+      "industry-us-specialty-industrial-machinery": [
+        {
+          "symbol": "HLIO",
+          "name": "Helios Technologies",
+          "kind": "stock",
+          "group": "특수 산업기계"
+        },
+        {
+          "symbol": "TNC",
+          "name": "Tennant Company",
+          "kind": "stock",
+          "group": "특수 산업기계"
+        }
+      ],
+      "industry-us-aerospace-defense": [],
+      "industry-us-internet-content-information": [
+        {
+          "symbol": "EVER",
+          "name": "EverQuote",
+          "kind": "stock",
+          "group": "인터넷 콘텐츠·정보"
+        },
+        {
+          "symbol": "UPWK",
+          "name": "Upwork",
+          "kind": "stock",
+          "group": "인터넷 콘텐츠·정보"
+        }
+      ]
+    },
+    "groups": {
+      "sector-xlk": [
+        {
+          "name": "반도체 장비·소재",
+          "symbols": [
+            "AEHR"
+          ]
+        },
+        {
+          "name": "전자·컴퓨터 유통",
+          "symbols": [
+            "CLMB"
+          ]
+        }
+      ],
+      "sector-xlf": [],
+      "sector-xlv": [],
+      "sector-xly": [],
+      "sector-xlp": [],
+      "sector-xle": [],
+      "sector-xli": [
+        {
+          "name": "특수 산업기계",
+          "symbols": [
+            "HLIO",
+            "TNC"
+          ]
+        }
+      ],
+      "sector-xlb": [],
+      "sector-xlre": [],
+      "sector-xlu": [],
+      "sector-xlc": [
+        {
+          "name": "인터넷 콘텐츠·정보",
+          "symbols": [
+            "EVER",
+            "UPWK"
+          ]
+        }
+      ],
+      "industry-us-semiconductor-equipment": [
+        {
+          "name": "반도체 장비·소재",
+          "symbols": [
+            "AEHR"
+          ]
+        }
+      ],
+      "industry-us-electronics-distribution": [
+        {
+          "name": "전자·컴퓨터 유통",
+          "symbols": [
+            "CLMB"
+          ]
+        }
+      ],
+      "industry-us-specialty-industrial-machinery": [
+        {
+          "name": "특수 산업기계",
+          "symbols": [
+            "HLIO",
+            "TNC"
+          ]
+        }
+      ],
+      "industry-us-aerospace-defense": [],
+      "industry-us-internet-content-information": [
+        {
+          "name": "인터넷 콘텐츠·정보",
+          "symbols": [
+            "EVER",
+            "UPWK"
+          ]
+        }
+      ]
+    },
+    "etf_nodes": [
+      "industry-us-aerospace-defense"
+    ],
+    "watch_symbols": [
+      "IWM",
+      "XLK",
+      "XLF",
+      "XLV",
+      "XLY",
+      "XLP",
+      "XLE",
+      "XLI",
+      "XLB",
+      "XLRE",
+      "XLU",
+      "XLC",
+      "ITA"
+    ],
+    "v1_sectors": [
+      {
+        "symbol": "XLK",
+        "name": "기술",
+        "groups": [
+          {
+            "name": "반도체 장비·소재",
+            "symbols": [
+              "AEHR"
+            ]
+          },
+          {
+            "name": "전자·컴퓨터 유통",
+            "symbols": [
+              "CLMB"
+            ]
+          }
+        ],
+        "assets": [
+          {
+            "symbol": "AEHR",
+            "name": "Aehr Test Systems",
+            "kind": "stock",
+            "group": "반도체 장비·소재"
+          },
+          {
+            "symbol": "CLMB",
+            "name": "Climb Global Solutions",
+            "kind": "stock",
+            "group": "전자·컴퓨터 유통"
+          }
+        ]
+      },
+      {
+        "symbol": "XLF",
+        "name": "금융",
+        "groups": [],
+        "assets": []
+      },
+      {
+        "symbol": "XLV",
+        "name": "헬스케어",
+        "groups": [],
+        "assets": []
+      },
+      {
+        "symbol": "XLY",
+        "name": "경기소비재",
+        "groups": [],
+        "assets": []
+      },
+      {
+        "symbol": "XLP",
+        "name": "필수소비재",
+        "groups": [],
+        "assets": []
+      },
+      {
+        "symbol": "XLE",
+        "name": "에너지",
+        "groups": [],
+        "assets": []
+      },
+      {
+        "symbol": "XLI",
+        "name": "산업재",
+        "groups": [
+          {
+            "name": "특수 산업기계",
+            "symbols": [
+              "HLIO",
+              "TNC"
+            ]
+          }
+        ],
+        "assets": [
+          {
+            "symbol": "HLIO",
+            "name": "Helios Technologies",
+            "kind": "stock",
+            "group": "특수 산업기계"
+          },
+          {
+            "symbol": "TNC",
+            "name": "Tennant Company",
+            "kind": "stock",
+            "group": "특수 산업기계"
+          }
+        ]
+      },
+      {
+        "symbol": "XLB",
+        "name": "소재",
+        "groups": [],
+        "assets": []
+      },
+      {
+        "symbol": "XLRE",
+        "name": "부동산",
+        "groups": [],
+        "assets": []
+      },
+      {
+        "symbol": "XLU",
+        "name": "유틸리티",
+        "groups": [],
+        "assets": []
+      },
+      {
+        "symbol": "XLC",
+        "name": "커뮤니케이션",
+        "groups": [
+          {
+            "name": "인터넷 콘텐츠·정보",
+            "symbols": [
+              "EVER",
+              "UPWK"
+            ]
+          }
+        ],
+        "assets": [
+          {
+            "symbol": "EVER",
+            "name": "EverQuote",
+            "kind": "stock",
+            "group": "인터넷 콘텐츠·정보"
+          },
+          {
+            "symbol": "UPWK",
+            "name": "Upwork",
+            "kind": "stock",
+            "group": "인터넷 콘텐츠·정보"
+          }
+        ]
+      }
+    ],
+    "catalog_payload": {
+      "schema": "sector-explorer-v2",
+      "mode": "catalog",
+      "catalogRevision": "catalog-2026-12-03.1.fbbe27d5",
+      "benchmarkSymbol": "IWM",
+      "nodes": [
+        {
+          "id": "sector-xlk",
+          "kind": "sector",
+          "parentId": null,
+          "name": "기술",
+          "etfSymbol": "XLK",
+          "aliases": [],
+          "memberCount": 2,
+          "order": 1
+        },
+        {
+          "id": "sector-xlf",
+          "kind": "sector",
+          "parentId": null,
+          "name": "금융",
+          "etfSymbol": "XLF",
+          "aliases": [],
+          "memberCount": 0,
+          "order": 2
+        },
+        {
+          "id": "sector-xlv",
+          "kind": "sector",
+          "parentId": null,
+          "name": "헬스케어",
+          "etfSymbol": "XLV",
+          "aliases": [],
+          "memberCount": 0,
+          "order": 3
+        },
+        {
+          "id": "sector-xly",
+          "kind": "sector",
+          "parentId": null,
+          "name": "경기소비재",
+          "etfSymbol": "XLY",
+          "aliases": [],
+          "memberCount": 0,
+          "order": 4
+        },
+        {
+          "id": "sector-xlp",
+          "kind": "sector",
+          "parentId": null,
+          "name": "필수소비재",
+          "etfSymbol": "XLP",
+          "aliases": [],
+          "memberCount": 0,
+          "order": 5
+        },
+        {
+          "id": "sector-xle",
+          "kind": "sector",
+          "parentId": null,
+          "name": "에너지",
+          "etfSymbol": "XLE",
+          "aliases": [],
+          "memberCount": 0,
+          "order": 6
+        },
+        {
+          "id": "sector-xli",
+          "kind": "sector",
+          "parentId": null,
+          "name": "산업재",
+          "etfSymbol": "XLI",
+          "aliases": [],
+          "memberCount": 2,
+          "order": 7
+        },
+        {
+          "id": "sector-xlb",
+          "kind": "sector",
+          "parentId": null,
+          "name": "소재",
+          "etfSymbol": "XLB",
+          "aliases": [],
+          "memberCount": 0,
+          "order": 8
+        },
+        {
+          "id": "sector-xlre",
+          "kind": "sector",
+          "parentId": null,
+          "name": "부동산",
+          "etfSymbol": "XLRE",
+          "aliases": [],
+          "memberCount": 0,
+          "order": 9
+        },
+        {
+          "id": "sector-xlu",
+          "kind": "sector",
+          "parentId": null,
+          "name": "유틸리티",
+          "etfSymbol": "XLU",
+          "aliases": [],
+          "memberCount": 0,
+          "order": 10
+        },
+        {
+          "id": "sector-xlc",
+          "kind": "sector",
+          "parentId": null,
+          "name": "커뮤니케이션",
+          "etfSymbol": "XLC",
+          "aliases": [],
+          "memberCount": 2,
+          "order": 11
+        },
+        {
+          "id": "industry-us-semiconductor-equipment",
+          "kind": "industry",
+          "parentId": "sector-xlk",
+          "name": "반도체 장비·소재",
+          "etfSymbol": null,
+          "aliases": [
+            "반도체 장비",
+            "반도체"
+          ],
+          "memberCount": 1,
+          "order": 12,
+          "parentRelation": "editorial-navigation"
+        },
+        {
+          "id": "industry-us-electronics-distribution",
+          "kind": "industry",
+          "parentId": "sector-xlk",
+          "name": "전자·컴퓨터 유통",
+          "etfSymbol": null,
+          "aliases": [
+            "전자",
+            "컴퓨터 유통"
+          ],
+          "memberCount": 1,
+          "order": 13,
+          "parentRelation": "editorial-navigation"
+        },
+        {
+          "id": "industry-us-specialty-industrial-machinery",
+          "kind": "industry",
+          "parentId": "sector-xli",
+          "name": "특수 산업기계",
+          "etfSymbol": null,
+          "aliases": [
+            "산업기계",
+            "특수 기계"
+          ],
+          "memberCount": 2,
+          "order": 14,
+          "parentRelation": "editorial-navigation"
+        },
+        {
+          "id": "industry-us-aerospace-defense",
+          "kind": "industry",
+          "parentId": "sector-xli",
+          "name": "항공우주·방산",
+          "etfSymbol": "ITA",
+          "aliases": [
+            "항공우주",
+            "방산"
+          ],
+          "memberCount": 0,
+          "order": 15,
+          "parentRelation": "editorial-navigation",
+          "identitySource": {
+            "url": "https://www.ishares.com/us/products/239502/ishares-us-aerospace-defense-etf",
+            "checkedOn": "2026-12-03"
+          }
+        },
+        {
+          "id": "industry-us-internet-content-information",
+          "kind": "industry",
+          "parentId": "sector-xlc",
+          "name": "인터넷 콘텐츠·정보",
+          "etfSymbol": null,
+          "aliases": [
+            "인터넷 콘텐츠",
+            "인터넷"
+          ],
+          "memberCount": 2,
+          "order": 16,
+          "parentRelation": "editorial-navigation"
+        }
+      ]
+    }
+  },
+  "canonical": {
+    "text": "{\"benchmarkSymbol\":\"IWM\",\"memberships\":[{\"name\":\"Aehr Test Systems\",\"nodeId\":\"industry-us-semiconductor-equipment\",\"relation\":\"editorial-sample\",\"reviewNote\":\"이관 자료·재확인 필요\",\"sourceUrl\":\"https://stockanalysis.com/stocks/aehr/company/\",\"symbol\":\"AEHR\",\"verifiedOn\":null},{\"name\":\"Climb Global Solutions\",\"nodeId\":\"industry-us-electronics-distribution\",\"relation\":\"editorial-sample\",\"reviewNote\":\"이관 자료·재확인 필요\",\"sourceUrl\":\"https://stockanalysis.com/stocks/clmb/company/\",\"symbol\":\"CLMB\",\"verifiedOn\":null},{\"name\":\"Helios Technologies\",\"nodeId\":\"industry-us-specialty-industrial-machinery\",\"relation\":\"editorial-sample\",\"reviewNote\":\"이관 자료·재확인 필요\",\"sourceUrl\":\"https://stockanalysis.com/stocks/hlio/company/\",\"symbol\":\"HLIO\",\"verifiedOn\":null},{\"name\":\"Tennant Company\",\"nodeId\":\"industry-us-specialty-industrial-machinery\",\"relation\":\"editorial-sample\",\"reviewNote\":\"이관 자료·재확인 필요\",\"sourceUrl\":\"https://stockanalysis.com/stocks/tnc/company/\",\"symbol\":\"TNC\",\"verifiedOn\":null},{\"name\":\"EverQuote\",\"nodeId\":\"industry-us-internet-content-information\",\"relation\":\"editorial-sample\",\"reviewNote\":\"이관 자료·재확인 필요\",\"sourceUrl\":\"https://stockanalysis.com/stocks/ever/company/\",\"symbol\":\"EVER\",\"verifiedOn\":null},{\"name\":\"Upwork\",\"nodeId\":\"industry-us-internet-content-information\",\"relation\":\"editorial-sample\",\"reviewNote\":\"이관 자료·재확인 필요\",\"sourceUrl\":\"https://stockanalysis.com/stocks/upwk/company/\",\"symbol\":\"UPWK\",\"verifiedOn\":null}],\"nodes\":[{\"aliases\":[],\"etfSymbol\":\"XLK\",\"id\":\"sector-xlk\",\"kind\":\"sector\",\"name\":\"기술\",\"order\":1,\"parentId\":null},{\"aliases\":[],\"etfSymbol\":\"XLF\",\"id\":\"sector-xlf\",\"kind\":\"sector\",\"name\":\"금융\",\"order\":2,\"parentId\":null},{\"aliases\":[],\"etfSymbol\":\"XLV\",\"id\":\"sector-xlv\",\"kind\":\"sector\",\"name\":\"헬스케어\",\"order\":3,\"parentId\":null},{\"aliases\":[],\"etfSymbol\":\"XLY\",\"id\":\"sector-xly\",\"kind\":\"sector\",\"name\":\"경기소비재\",\"order\":4,\"parentId\":null},{\"aliases\":[],\"etfSymbol\":\"XLP\",\"id\":\"sector-xlp\",\"kind\":\"sector\",\"name\":\"필수소비재\",\"order\":5,\"parentId\":null},{\"aliases\":[],\"etfSymbol\":\"XLE\",\"id\":\"sector-xle\",\"kind\":\"sector\",\"name\":\"에너지\",\"order\":6,\"parentId\":null},{\"aliases\":[],\"etfSymbol\":\"XLI\",\"id\":\"sector-xli\",\"kind\":\"sector\",\"name\":\"산업재\",\"order\":7,\"parentId\":null},{\"aliases\":[],\"etfSymbol\":\"XLB\",\"id\":\"sector-xlb\",\"kind\":\"sector\",\"name\":\"소재\",\"order\":8,\"parentId\":null},{\"aliases\":[],\"etfSymbol\":\"XLRE\",\"id\":\"sector-xlre\",\"kind\":\"sector\",\"name\":\"부동산\",\"order\":9,\"parentId\":null},{\"aliases\":[],\"etfSymbol\":\"XLU\",\"id\":\"sector-xlu\",\"kind\":\"sector\",\"name\":\"유틸리티\",\"order\":10,\"parentId\":null},{\"aliases\":[],\"etfSymbol\":\"XLC\",\"id\":\"sector-xlc\",\"kind\":\"sector\",\"name\":\"커뮤니케이션\",\"order\":11,\"parentId\":null},{\"aliases\":[\"반도체 장비\",\"반도체\"],\"etfSymbol\":null,\"id\":\"industry-us-semiconductor-equipment\",\"identitySource\":null,\"kind\":\"industry\",\"name\":\"반도체 장비·소재\",\"order\":12,\"parentId\":\"sector-xlk\",\"parentRelation\":\"editorial-navigation\"},{\"aliases\":[\"전자\",\"컴퓨터 유통\"],\"etfSymbol\":null,\"id\":\"industry-us-electronics-distribution\",\"identitySource\":null,\"kind\":\"industry\",\"name\":\"전자·컴퓨터 유통\",\"order\":13,\"parentId\":\"sector-xlk\",\"parentRelation\":\"editorial-navigation\"},{\"aliases\":[\"산업기계\",\"특수 기계\"],\"etfSymbol\":null,\"id\":\"industry-us-specialty-industrial-machinery\",\"identitySource\":null,\"kind\":\"industry\",\"name\":\"특수 산업기계\",\"order\":14,\"parentId\":\"sector-xli\",\"parentRelation\":\"editorial-navigation\"},{\"aliases\":[\"항공우주\",\"방산\"],\"etfSymbol\":\"ITA\",\"id\":\"industry-us-aerospace-defense\",\"identitySource\":{\"checkedOn\":\"2026-12-03\",\"url\":\"https://www.ishares.com/us/products/239502/ishares-us-aerospace-defense-etf\"},\"kind\":\"industry\",\"name\":\"항공우주·방산\",\"order\":15,\"parentId\":\"sector-xli\",\"parentRelation\":\"editorial-navigation\"},{\"aliases\":[\"인터넷 콘텐츠\",\"인터넷\"],\"etfSymbol\":null,\"id\":\"industry-us-internet-content-information\",\"identitySource\":null,\"kind\":\"industry\",\"name\":\"인터넷 콘텐츠·정보\",\"order\":16,\"parentId\":\"sector-xlc\",\"parentRelation\":\"editorial-navigation\"}],\"schemaVersion\":2,\"updatedAt\":\"2026-12-03\"}",
+    "sha256": "fbbe27d5136df45b08cc3dc793d396d820a174de4fb282d0a54ba5e2e024140f"
+  },
+  "bodies": {
+    "catalog_payload": "{\"schema\": \"sector-explorer-v2\", \"mode\": \"catalog\", \"catalogRevision\": \"catalog-2026-12-03.1.fbbe27d5\", \"benchmarkSymbol\": \"IWM\", \"nodes\": [{\"id\": \"sector-xlk\", \"kind\": \"sector\", \"parentId\": null, \"name\": \"기술\", \"etfSymbol\": \"XLK\", \"aliases\": [], \"memberCount\": 2, \"order\": 1}, {\"id\": \"sector-xlf\", \"kind\": \"sector\", \"parentId\": null, \"name\": \"금융\", \"etfSymbol\": \"XLF\", \"aliases\": [], \"memberCount\": 0, \"order\": 2}, {\"id\": \"sector-xlv\", \"kind\": \"sector\", \"parentId\": null, \"name\": \"헬스케어\", \"etfSymbol\": \"XLV\", \"aliases\": [], \"memberCount\": 0, \"order\": 3}, {\"id\": \"sector-xly\", \"kind\": \"sector\", \"parentId\": null, \"name\": \"경기소비재\", \"etfSymbol\": \"XLY\", \"aliases\": [], \"memberCount\": 0, \"order\": 4}, {\"id\": \"sector-xlp\", \"kind\": \"sector\", \"parentId\": null, \"name\": \"필수소비재\", \"etfSymbol\": \"XLP\", \"aliases\": [], \"memberCount\": 0, \"order\": 5}, {\"id\": \"sector-xle\", \"kind\": \"sector\", \"parentId\": null, \"name\": \"에너지\", \"etfSymbol\": \"XLE\", \"aliases\": [], \"memberCount\": 0, \"order\": 6}, {\"id\": \"sector-xli\", \"kind\": \"sector\", \"parentId\": null, \"name\": \"산업재\", \"etfSymbol\": \"XLI\", \"aliases\": [], \"memberCount\": 2, \"order\": 7}, {\"id\": \"sector-xlb\", \"kind\": \"sector\", \"parentId\": null, \"name\": \"소재\", \"etfSymbol\": \"XLB\", \"aliases\": [], \"memberCount\": 0, \"order\": 8}, {\"id\": \"sector-xlre\", \"kind\": \"sector\", \"parentId\": null, \"name\": \"부동산\", \"etfSymbol\": \"XLRE\", \"aliases\": [], \"memberCount\": 0, \"order\": 9}, {\"id\": \"sector-xlu\", \"kind\": \"sector\", \"parentId\": null, \"name\": \"유틸리티\", \"etfSymbol\": \"XLU\", \"aliases\": [], \"memberCount\": 0, \"order\": 10}, {\"id\": \"sector-xlc\", \"kind\": \"sector\", \"parentId\": null, \"name\": \"커뮤니케이션\", \"etfSymbol\": \"XLC\", \"aliases\": [], \"memberCount\": 2, \"order\": 11}, {\"id\": \"industry-us-semiconductor-equipment\", \"kind\": \"industry\", \"parentId\": \"sector-xlk\", \"name\": \"반도체 장비·소재\", \"etfSymbol\": null, \"aliases\": [\"반도체 장비\", \"반도체\"], \"memberCount\": 1, \"order\": 12, \"parentRelation\": \"editorial-navigation\"}, {\"id\": \"industry-us-electronics-distribution\", \"kind\": \"industry\", \"parentId\": \"sector-xlk\", \"name\": \"전자·컴퓨터 유통\", \"etfSymbol\": null, \"aliases\": [\"전자\", \"컴퓨터 유통\"], \"memberCount\": 1, \"order\": 13, \"parentRelation\": \"editorial-navigation\"}, {\"id\": \"industry-us-specialty-industrial-machinery\", \"kind\": \"industry\", \"parentId\": \"sector-xli\", \"name\": \"특수 산업기계\", \"etfSymbol\": null, \"aliases\": [\"산업기계\", \"특수 기계\"], \"memberCount\": 2, \"order\": 14, \"parentRelation\": \"editorial-navigation\"}, {\"id\": \"industry-us-aerospace-defense\", \"kind\": \"industry\", \"parentId\": \"sector-xli\", \"name\": \"항공우주·방산\", \"etfSymbol\": \"ITA\", \"aliases\": [\"항공우주\", \"방산\"], \"memberCount\": 0, \"order\": 15, \"parentRelation\": \"editorial-navigation\", \"identitySource\": {\"url\": \"https://www.ishares.com/us/products/239502/ishares-us-aerospace-defense-etf\", \"checkedOn\": \"2026-12-03\"}}, {\"id\": \"industry-us-internet-content-information\", \"kind\": \"industry\", \"parentId\": \"sector-xlc\", \"name\": \"인터넷 콘텐츠·정보\", \"etfSymbol\": null, \"aliases\": [\"인터넷 콘텐츠\", \"인터넷\"], \"memberCount\": 2, \"order\": 16, \"parentRelation\": \"editorial-navigation\"}]}",
+    "v1_sectors": "[{\"symbol\": \"XLK\", \"name\": \"기술\", \"groups\": [{\"name\": \"반도체 장비·소재\", \"symbols\": [\"AEHR\"]}, {\"name\": \"전자·컴퓨터 유통\", \"symbols\": [\"CLMB\"]}], \"assets\": [{\"symbol\": \"AEHR\", \"name\": \"Aehr Test Systems\", \"kind\": \"stock\", \"group\": \"반도체 장비·소재\"}, {\"symbol\": \"CLMB\", \"name\": \"Climb Global Solutions\", \"kind\": \"stock\", \"group\": \"전자·컴퓨터 유통\"}]}, {\"symbol\": \"XLF\", \"name\": \"금융\", \"groups\": [], \"assets\": []}, {\"symbol\": \"XLV\", \"name\": \"헬스케어\", \"groups\": [], \"assets\": []}, {\"symbol\": \"XLY\", \"name\": \"경기소비재\", \"groups\": [], \"assets\": []}, {\"symbol\": \"XLP\", \"name\": \"필수소비재\", \"groups\": [], \"assets\": []}, {\"symbol\": \"XLE\", \"name\": \"에너지\", \"groups\": [], \"assets\": []}, {\"symbol\": \"XLI\", \"name\": \"산업재\", \"groups\": [{\"name\": \"특수 산업기계\", \"symbols\": [\"HLIO\", \"TNC\"]}], \"assets\": [{\"symbol\": \"HLIO\", \"name\": \"Helios Technologies\", \"kind\": \"stock\", \"group\": \"특수 산업기계\"}, {\"symbol\": \"TNC\", \"name\": \"Tennant Company\", \"kind\": \"stock\", \"group\": \"특수 산업기계\"}]}, {\"symbol\": \"XLB\", \"name\": \"소재\", \"groups\": [], \"assets\": []}, {\"symbol\": \"XLRE\", \"name\": \"부동산\", \"groups\": [], \"assets\": []}, {\"symbol\": \"XLU\", \"name\": \"유틸리티\", \"groups\": [], \"assets\": []}, {\"symbol\": \"XLC\", \"name\": \"커뮤니케이션\", \"groups\": [{\"name\": \"인터넷 콘텐츠·정보\", \"symbols\": [\"EVER\", \"UPWK\"]}], \"assets\": [{\"symbol\": \"EVER\", \"name\": \"EverQuote\", \"kind\": \"stock\", \"group\": \"인터넷 콘텐츠·정보\"}, {\"symbol\": \"UPWK\", \"name\": \"Upwork\", \"kind\": \"stock\", \"group\": \"인터넷 콘텐츠·정보\"}]}]"
+  }
+}

@@ -1,0 +1,16 @@
+[package]
+name = "chart-pattern-engine"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[dependencies]
+serde_json = { version = "=1.0.154", features = ["preserve_order", "float_roundtrip", "arbitrary_precision"] }
+chart-market-store = { path = "../market-store" }
+chart-market-universe = { path = "../market-universe" }
+chrono = { version = "=0.4.45", default-features = false, features = ["std"] }
+
+[dev-dependencies]
+chart-json-compat = { path = "../json-compat" }

@@ -1,0 +1,100 @@
+{
+  "origin": "chart-entry-rs",
+  "files": [
+    {
+      "source": "core/Cargo.toml",
+      "destination": "core/Cargo.toml",
+      "sha256": "87545bc355d6d6cee32066a99cb21ecbb5d196470995e90add587087ed6a9435"
+    },
+    {
+      "source": "core/src/bin/chart-entry.rs",
+      "destination": "core/src/bin/chart-entry.rs",
+      "sha256": "0f9d527f8b2b10e3df9b9a3012009319b85d7e1fdef377a6ca37284c41e75c18"
+    },
+    {
+      "source": "core/src/decision.rs",
+      "destination": "core/src/decision.rs",
+      "sha256": "6e59a2477df72fc55da51956f97324d78d26b69e4ec5e0d9e57d471e7db90ad5"
+    },
+    {
+      "source": "core/src/lib.rs",
+      "destination": "core/src/lib.rs",
+      "sha256": "82be73933f25ded5a1cc63f1342ff7de5178e14e39256ece384877f484e6dd6e"
+    },
+    {
+      "source": "core/src/producer.rs",
+      "destination": "core/src/producer.rs",
+      "sha256": "6a999813403d075dee1861bad780bb41d8bceab66ea1718a31f07e38c0699645"
+    },
+    {
+      "source": "core/src/timing.rs",
+      "destination": "core/src/timing.rs",
+      "sha256": "cdcaa6469ee337edacb77866e475433f22cc173ca1abd8c9cc497558217173d4"
+    },
+    {
+      "source": "sector/Cargo.toml",
+      "destination": "sector/Cargo.toml",
+      "sha256": "d839569413bb7abd2c5226c74b26d0a719ae8d299af8c36e69a0a572838c9f37"
+    },
+    {
+      "source": "sector/src/bars.rs",
+      "destination": "sector/src/bars.rs",
+      "sha256": "cee043b7812492b08565e14d39fa0674c09647da4cd14442f8779fbd5773f0f9"
+    },
+    {
+      "source": "sector/src/bin/chart-sector.rs",
+      "destination": "sector/src/bin/chart-sector.rs",
+      "sha256": "584d2f4c0ac1ac400cb76f8e7df645f4eb93e790cf478f2173b5a72bdb882f84"
+    },
+    {
+      "source": "sector/src/bundle.rs",
+      "destination": "sector/src/bundle.rs",
+      "sha256": "fbf5728eba4439e4c5c96971aefc3e9849a85940fb32750c1d43a86159c3cf7c"
+    },
+    {
+      "source": "sector/src/config.rs",
+      "destination": "sector/src/config.rs",
+      "sha256": "3c4eb9beb2e692d502e92ad7a94b373c88531ca3804c6c5100a03596bbd8919d"
+    },
+    {
+      "source": "sector/src/lib.rs",
+      "destination": "sector/src/lib.rs",
+      "sha256": "fcdc25578f80ace6e3206d473067fe9100c3f289b3c442f8707e93e7274065cb"
+    },
+    {
+      "source": "sector/src/numeric.rs",
+      "destination": "sector/src/numeric.rs",
+      "sha256": "c9b000c71c92c6a5dc70d7399b7fcb0f826dde5ae31d91a8ac5cbb137507897a"
+    },
+    {
+      "source": "sector/src/numeric_tests.rs",
+      "destination": "sector/src/numeric_tests.rs",
+      "sha256": "28a3d39296322106673e7d2858dca9fda5f928eda739c97a0f72f1e7c9031aea"
+    },
+    {
+      "source": "sector/src/sector.rs",
+      "destination": "sector/src/sector.rs",
+      "sha256": "1d76567070f53b87252dbac6d4d2e115852334da2c61876ce211753aa811511c"
+    },
+    {
+      "source": "sector/src/tests.rs",
+      "destination": "sector/src/tests.rs",
+      "sha256": "dcccaaccb7a00dc6108c9c1e2bcb71f1a47ef3b7190ac3311fd38c45f9a59f9c"
+    },
+    {
+      "source": "sector/examples/sectors.jsonl",
+      "destination": "sector/examples/sectors.jsonl",
+      "sha256": "6a7eb11cac5d4876c4b14bcbea13c5e1146d4a5719e1aa7e8b32196eb729901d"
+    },
+    {
+      "source": "sector/examples/expected.jsonl",
+      "destination": "sector/examples/expected.jsonl",
+      "sha256": "ca8dee4acc830d4a8ec1b379ffa27fd72b743a9763f3bb4f538563590c5371d6"
+    },
+    {
+      "source": "sector/Cargo.lock",
+      "destination": "Cargo.lock",
+      "sha256": "4b27dac4223d24a9af0aa2f3563d88451468359ddc95c7543c03e273fc6a5a2e"
+    }
+  ]
+}

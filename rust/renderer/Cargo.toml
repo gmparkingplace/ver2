@@ -1,0 +1,46 @@
+[package]
+name = "chart-renderer"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "차트 보조기의 브라우저 렌더러: 좌표·눈금·캔들·마커를 순수 Rust로 계산하고 WebAssembly 캔버스에 그린다."
+
+[lib]
+name = "chart_renderer"
+crate-type = ["cdylib", "rlib"]
+
+# 루트 rust/Cargo.toml 워크스페이스와 분리된 독립 crate다.
+[workspace]
+
+[features]
+default = []
+wasm = ["dep:wasm-bindgen", "dep:web-sys", "dep:js-sys"]
+
+[dependencies]
+# arrange(마커 배치)는 이미 원본 JS 두 번 실행 오라클로 검증된 chart-view를 재사용한다.
+chart-view = { path = "../chart-view" }
+serde_json = "=1.0.154"
+wasm-bindgen = { version = "=0.2.130", optional = true }
+js-sys = { version = "=0.3.107", optional = true }
+web-sys = { version = "=0.3.107", optional = true, features = [
+  "CanvasRenderingContext2d",
+  "Document",
+  "DomRect",
+  "Element",
+  "Event",
+  "EventTarget",
+  "HtmlCanvasElement",
+  "HtmlElement",
+  "KeyboardEvent",
+  "Location",
+  "MouseEvent",
+  "Response",
+  "TextMetrics",
+  "WheelEvent",
+  "Window",
+] }
+
+[dev-dependencies]
+# 데모 프레임은 검증된 chart-entry-core::produce 출력으로 만든다(네이티브 전용).
+chart-entry-core = { path = "../core" }
+chrono = "0.4"

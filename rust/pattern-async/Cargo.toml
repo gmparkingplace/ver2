@@ -1,0 +1,28 @@
+[package]
+name = "chart-pattern-async"
+version = "0.1.0"
+edition = "2021"
+description = "Rust port of scripts/pattern_async.py: one-worker FIFO pattern jobs, frozen submission context and the local job-read API"
+publish = false
+
+# 루트 작업공간을 수정하지 않는 독립 크레이트다.
+[workspace]
+
+[lib]
+name = "chart_pattern_async"
+path = "src/lib.rs"
+
+[dependencies]
+chart-analysis-jobs = { path = "../analysis-jobs" }
+chart-json-compat = { path = "../json-compat" }
+chart-market-store = { path = "../market-store" }
+chart-market-universe = { path = "../market-universe" }
+chart-offline-server = { path = "../offline-server" }
+chart-pattern-api = { path = "../pattern-api" }
+chart-pattern-publish = { path = "../pattern-publish" }
+chart-service-policy = { path = "../service-policy" }
+chrono = { version = "=0.4.45", default-features = false, features = ["std"] }
+getrandom = "=0.4.3"
+serde_json = { version = "=1.0.154", features = ["preserve_order", "float_roundtrip", "arbitrary_precision"] }
+sha2 = "=0.10.9"
+

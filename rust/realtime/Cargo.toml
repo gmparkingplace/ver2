@@ -1,0 +1,19 @@
+[package]
+name = "chart-realtime"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[workspace]
+
+[dependencies]
+chart-offline-server = { path = "../offline-server" }
+chart-json-compat = { path = "../json-compat" }
+chart-market-universe = { path = "../market-universe" }
+chart-yahoo-fetch = { path = "../yahoo-fetch" }
+chart-toss = { path = "../toss" }
+serde_json = { version = "=1.0.154", features = ["preserve_order", "arbitrary_precision"] }
+chrono = "0.4"
+
+[dev-dependencies]
+sha2 = "0.10"
