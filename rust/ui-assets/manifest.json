@@ -433,8 +433,8 @@
     {
       "path": "/workspace-refresh.js",
       "mime": "text/javascript",
-      "bytes": 20210,
-      "sha256": "888ea5fa5a35cc4b589817d5c900627e2bf192eb147419194cdf62c5e60f4d42"
+      "bytes": 19029,
+      "sha256": "a1d7d8a3d05ecff08bcab8dd41837b4eac3416f458bdc8c6d9c0abe8c39ea162"
     }
   ],
   "wasmAssets": []

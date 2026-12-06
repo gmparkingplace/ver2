@@ -1,6 +1,6 @@
 {
   "name": "chart-assistant",
-  "version": "0.8.2",
+  "version": "0.8.3",
   "entry": "run.py",
   "files": [
     {
@@ -216,7 +216,7 @@
     {
       "path": "package.json",
       "bytes": 2293,
-      "sha256": "894dc6a21fc3c5bee557c50770c353308cced5349f717d748ba35e24a7e29117"
+      "sha256": "621656f60fe1940860032036ffedf2d8729276407f28badb6cbcd934eb11438a"
     },
     {
       "path": "requirements-desktop.txt",
@@ -600,8 +600,8 @@
     },
     {
       "path": "results/dashboard/workspace-refresh.js",
-      "bytes": 20210,
-      "sha256": "888ea5fa5a35cc4b589817d5c900627e2bf192eb147419194cdf62c5e60f4d42"
+      "bytes": 19029,
+      "sha256": "a1d7d8a3d05ecff08bcab8dd41837b4eac3416f458bdc8c6d9c0abe8c39ea162"
     },
     {
       "path": "run.py",
@@ -3645,13 +3645,13 @@
     },
     {
       "path": "rust/ui-assets/assets/dashboard/workspace-refresh.js",
-      "bytes": 20210,
-      "sha256": "888ea5fa5a35cc4b589817d5c900627e2bf192eb147419194cdf62c5e60f4d42"
+      "bytes": 19029,
+      "sha256": "a1d7d8a3d05ecff08bcab8dd41837b4eac3416f458bdc8c6d9c0abe8c39ea162"
     },
     {
       "path": "rust/ui-assets/manifest.json",
       "bytes": 13557,
-      "sha256": "82d5461f9dd57689617f2f29ff6ba9c5791a100b6d0dad98f845be5c1e788b4a"
+      "sha256": "2171af3f586f1c45719aef6760defbd03e9ac3bf3e9ddea4f88b508ca231da50"
     },
     {
       "path": "rust/ui-assets/src/lib.rs",

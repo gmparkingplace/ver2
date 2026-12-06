@@ -247,33 +247,17 @@
       quoteContext.autoRefresh=S.autoRef; quoteContext.hidden=document.hidden;
       quoteContext.serverMode=serverMode; quoteContext.lastError=S.lastErr;
       const model=window.QuoteDisplay.resolve(quoteContext,Date.now());
-      // 실시간 구독 연결 중 마지막 체결이 있으면 15초 경과만으로 과거 확정 일봉 종가로 교차 깜빡이지 않고 마지막 실시간 가격을 유지한다.
-      const q = quoteContext.quote;
-      const keepRealtime = model.kind !== 'live-trade' && !S.selectedAsOf && !S.screenerReview &&
-        q && q.symbol === S.symbol && q.connection === 'subscribed' && q.enabled === true &&
-        Number.isFinite(q.price) && q.price > 0 && Number.isFinite(Date.parse(q.timestamp));
-      const shownPrice = keepRealtime ? q.price : model.price;
-      let shownPct = model.changePct;
-      let shownCompTime = model.comparisonTime;
-      if (keepRealtime) {
-        const confirmedIdx = (symbol?.candles || []).findIndex(b => b.time === symbol?.lastConfirmedTime);
-        const confirmedClose = confirmedIdx >= 0 ? symbol.candles[confirmedIdx]?.close : null;
-        if (Number.isFinite(confirmedClose) && confirmedClose > 0) {
-          shownPct = (q.price / confirmedClose - 1) * 100;
-          shownCompTime = symbol.lastConfirmedTime;
-        } else {
-          shownPct = null;
-          shownCompTime = null;
-        }
-      }
+      const shownPrice = model.price;
+      const shownPct = model.changePct;
+      const shownCompTime = model.comparisonTime;
       $('symbolPrice').textContent = shownPrice ? fmtP(shownPrice) : '—';
-      $('symbolPrice').title = keepRealtime ? ('토스 마지막 체결 유지 · ' + q.timestamp) : model.title;
+      $('symbolPrice').title = model.title;
       // 가격 줄에서 원천과 시각을 함께 읽을 수 있게 한다. 시각은 실제 체결 시각만 쓴다.
-      const activeStamp = (model.kind === 'live-trade' ? model.basisTime : keepRealtime ? q.timestamp : null);
+      const activeStamp = model.kind === 'live-trade' ? model.basisTime : null;
       const priceStamp = activeStamp ? (() => {
         try { return fmtClock(activeStamp); } catch (_) { return ''; }
       })() : '';
-      const healthLabel = keepRealtime ? '마지막 체결 · 토스' : model.health;
+      const healthLabel = model.health;
       const parts = [tfWord(), f?.candles?.length ? fmtT(latestTime(f)) : '자료 없음',
         priceStamp ? `${healthLabel} · ${priceStamp}` : healthLabel];
       if (shownPrice === null && model.reason) parts.push(model.reason.replace('toss-source · ',''));

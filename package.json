@@ -1,6 +1,6 @@
 {
   "name": "beginner-chart-assistant",
-  "version": "0.8.2",
+  "version": "0.8.3",
   "private": true,
   "description": "배포용 초보자 차트 보조기",
   "engines": {
