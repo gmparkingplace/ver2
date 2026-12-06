@@ -133,8 +133,9 @@
     strip.replaceChildren();
 
     // 1) 과거봉/판단 공급처 배지
+    const isCryptoSym = typeof S.symbol === 'string' && /-USD$/i.test(S.symbol);
     const src = frame?.source;
-    const barLabel = src === 'yfinance' ? 'Yahoo' : src === 'toss' ? '토스' : (typeof serverMode !== 'undefined' && !serverMode ? '내장 자료' : '확인 중');
+    const barLabel = isCryptoSym && src === 'yfinance' ? 'Binance' : src === 'yfinance' ? 'Yahoo' : src === 'toss' ? '토스' : (typeof serverMode !== 'undefined' && !serverMode ? '내장 자료' : '확인 중');
     const confirmed = frame?.confirmed === true;
     const barTone = src === 'yfinance' ? (confirmed ? 'ok' : 'warn') : src === 'toss' ? 'warn' : 'muted';
     const barSub = src === 'yfinance'
@@ -142,16 +143,20 @@
       : src === 'toss' ? '일정 미확정' : '저장';
     const barPill = el('span', `rolePill role-${barTone}`);
     barPill.append(el('span', 'roleDot'), el('strong', null, `${isIntra ? '분봉' : '봉'}(${tfName})`), el('span', 'roleSep', '·'), el('span', null, `${barLabel} ${barSub}`));
-    barPill.title = src === 'yfinance'
-      ? '과거 봉·지표·진입 판단·스크리너는 Yahoo Finance 기준입니다(장중 지연 가능).'
-      : src === 'toss'
-        ? '현재 봉 공급처가 토스증권으로 설정되어 있습니다.'
-        : '저장된 차트 자료를 표시 중입니다.';
+    barPill.title = isCryptoSym
+      ? '암호화폐 과거 봉·지표·진입 판단은 Binance 공개 데이터 기준입니다(미상장 코인은 Yahoo 폴백).'
+      : src === 'yfinance'
+        ? '과거 봉·지표·진입 판단·스크리너는 Yahoo Finance 기준입니다(장중 지연 가능).'
+        : src === 'toss'
+          ? '현재 봉 공급처가 토스증권으로 설정되어 있습니다.'
+          : '저장된 차트 자료를 표시 중입니다.';
     strip.append(barPill);
 
     // 2) 실시간 체결 공급처 배지
     const rtPill = el('span', 'rolePill');
     const rtInfo = typeof window.__tossState === 'function' ? window.__tossState() : null;
+    const rtIsBinance = quote?.provider === 'binance' || rtInfo?.provider === 'binance' || isCryptoSym;
+    const rtBrand = rtIsBinance ? 'Binance' : '토스';
     const rtConn = quote?.connection || (rtInfo?.symbol === S.symbol ? rtInfo.state : null);
     let rtTone = 'muted', rtText = '미연결';
     if (S.screenerReview || S.selectedAsOf) {
@@ -159,22 +164,24 @@
     } else if (quote && quote.fresh) {
       rtTone = 'live';
       const clock = typeof fmtClock === 'function' ? fmtClock(quote.timestamp) : '';
-      rtText = `토스 체결 수신${clock ? ' · ' + clock : ''}`;
+      rtText = `${rtBrand} 실시간 수신${clock ? ' · ' + clock : ''}`;
     } else if (rtConn === 'subscribed') {
       rtTone = quote ? 'live' : 'info';
       const clock = quote?.timestamp && typeof fmtClock === 'function' ? fmtClock(quote.timestamp) : '';
-      rtText = clock ? `토스 체결 유지 · ${clock}` : '토스 구독 연결됨 (첫 체결 대기)';
+      rtText = clock ? `${rtBrand} 실시간 유지 · ${clock}` : `${rtBrand} 구독 연결됨 (첫 틱 대기)`;
     } else if (rtConn === 'connecting' || rtConn === 'reconnecting') {
       rtTone = 'warn';
-      rtText = rtConn === 'reconnecting' ? '토스 재연결 중' : '토스 연결 중';
-    } else if (S.symbol && (S.symbol.startsWith('^') || S.symbol.endsWith('-USD'))) {
-      rtText = '지수·코인은 Yahoo 전용';
+      rtText = rtConn === 'reconnecting' ? `${rtBrand} 재연결 중` : `${rtBrand} 연결 중`;
+    } else if (S.symbol && S.symbol.startsWith('^')) {
+      rtText = '지수는 Yahoo 전용';
     } else {
-      rtText = '토스 실시간 대기';
+      rtText = `${rtBrand} 실시간 대기`;
     }
     rtPill.classList.add(`role-${rtTone}`);
     rtPill.append(el('span', 'roleDot'), el('strong', null, '실시간'), el('span', 'roleSep', '·'), el('span', null, rtText));
-    rtPill.title = '상단 현재가는 토스 실시간 체결을 우선 표시하고, 미수신 시 Yahoo 확정 일봉 종가를 표시합니다.';
+    rtPill.title = rtIsBinance
+      ? '암호화폐는 Binance 공개 WebSocket으로 현재가와 진행 중 캔들을 실시간 갱신합니다(5단계 판정은 확정봉 기준 유지).'
+      : '상단 현재가는 토스 실시간 체결을 우선 표시하고, 미수신 시 Yahoo 확정 일봉 종가를 표시합니다.';
     strip.append(rtPill);
 
     // 연결·시세·가격관찰 상세 안내를 작은 '?' 팝업으로 집약

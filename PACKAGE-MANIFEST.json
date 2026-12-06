@@ -1,6 +1,6 @@
 {
   "name": "chart-assistant",
-  "version": "0.8.0",
+  "version": "0.8.1",
   "entry": "run.py",
   "files": [
     {
@@ -216,7 +216,7 @@
     {
       "path": "package.json",
       "bytes": 2293,
-      "sha256": "9a3e039650e5ddcbcce83f50a99a71e8a5997836e6e9aa18f42bdf90c69befdf"
+      "sha256": "895eb91dae815819a4e2b0c7e79f4a7f1c0f310c4d9b8e45168c0005893de02b"
     },
     {
       "path": "requirements-desktop.txt",
@@ -244,6 +244,11 @@
       "sha256": "64bb9bf21bce72ab60b89664040a426906ed1d5cb89a45f9c103a63bb39f88f8"
     },
     {
+      "path": "results/dashboard/binance-live.js",
+      "bytes": 11867,
+      "sha256": "17616f3d1e363400f14ea93b715aef7b83f0d8f75e0a77f34ab0e490ccdaea7c"
+    },
+    {
       "path": "results/dashboard/chart-api.js",
       "bytes": 1478,
       "sha256": "a70a98161fb87d7b1f967f30ca2d62ff79cb21c7ba53959c233c81240df5c5d9"
@@ -255,8 +260,8 @@
     },
     {
       "path": "results/dashboard/chart-first.html",
-      "bytes": 170395,
-      "sha256": "a7ccd89bf192164a6a6e0d1b0531d0ccd97472da7157b88f86b6463a6dd2de3e"
+      "bytes": 170435,
+      "sha256": "216558e6d1c725b2ad159ae259b0532e627e15620475e4203708f5d4da5404ca"
     },
     {
       "path": "results/dashboard/chart-layout.js",
@@ -270,8 +275,8 @@
     },
     {
       "path": "results/dashboard/chart-logic-panel.js",
-      "bytes": 143802,
-      "sha256": "54fac603fc5775e1a22f2e15ec1eee7ee4fa3162cb851f2420277abac4aa734d"
+      "bytes": 144424,
+      "sha256": "fb69058975dcd09fbb8d6087c85a487523d700299acf9881cfa1675d4efc8f63"
     },
     {
       "path": "results/dashboard/chart-signal-math.js",
@@ -3289,6 +3294,11 @@
       "sha256": "64bb9bf21bce72ab60b89664040a426906ed1d5cb89a45f9c103a63bb39f88f8"
     },
     {
+      "path": "rust/ui-assets/assets/dashboard/binance-live.js",
+      "bytes": 11867,
+      "sha256": "17616f3d1e363400f14ea93b715aef7b83f0d8f75e0a77f34ab0e490ccdaea7c"
+    },
+    {
       "path": "rust/ui-assets/assets/dashboard/chart-api.js",
       "bytes": 1478,
       "sha256": "a70a98161fb87d7b1f967f30ca2d62ff79cb21c7ba53959c233c81240df5c5d9"
@@ -3300,8 +3310,8 @@
     },
     {
       "path": "rust/ui-assets/assets/dashboard/chart-first.html",
-      "bytes": 170395,
-      "sha256": "a7ccd89bf192164a6a6e0d1b0531d0ccd97472da7157b88f86b6463a6dd2de3e"
+      "bytes": 170435,
+      "sha256": "216558e6d1c725b2ad159ae259b0532e627e15620475e4203708f5d4da5404ca"
     },
     {
       "path": "rust/ui-assets/assets/dashboard/chart-layout.js",
@@ -3315,8 +3325,8 @@
     },
     {
       "path": "rust/ui-assets/assets/dashboard/chart-logic-panel.js",
-      "bytes": 143802,
-      "sha256": "54fac603fc5775e1a22f2e15ec1eee7ee4fa3162cb851f2420277abac4aa734d"
+      "bytes": 144424,
+      "sha256": "fb69058975dcd09fbb8d6087c85a487523d700299acf9881cfa1675d4efc8f63"
     },
     {
       "path": "rust/ui-assets/assets/dashboard/chart-signal-math.js",
@@ -3640,13 +3650,13 @@
     },
     {
       "path": "rust/ui-assets/manifest.json",
-      "bytes": 13372,
-      "sha256": "ca63741d630308917c5d583180ade1996defb0a0c11eaca0a36c32762d8d4896"
+      "bytes": 13557,
+      "sha256": "60da9dbea77f4df30e007024bee77f4229e32652ad91d5c8d73eaa799dacdbc9"
     },
     {
       "path": "rust/ui-assets/src/lib.rs",
-      "bytes": 19085,
-      "sha256": "dea95188ec8ff7cd0de29109cb704f559a05d0abc761a05ee289628ef84601dd"
+      "bytes": 19260,
+      "sha256": "b368088b7c918d769ab8e00007acde52f7b3392c2125e57cd54b20e85675fcc9"
     },
     {
       "path": "rust/volume-profile/Cargo.toml",

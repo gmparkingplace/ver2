@@ -7,6 +7,10 @@ pub fn get(path: &str) -> Option<(&'static str, &'static [u8])> {
             "text/css",
             include_bytes!("../assets/dashboard/apple-workspace.css"),
         )),
+        "/binance-live.js" => Some((
+            "text/javascript",
+            include_bytes!("../assets/dashboard/binance-live.js"),
+        )),
         "/chart-api.js" => Some((
             "text/javascript",
             include_bytes!("../assets/dashboard/chart-api.js"),
@@ -294,6 +298,7 @@ pub fn get(path: &str) -> Option<(&'static str, &'static [u8])> {
 pub fn paths() -> &'static [&'static str] {
     &[
         "/apple-workspace.css",
+        "/binance-live.js",
         "/chart-api.js",
         "/chart-control.js",
         "/chart-first.html",

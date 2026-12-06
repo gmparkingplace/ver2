@@ -11,6 +11,12 @@
       "sha256": "64bb9bf21bce72ab60b89664040a426906ed1d5cb89a45f9c103a63bb39f88f8"
     },
     {
+      "path": "/binance-live.js",
+      "mime": "text/javascript",
+      "bytes": 11867,
+      "sha256": "17616f3d1e363400f14ea93b715aef7b83f0d8f75e0a77f34ab0e490ccdaea7c"
+    },
+    {
       "path": "/chart-api.js",
       "mime": "text/javascript",
       "bytes": 1478,
@@ -25,8 +31,8 @@
     {
       "path": "/chart-first.html",
       "mime": "text/html",
-      "bytes": 170395,
-      "sha256": "a7ccd89bf192164a6a6e0d1b0531d0ccd97472da7157b88f86b6463a6dd2de3e"
+      "bytes": 170435,
+      "sha256": "216558e6d1c725b2ad159ae259b0532e627e15620475e4203708f5d4da5404ca"
     },
     {
       "path": "/chart-layout.js",
@@ -43,8 +49,8 @@
     {
       "path": "/chart-logic-panel.js",
       "mime": "text/javascript",
-      "bytes": 143802,
-      "sha256": "54fac603fc5775e1a22f2e15ec1eee7ee4fa3162cb851f2420277abac4aa734d"
+      "bytes": 144424,
+      "sha256": "fb69058975dcd09fbb8d6087c85a487523d700299acf9881cfa1675d4efc8f63"
     },
     {
       "path": "/chart-signal-math.js",
