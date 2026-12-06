@@ -1,6 +1,6 @@
 {
   "name": "chart-assistant",
-  "version": "0.8.3",
+  "version": "0.8.4",
   "entry": "run.py",
   "files": [
     {
@@ -216,7 +216,7 @@
     {
       "path": "package.json",
       "bytes": 2293,
-      "sha256": "621656f60fe1940860032036ffedf2d8729276407f28badb6cbcd934eb11438a"
+      "sha256": "9b2b8e40995b6535b2944e7fbd8a01f4c1ddcd14b8a0846a6250aac69595e5c4"
     },
     {
       "path": "requirements-desktop.txt",
@@ -600,8 +600,8 @@
     },
     {
       "path": "results/dashboard/workspace-refresh.js",
-      "bytes": 19029,
-      "sha256": "a1d7d8a3d05ecff08bcab8dd41837b4eac3416f458bdc8c6d9c0abe8c39ea162"
+      "bytes": 19011,
+      "sha256": "8f304d60138fa194db5f8c0f5e2acbda6eda90dac36b0896f2c4241904dd05cd"
     },
     {
       "path": "run.py",
@@ -3645,13 +3645,13 @@
     },
     {
       "path": "rust/ui-assets/assets/dashboard/workspace-refresh.js",
-      "bytes": 19029,
-      "sha256": "a1d7d8a3d05ecff08bcab8dd41837b4eac3416f458bdc8c6d9c0abe8c39ea162"
+      "bytes": 19011,
+      "sha256": "8f304d60138fa194db5f8c0f5e2acbda6eda90dac36b0896f2c4241904dd05cd"
     },
     {
       "path": "rust/ui-assets/manifest.json",
       "bytes": 13557,
-      "sha256": "2171af3f586f1c45719aef6760defbd03e9ac3bf3e9ddea4f88b508ca231da50"
+      "sha256": "35d8c1d814894957ca4ed0a2eba48f5ecdeaae1210af6cabb9deb4becf03a548"
     },
     {
       "path": "rust/ui-assets/src/lib.rs",

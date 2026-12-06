@@ -274,7 +274,7 @@
       const percent=shownPct;
       change.textContent = percent != null ? `${percent > 0 ? '+' : ''}${percent.toFixed(2)}%` : '';
       change.dataset.tone = percent > 0 ? 'up' : percent < 0 ? 'down' : 'neutral';
-      const comparison = (model.kind === 'live-trade' || keepRealtime) ? '직전 확정 일봉 종가 대비' :
+      const comparison = model.kind === 'live-trade' ? '직전 확정 일봉 종가 대비' :
         model.kind === 'confirmed-daily' ? '전전 거래일 종가 대비' : model.kind === 'historical' ? '선택 봉 직전 봉 대비' : '';
       change.title = comparison + (shownCompTime ? ' · '+shownCompTime : '');
     }
