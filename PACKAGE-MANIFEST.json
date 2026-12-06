@@ -1,6 +1,6 @@
 {
   "name": "chart-assistant",
-  "version": "0.8.1",
+  "version": "0.8.2",
   "entry": "run.py",
   "files": [
     {
@@ -216,7 +216,7 @@
     {
       "path": "package.json",
       "bytes": 2293,
-      "sha256": "895eb91dae815819a4e2b0c7e79f4a7f1c0f310c4d9b8e45168c0005893de02b"
+      "sha256": "894dc6a21fc3c5bee557c50770c353308cced5349f717d748ba35e24a7e29117"
     },
     {
       "path": "requirements-desktop.txt",
@@ -260,8 +260,8 @@
     },
     {
       "path": "results/dashboard/chart-first.html",
-      "bytes": 170435,
-      "sha256": "216558e6d1c725b2ad159ae259b0532e627e15620475e4203708f5d4da5404ca"
+      "bytes": 171851,
+      "sha256": "58aae383eb2618c444b02cc5953be890bbea57bc25a14df19f8a2d49834406ce"
     },
     {
       "path": "results/dashboard/chart-layout.js",
@@ -3310,8 +3310,8 @@
     },
     {
       "path": "rust/ui-assets/assets/dashboard/chart-first.html",
-      "bytes": 170435,
-      "sha256": "216558e6d1c725b2ad159ae259b0532e627e15620475e4203708f5d4da5404ca"
+      "bytes": 171851,
+      "sha256": "58aae383eb2618c444b02cc5953be890bbea57bc25a14df19f8a2d49834406ce"
     },
     {
       "path": "rust/ui-assets/assets/dashboard/chart-layout.js",
@@ -3651,7 +3651,7 @@
     {
       "path": "rust/ui-assets/manifest.json",
       "bytes": 13557,
-      "sha256": "60da9dbea77f4df30e007024bee77f4229e32652ad91d5c8d73eaa799dacdbc9"
+      "sha256": "82d5461f9dd57689617f2f29ff6ba9c5791a100b6d0dad98f845be5c1e788b4a"
     },
     {
       "path": "rust/ui-assets/src/lib.rs",
@@ -4775,8 +4775,8 @@
     },
     {
       "path": "tests/test_research_analysis.py",
-      "bytes": 14034,
-      "sha256": "996aef324dc3844c15b1f01d5993f38e26f9e3c2c7f140eff57e56ec0f89d37a"
+      "bytes": 14327,
+      "sha256": "ec25d96313e6c35533386efd430657b8524c9a2ef3865cbec03024f84e486bfa"
     },
     {
       "path": "tests/test_research_api.py",

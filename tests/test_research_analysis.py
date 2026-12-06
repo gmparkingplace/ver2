@@ -209,8 +209,11 @@ def test_provider_http_contract():
     assert calls[0]['model'] == 'qwen'
 
 
-def test_codex_cli_uses_read_only_output_file():
+def test_codex_cli_uses_read_only_output_file(tmp_path):
     calls = []
+    fake_codex = tmp_path / 'codex'
+    fake_codex.write_text('#!/bin/sh\nexit 0\n')
+    fake_codex.chmod(0o755)
 
     class Done:
         returncode = 0
@@ -223,7 +226,7 @@ def test_codex_cli_uses_read_only_output_file():
         path.write_text('{"ok": true}', encoding='utf-8')
         return Done()
 
-    provider = providers.CodexCli(runner=runner)
+    provider = providers.CodexCli(command=str(fake_codex), runner=runner)
     assert provider.complete([{'role': 'user', 'content': 'x'}]) == '{"ok": true}'
     argv, prompt, timeout = calls[0]
     assert Path(argv[0]).name == 'codex' and argv[1] == 'exec'
@@ -263,13 +266,17 @@ def test_codex_cli_missing_binary(monkeypatch):
         raise AssertionError('실행 파일이 없으면 실패해야 한다')
 
 
-def test_codex_cli_reports_failure():
+def test_codex_cli_reports_failure(tmp_path):
+    fake_codex = tmp_path / 'codex'
+    fake_codex.write_text('#!/bin/sh\nexit 0\n')
+    fake_codex.chmod(0o755)
+
     class Failed:
         returncode = 1
         stdout = ''
         stderr = 'not logged in'
 
-    provider = providers.CodexCli(runner=lambda *a, **k: Failed())
+    provider = providers.CodexCli(command=str(fake_codex), runner=lambda *a, **k: Failed())
     try:
         provider.complete([{'role': 'user', 'content': 'x'}])
     except providers.ProviderError as exc:

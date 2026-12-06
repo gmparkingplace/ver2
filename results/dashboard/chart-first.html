@@ -1312,14 +1312,24 @@ function recordTiming(entry) {
 /* 검색 제안 선택과 새 티커 조회 분리. Enter/조회 버튼은 유효 티커를 서버로 요청한다. */
 async function lookupTicker() {
   const raw = ($("q").value || "").trim().toUpperCase();
-  if (!raw) return;
+  const selVal = ($("sym").value || "").trim();
+  const firstSearchOpt = [...$("sym").options].find(o => o.value && !o.disabled);
+  if (!raw) {
+    if (selVal && selVal !== S.symbol) {
+      if (EXP.symbols[selVal] || LIVE_D[selVal]) onSymbolChange(selVal);
+      else requestNewTicker(selVal);
+    }
+    return;
+  }
   const hit = Object.keys(EXP.symbols).find(s =>
       s.toUpperCase() === raw || (EXP.symbols[s].name || "").toUpperCase() === raw)
     || Object.keys(LIVE_D).find(s => s.toUpperCase() === raw);
   if (hit) { $("q").value = ""; onSymbolChange(hit); return; }
   if (raw.length > 80) { paintNet("종목명이나 코드를 짧게 입력해 주세요"); return; }
   if (!serverMode) { paintNet("서버 미연결 — 새 종목 조회는 서버 실행 후 가능"); return; }
-  requestNewTicker(raw);
+  // 검색 드롭다운에 이미 매칭된 후보(예: solana → SOL-USD)가 있으면 그 심볼로 바로 조회
+  const resolved = (selVal && selVal !== S.symbol) ? selVal : (firstSearchOpt ? firstSearchOpt.value : raw);
+  requestNewTicker(resolved);
 }
 async function requestNewTicker(code, opts = {}) {
   const mySeq = ++reqSeq;
@@ -2227,6 +2237,13 @@ function ensureM() {
 function setTF(tf) {
   if (S.tf === tf) return;
   if (S.screenerReview) { leaveScreenerReview(tf); return; }
+  // 이전 주기(예: 분봉 H4/H1)의 진행 중 요청·재시도·오류가 일봉/주봉/월봉 판정을 막지 않도록 초기화
+  reqSeq++;
+  if (liveCtl) { try { liveCtl.abort(); } catch (e) {} }
+  liveRequestKey = null;
+  clearRetryTimers();
+  setBusy(false);
+  S.lastErr = null; S.failStreak = 0; S.busyRetries = 0; S.staleRetries = 0; S.rateRetries = 0; S.nextAutoAt = 0;
   S.tf = tf; S.selectedAsOf = null; S.evCard = null; obsPreview = false;
   S.preset = tf === "M" ? "ALL" : tf === "H4" ? "3M" : isIntraTF(tf) ? "1M" : "3M"; // 월봉 전체, 4시간 기존 3개월, 새 분봉 1개월
   if (isIntraTF(tf)) { renderAll(false); ensureIntra(tf); }
@@ -2276,7 +2293,7 @@ document.addEventListener("DOMContentLoaded", () => {
   detectServer();
   renderHelp("");
   // events (카드 펼침 등은 차트 줌/스크롤을 초기화하지 않음)
-  $("sym").onchange = () => { const v=$("sym").value; if (EXP.symbols[v] || LIVE_D[v]) onSymbolChange(v); else requestNewTicker(v); };
+  $("sym").onchange = () => { const v=$("sym").value; if (!v) return; if (EXP.symbols[v] || LIVE_D[v]) onSymbolChange(v); else requestNewTicker(v); };
   let searchTimer, searchSeq=0;
   $("q").oninput = () => {
     const query=$("q").value.trim(),seq=++searchSeq;
@@ -2286,11 +2303,19 @@ document.addEventListener("DOMContentLoaded", () => {
       try {
         const data=await apiGet(API+"api/search?q="+encodeURIComponent(query));
         if(seq!==searchSeq || $("q").value.trim()!==query)return;
-        for(const r of data.results || []) {
+        const results = data.results || [];
+        // 첫 번째 검색 결과가 자동으로 선택되어 클릭 시 onchange가 안 먹는 문제 방지
+        if (results.length && !$("sym").options.length) {
+          const ph = document.createElement("option");
+          ph.value = ""; ph.disabled = true; ph.selected = true;
+          ph.textContent = `검색 결과 선택 (${results.length}건) — ${results[0].name} (${results[0].symbol})`;
+          $("sym").appendChild(ph);
+        }
+        for(const r of results) {
           if ([...$("sym").options].some(o=>o.value===r.symbol))continue;
           const o=document.createElement("option");o.value=r.symbol;o.textContent=`${r.name} (${r.symbol}) ${r.market || ""}`;$("sym").appendChild(o);
         }
-        paintNet(data.results?.length ? "검색 완료 · 조회 버튼 또는 종목 선택" : "일치하는 종목 없음 · 정확한 이름이나 코드로 조회하세요");
+        paintNet(results.length ? "검색 완료 · 조회 버튼 또는 종목 선택" : "일치하는 종목 없음 · 정확한 이름이나 코드로 조회하세요");
       } catch (_) { if(seq===searchSeq)paintNet("종목 검색 실패 · 잠시 후 다시 조회하세요"); }
     },300);
   };
