@@ -387,18 +387,168 @@ fn decode(value: &str) -> String {
     }
     String::from_utf8_lossy(&out).into_owned()
 }
+fn curated_discover_basket(preset: &str) -> Option<(&'static str, &'static [(&'static str, &'static str, &'static str)])> {
+    match preset {
+        "curated_ai_semi" => Some((
+            "US",
+            &[
+                ("NVDA", "NVIDIA", "stock"),
+                ("AMD", "AMD", "stock"),
+                ("AVGO", "Broadcom", "stock"),
+                ("TSM", "TSMC", "stock"),
+                ("MU", "Micron", "stock"),
+                ("MRVL", "Marvell", "stock"),
+                ("ASML", "ASML", "stock"),
+                ("SMCI", "Super Micro", "stock"),
+                ("ARM", "Arm Holdings", "stock"),
+                ("PLTR", "Palantir", "stock"),
+                ("MSFT", "Microsoft", "stock"),
+                ("GOOGL", "Alphabet", "stock"),
+                ("META", "Meta Platforms", "stock"),
+                ("AMZN", "Amazon", "stock"),
+                ("ANET", "Arista Networks", "stock"),
+                ("VRT", "Vertiv", "stock"),
+                ("ALAB", "Astera Labs", "stock"),
+                ("CRDO", "Credo Technology", "stock"),
+                ("NBIS", "Nebius Group", "stock"),
+                ("IONQ", "IonQ", "stock"),
+            ],
+        )),
+        "curated_space_defense" => Some((
+            "US",
+            &[
+                ("RKLB", "Rocket Lab", "stock"),
+                ("ASTS", "AST SpaceMobile", "stock"),
+                ("LUNR", "Intuitive Machines", "stock"),
+                ("PL", "Planet Labs", "stock"),
+                ("SATL", "Satellogic", "stock"),
+                ("BKSY", "BlackSky", "stock"),
+                ("RDW", "Redwire", "stock"),
+                ("SPIR", "Spire Global", "stock"),
+                ("KTOS", "Kratos Defense", "stock"),
+                ("AVAV", "AeroVironment", "stock"),
+                ("LMT", "Lockheed Martin", "stock"),
+                ("RTX", "RTX Corp", "stock"),
+                ("NOC", "Northrop Grumman", "stock"),
+                ("LHX", "L3Harris", "stock"),
+                ("GD", "General Dynamics", "stock"),
+                ("JOBY", "Joby Aviation", "stock"),
+                ("ACHR", "Archer Aviation", "stock"),
+                ("RCAT", "Red Cat", "stock"),
+                ("ONDS", "Ondas Holdings", "stock"),
+                ("UMAC", "Unusual Machines", "stock"),
+            ],
+        )),
+        "curated_energy_nuclear" => Some((
+            "US",
+            &[
+                ("CEG", "Constellation Energy", "stock"),
+                ("VST", "Vistra", "stock"),
+                ("GEV", "GE Vernova", "stock"),
+                ("OKLO", "Oklo", "stock"),
+                ("SMR", "NuScale Power", "stock"),
+                ("NNE", "Nano Nuclear", "stock"),
+                ("CCJ", "Cameco", "stock"),
+                ("UEC", "Uranium Energy", "stock"),
+                ("UUUU", "Energy Fuels", "stock"),
+                ("ETN", "Eaton", "stock"),
+                ("PWR", "Quanta Services", "stock"),
+                ("EME", "EMCOR Group", "stock"),
+                ("FIX", "Comfort Systems", "stock"),
+                ("MOD", "Modine Manufacturing", "stock"),
+                ("CLS", "Celestica", "stock"),
+                ("FLNC", "Fluence Energy", "stock"),
+                ("FSLR", "First Solar", "stock"),
+                ("ENPH", "Enphase Energy", "stock"),
+                ("BE", "Bloom Energy", "stock"),
+                ("NRG", "NRG Energy", "stock"),
+            ],
+        )),
+        "curated_kr_leaders" => Some((
+            "KR",
+            &[
+                ("005930.KS", "삼성전자", "stock"),
+                ("000660.KS", "SK하이닉스", "stock"),
+                ("373220.KS", "LG에너지솔루션", "stock"),
+                ("207940.KS", "삼성바이오로직스", "stock"),
+                ("005380.KS", "현대차", "stock"),
+                ("000270.KS", "기아", "stock"),
+                ("035420.KS", "NAVER", "stock"),
+                ("035720.KS", "카카오", "stock"),
+                ("012450.KS", "한화에어로스페이스", "stock"),
+                ("064350.KS", "현대로템", "stock"),
+                ("329180.KS", "HD현대중공업", "stock"),
+                ("010120.KS", "LS ELECTRIC", "stock"),
+                ("267260.KS", "HD현대일렉트릭", "stock"),
+                ("009540.KS", "HD한국조선해양", "stock"),
+                ("034020.KS", "두산에너빌리티", "stock"),
+                ("196170.KQ", "알테오젠", "stock"),
+                ("247540.KQ", "에코프로비엠", "stock"),
+                ("086520.KQ", "에코프로", "stock"),
+                ("042700.KS", "한미반도체", "stock"),
+                ("006400.KS", "삼성SDI", "stock"),
+            ],
+        )),
+        "curated_crypto_major" => Some((
+            "CRYPTO",
+            &[
+                ("BTC-USD", "Bitcoin", "crypto"),
+                ("ETH-USD", "Ethereum", "crypto"),
+                ("SOL-USD", "Solana", "crypto"),
+                ("XRP-USD", "XRP", "crypto"),
+                ("DOGE-USD", "Dogecoin", "crypto"),
+                ("ADA-USD", "Cardano", "crypto"),
+                ("LINK-USD", "Chainlink", "crypto"),
+                ("AVAX-USD", "Avalanche", "crypto"),
+                ("BNB-USD", "BNB", "crypto"),
+                ("SUI20947-USD", "Sui", "crypto"),
+                ("COIN", "Coinbase", "stock"),
+                ("MSTR", "Strategy (MSTR)", "stock"),
+                ("MARA", "MARA Holdings", "stock"),
+                ("CLSK", "CleanSpark", "stock"),
+                ("IREN", "IREN", "stock"),
+                ("HOOD", "Robinhood", "stock"),
+            ],
+        )),
+        _ => None,
+    }
+}
+
 /// Toss 비활성 원본 검색. 코인 검색 결과가 있으면 일반 목록보다 먼저 반환한다.
 fn discover_yahoo_us(
     preset: &str,
     count: usize,
     now: DateTime<Utc>,
 ) -> Result<Value, (u16, String, &'static str)> {
+    if let Some((market, rows)) = curated_discover_basket(preset) {
+        let assets: Vec<Value> = rows
+            .iter()
+            .take(count.max(1))
+            .map(|(sym, name, kind)| {
+                json!({
+                    "symbol": sym,
+                    "name": name,
+                    "kind": kind,
+                    "market": market,
+                })
+            })
+            .collect();
+        return Ok(json!({
+            "preset": preset,
+            "source": "curated-theme",
+            "fetchedAt": now.to_rfc3339(),
+            "assets": assets,
+        }));
+    }
     const ALLOWED: &[&str] = &[
         "day_gainers",
         "most_actives",
         "small_cap_gainers",
+        "growth_technology_stocks",
         "undervalued_growth_stocks",
+        "undervalued_large_caps",
         "aggressive_small_caps",
+        "most_shorted_stocks",
     ];
     if !ALLOWED.contains(&preset) {
         return Err((400, format!("지원하지 않는 추천 프리셋: {preset}"), "invalid"));
@@ -498,17 +648,109 @@ fn discover_yahoo_us(
     Ok(out)
 }
 
+const EXTRA_COINS: &[(&str, &str)] = &[
+    ("BTC-USD", "비트코인 (BTC)"),
+    ("ETH-USD", "이더리움 (ETH)"),
+    ("SOL-USD", "솔라나 (SOL)"),
+    ("XRP-USD", "리플 (XRP)"),
+    ("BNB-USD", "바이낸스코인 (BNB)"),
+    ("DOGE-USD", "도지코인 (DOGE)"),
+    ("ADA-USD", "에이다 (ADA)"),
+    ("SUI-USD", "수이 (SUI)"),
+    ("AVAX-USD", "아발란체 (AVAX)"),
+    ("LINK-USD", "체인링크 (LINK)"),
+    ("TAO-USD", "비텐서 (TAO)"),
+    ("PEPE-USD", "페페 (PEPE)"),
+    ("RENDER-USD", "렌더 (RENDER)"),
+    ("ONDO-USD", "온도 (ONDO)"),
+    ("NEAR-USD", "니어프로토콜 (NEAR)"),
+    ("ARB-USD", "아비트럼 (ARB)"),
+];
+
+const EXTRA_EQUITIES: &[(&str, &str)] = &[
+    ("AMZN", "아마존"),
+    ("GOOGL", "알파벳 A"),
+    ("META", "메타 플랫폼스"),
+    ("AMD", "AMD"),
+    ("AVGO", "브로드컴"),
+    ("PLTR", "팔란티어"),
+    ("TSM", "TSMC"),
+    ("MU", "마이크론"),
+    ("RKLB", "로켓랩"),
+    ("ASTS", "AST 스페이스모바일"),
+    ("PL", "플래닛 랩스"),
+    ("CEG", "콘스텔레이션 에너지"),
+    ("VST", "비스트라"),
+    ("SOXX", "미국 반도체 ETF"),
+    ("GLD", "금 현물 ETF"),
+    ("TLT", "미국 장기채 20Y ETF"),
+    ("012450.KS", "한화에어로스페이스"),
+    ("064350.KS", "현대로템"),
+    ("267260.KS", "HD현대일렉트릭"),
+    ("034020.KS", "두산에너빌리티"),
+    ("035720.KS", "카카오"),
+];
+
+fn expanded_universe_entries() -> Vec<Value> {
+    let mut seen = std::collections::HashSet::new();
+    let mut out = Vec::new();
+    for &s in chart_market_universe::UNIVERSE {
+        if seen.insert(s) {
+            out.push(json!({"symbol": s, "name": chart_market_universe::name(s)}));
+        }
+    }
+    for &(s, name) in EXTRA_EQUITIES {
+        if seen.insert(s) {
+            out.push(json!({"symbol": s, "name": name}));
+        }
+    }
+    for &(s, name) in EXTRA_COINS {
+        if seen.insert(s) {
+            out.push(json!({"symbol": s, "name": name, "market": "코인 · Binance", "source": "binance"}));
+        }
+    }
+    out
+}
+
 fn search_assets(query: &str) -> Value {
     let q = query
         .trim_matches(|c: char| c.is_whitespace() || ('\u{1c}'..='\u{1f}').contains(&c))
         .to_uppercase();
-    let coins: Vec<_> = chart_market_universe::COINS.iter().filter(|s| {
-        matches!(q.as_str(), "코인" | "COIN" | "CRYPTO") || (!q.is_empty() && format!("{}{}", s, chart_market_universe::name(s)).to_uppercase().contains(&q))
-    }).map(|s| json!({"symbol":s,"name":chart_market_universe::name(s),"market":"코인 · yfinance","source":"yfinance"})).collect();
-    if !coins.is_empty() {
-        return json!({"results":coins});
+    let is_coin_kw = matches!(q.as_str(), "코인" | "COIN" | "CRYPTO" | "크립토" | "암호화폐" | "가상화폐");
+    let mut seen_coins = std::collections::HashSet::new();
+    let mut coins: Vec<Value> = Vec::new();
+    for &(s, name) in EXTRA_COINS {
+        if (is_coin_kw || (!q.is_empty() && format!("{s}{name}").to_uppercase().contains(&q)))
+            && seen_coins.insert(s)
+        {
+            coins.push(json!({"symbol": s, "name": name, "market": "코인 · Binance", "source": "binance"}));
+        }
     }
-    json!({"results":chart_market_universe::UNIVERSE.iter().filter(|s| !q.is_empty() && format!("{}{}",s,chart_market_universe::name(s)).to_uppercase().contains(&q)).map(|s| json!({"symbol":s,"name":chart_market_universe::name(s)})).collect::<Vec<_>>()})
+    for &s in chart_market_universe::COINS {
+        let name = chart_market_universe::name(s);
+        if (is_coin_kw || (!q.is_empty() && format!("{s}{name}").to_uppercase().contains(&q)))
+            && seen_coins.insert(s)
+        {
+            coins.push(json!({"symbol": s, "name": name, "market": "코인 · Binance", "source": "binance"}));
+        }
+    }
+    if !coins.is_empty() {
+        return json!({"results": coins});
+    }
+    let mut seen = std::collections::HashSet::new();
+    let mut results = Vec::new();
+    for &s in chart_market_universe::UNIVERSE {
+        let name = chart_market_universe::name(s);
+        if !q.is_empty() && format!("{s}{name}").to_uppercase().contains(&q) && seen.insert(s) {
+            results.push(json!({"symbol": s, "name": name}));
+        }
+    }
+    for &(s, name) in EXTRA_EQUITIES {
+        if !q.is_empty() && format!("{s}{name}").to_uppercase().contains(&q) && seen.insert(s) {
+            results.push(json!({"symbol": s, "name": name}));
+        }
+    }
+    json!({"results": results})
 }
 
 fn percent_encode_query(input: &str) -> String {
@@ -1328,7 +1570,7 @@ impl SharedApi {
                 )
             }
             "/api/universe" => {
-                json!({"universe": chart_market_universe::UNIVERSE.iter().map(|s| json!({"symbol":s,"name":chart_market_universe::name(s)})).collect::<Vec<_>>()})
+                json!({"universe": expanded_universe_entries()})
             }
             "/api/screener/discover" => {
                 let preset = query_value(query, "preset");
@@ -1478,6 +1720,691 @@ impl SharedApi {
             &self.pattern_jobs,
         ]
     }
+    fn session_wiki_root() -> PathBuf {
+        if let Ok(env_dir) = std::env::var("CHART_SESSION_WIKI_DIR") {
+            let trimmed = env_dir.trim();
+            if !trimmed.is_empty() {
+                return PathBuf::from(trimmed);
+            }
+        }
+        if let Ok(home) = std::env::var("HOME") {
+            let desktop_wiki = PathBuf::from(&home).join("바탕화면").join("session-wiki");
+            if desktop_wiki.is_dir() {
+                return desktop_wiki;
+            }
+            let en_desktop_wiki = PathBuf::from(&home).join("Desktop").join("session-wiki");
+            if en_desktop_wiki.is_dir() {
+                return en_desktop_wiki;
+            }
+            return PathBuf::from(&home)
+                .join(".local")
+                .join("state")
+                .join("chart-assistant")
+                .join("session-wiki");
+        }
+        std::env::temp_dir().join("chart-assistant-session-wiki")
+    }
+    fn sanitize_session_id(raw: &str) -> String {
+        let cleaned: String = raw
+            .chars()
+            .filter(|c| c.is_ascii_alphanumeric() || *c == '-' || *c == '_')
+            .take(64)
+            .collect();
+        if cleaned.is_empty() {
+            format!("ca-{}", Utc::now().format("%Y%m%d-%H%M%S"))
+        } else {
+            cleaned
+        }
+    }
+    fn persist_session_wiki_turn(
+        session_id: &str,
+        user_msg: &str,
+        user_meta: &str,
+        reply: &str,
+        reasoning: &str,
+        provider: &str,
+        model: &str,
+    ) {
+        let root = Self::session_wiki_root();
+        let raw_dir = root.join("raw").join("chart-assistant-sessions");
+        let wiki_sessions_dir = root.join("wiki").join("sessions");
+        if std::fs::create_dir_all(&raw_dir).is_err() {
+            return;
+        }
+        let _ = std::fs::create_dir_all(&wiki_sessions_dir);
+        let raw_path = raw_dir.join(format!("{session_id}.jsonl"));
+        let is_new = !raw_path.exists();
+        let ts = Utc::now().to_rfc3339();
+        let user_row = json!({
+            "ts": ts,
+            "role": "user",
+            "meta": user_meta,
+            "content": user_msg,
+        });
+        let asst_row = json!({
+            "ts": Utc::now().to_rfc3339(),
+            "role": "assistant",
+            "meta": format!("{provider} · {model}"),
+            "content": reply,
+            "reasoning": reasoning,
+        });
+        if let Ok(mut f) = std::fs::OpenOptions::new()
+            .create(true)
+            .append(true)
+            .open(&raw_path)
+        {
+            let _ = std::io::Write::write_all(
+                &mut f,
+                format!("{}\n{}\n", user_row, asst_row).as_bytes(),
+            );
+        }
+        // wiki/sessions/chart-assistant-<id>.md 카드 생성/갱신
+        let card_path = wiki_sessions_dir.join(format!("chart-assistant-{session_id}.md"));
+        let mut turns = Vec::new();
+        if let Ok(text) = std::fs::read_to_string(&raw_path) {
+            for line in text.lines() {
+                if let Ok(v) = serde_json::from_str::<Value>(line) {
+                    turns.push(v);
+                }
+            }
+        }
+        let first_q = turns
+            .iter()
+            .find(|v| v.get("role").and_then(Value::as_str) == Some("user"))
+            .and_then(|v| v.get("content").and_then(Value::as_str))
+            .unwrap_or("차트 분석 대화");
+        let title_short: String = first_q.chars().take(48).collect();
+        let mut md = format!(
+            "---\nharness: chart-assistant\nid: {session_id}\nts: {ts}\ncwd: chart-assistant\nraw: raw/chart-assistant-sessions/{session_id}.jsonl\nstatus: enriched\n---\n\n# [chart-assistant] {title_short}\n\n"
+        );
+        for t in &turns {
+            let role = t.get("role").and_then(Value::as_str).unwrap_or("");
+            let meta = t.get("meta").and_then(Value::as_str).unwrap_or("");
+            let content = t.get("content").and_then(Value::as_str).unwrap_or("");
+            let label = if role == "user" { "사용자" } else { "AI 분석가" };
+            if meta.is_empty() {
+                md.push_str(&format!("### {label}\n{content}\n\n"));
+            } else {
+                md.push_str(&format!("### {label} ({meta})\n{content}\n\n"));
+            }
+        }
+        let _ = std::fs::write(&card_path, md);
+        if is_new {
+            let log_path = root.join("wiki").join("log.md");
+            if log_path.exists() {
+                let day = Utc::now().format("%Y-%m-%d");
+                if let Ok(mut lf) = std::fs::OpenOptions::new().append(true).open(&log_path) {
+                    let _ = std::io::Write::write_all(
+                        &mut lf,
+                        format!("\n## [{day}] ingest | chart-assistant session {session_id}: {title_short}\n")
+                            .as_bytes(),
+                    );
+                }
+            }
+        }
+    }
+    fn chat_sessions_get(&self, query: &str) -> ServiceReply {
+        let root = Self::session_wiki_root();
+        let raw_dir = root.join("raw").join("chart-assistant-sessions");
+        let wanted_id = query
+            .split('&')
+            .filter_map(|p| p.split_once('='))
+            .find(|(k, _)| *k == "id")
+            .map(|(_, v)| Self::sanitize_session_id(v));
+        if let Some(id) = wanted_id {
+            let raw_path = raw_dir.join(format!("{id}.jsonl"));
+            let mut messages = Vec::new();
+            if let Ok(text) = std::fs::read_to_string(&raw_path) {
+                for line in text.lines() {
+                    if let Ok(v) = serde_json::from_str::<Value>(line) {
+                        messages.push(v);
+                    }
+                }
+            }
+            return Self::chat_json(
+                200,
+                json!({
+                    "ok": true,
+                    "id": id,
+                    "wikiRoot": root.to_string_lossy(),
+                    "messages": messages
+                }),
+            );
+        }
+        let mut sessions = Vec::new();
+        if let Ok(entries) = std::fs::read_dir(&raw_dir) {
+            for ent in entries.flatten() {
+                let p = ent.path();
+                if p.extension().and_then(|e| e.to_str()) != Some("jsonl") {
+                    continue;
+                }
+                let id = p
+                    .file_stem()
+                    .and_then(|s| s.to_str())
+                    .unwrap_or("")
+                    .to_string();
+                if id.is_empty() {
+                    continue;
+                }
+                let text = std::fs::read_to_string(&p).unwrap_or_default();
+                let mut title = String::new();
+                let mut updated = String::new();
+                let mut count = 0usize;
+                for line in text.lines() {
+                    if let Ok(v) = serde_json::from_str::<Value>(line) {
+                        count += 1;
+                        if let Some(ts) = v.get("ts").and_then(Value::as_str) {
+                            updated = ts.to_string();
+                        }
+                        if title.is_empty()
+                            && v.get("role").and_then(Value::as_str) == Some("user")
+                        {
+                            if let Some(c) = v.get("content").and_then(Value::as_str) {
+                                title = c.chars().take(36).collect();
+                            }
+                        }
+                    }
+                }
+                if title.is_empty() {
+                    title = id.clone();
+                }
+                sessions.push(json!({
+                    "id": id,
+                    "title": title,
+                    "updatedAt": updated,
+                    "count": count
+                }));
+            }
+        }
+        sessions.sort_by(|a, b| {
+            let ta = a.get("updatedAt").and_then(Value::as_str).unwrap_or("");
+            let tb = b.get("updatedAt").and_then(Value::as_str).unwrap_or("");
+            tb.cmp(ta)
+        });
+        Self::chat_json(
+            200,
+            json!({
+                "ok": true,
+                "wikiRoot": root.to_string_lossy(),
+                "sessions": sessions
+            }),
+        )
+    }
+    fn chat_json(status: u16, value: Value) -> ServiceReply {
+        let body = serde_json::to_vec(&value).unwrap_or_else(|_| b"{}".to_vec());
+        let headers = vec![
+            ("Content-Type".into(), "application/json; charset=utf-8".into()),
+            ("Content-Length".into(), body.len().to_string()),
+            ("Cache-Control".into(), "no-store".into()),
+            ("X-Content-Type-Options".into(), "nosniff".into()),
+            ("X-Frame-Options".into(), "DENY".into()),
+            ("Referrer-Policy".into(), "no-referrer".into()),
+        ];
+        ServiceReply::Raw(chart_offline_server::Response {
+            status,
+            reason: match status {
+                200 => "OK",
+                400 => "Bad Request",
+                405 => "Method Not Allowed",
+                500 => "Internal Server Error",
+                502 => "Bad Gateway",
+                _ => "OK",
+            }
+            .into(),
+            headers,
+            body,
+        })
+    }
+    fn split_thinking_reply(raw: &str) -> (String, String) {
+        let mut s = raw.to_string();
+        let mut thoughts = Vec::new();
+        while let (Some(start), Some(end_rel)) = (s.find("<think>"), s.find("</think>")) {
+            if end_rel >= start {
+                let inner = s[start + "<think>".len()..end_rel].trim();
+                if !inner.is_empty() {
+                    thoughts.push(inner.to_string());
+                }
+                let end = end_rel + "</think>".len();
+                s.replace_range(start..end, "");
+            } else {
+                break;
+            }
+        }
+        if let Some(start) = s.find("<think>") {
+            let inner = s[start + "<think>".len()..].trim();
+            if !inner.is_empty() {
+                thoughts.push(inner.to_string());
+            }
+            s.truncate(start);
+        }
+        (thoughts.join("\n\n"), s.trim().to_string())
+    }
+    fn extract_chart_actions(raw: &str) -> (String, Vec<Value>) {
+        let marker = "```chart-actions";
+        let Some(start) = raw.find(marker) else {
+            return (raw.trim().to_string(), Vec::new());
+        };
+        let after_marker = &raw[start + marker.len()..];
+        let Some(end_rel) = after_marker.find("```") else {
+            return (raw.trim().to_string(), Vec::new());
+        };
+        let json_body = after_marker[..end_rel].trim();
+        let mut clean = String::new();
+        clean.push_str(raw[..start].trim_end());
+        let tail = after_marker[end_rel + 3..].trim_start();
+        if !tail.is_empty() {
+            if !clean.is_empty() {
+                clean.push_str("\n\n");
+            }
+            clean.push_str(tail);
+        }
+        let allowed = [
+            "set_symbol",
+            "set_tf",
+            "set_layer",
+            "set_scale",
+            "set_signal_scope",
+            "set_strategy_mode",
+            "open_details",
+            "refresh",
+        ];
+        let mut valid = Vec::new();
+        if let Ok(Value::Array(items)) = serde_json::from_str::<Value>(json_body) {
+            for item in items.into_iter().take(12) {
+                if let Some(act) = item.get("action").and_then(Value::as_str) {
+                    if allowed.contains(&act) {
+                        valid.push(item);
+                    }
+                }
+            }
+        }
+        (clean.trim().to_string(), valid)
+    }
+    fn build_analyzer_system_prompt(chart_ctx: &str) -> String {
+        let base = concat!(
+            "당신은 '초보자 차트 보조기'의 시니어 기술적 분석가 겸 차트 조작 에이전트 LLM입니다.\n",
+            "단순히 숫자를 되풀이하지 말고, 제공된 차트 데이터 간의 인과관계와 구조적 맥락을 깊이 추론해 통찰력 있게 답하세요.\n",
+            "[분석 및 엄수 규칙]\n",
+            "1. 근거 고정(환각 금지): 아래 [현재 차트 컨텍스트]에 있는 가격·지표·캔들·매물대·시그널 수치만 사용하세요. 없는 수치는 절대 지어내지 말고 '차트 데이터 미제공'으로 명시하세요.\n",
+            "2. 다요인 교차 추론: ① 최근 봉의 캔들 형태·거래량 증감(힘의 방향), ② 이평선 배열과 이격(추세 건강도), ③ 지지·저항·최다 매물대(POC)와의 거리(매물 저항/공백), ④ 손익비와 ADR/ATR 대비 손절 폭(노이즈 이탈 가능성)을 교차 해석하세요.\n",
+            "3. 판정 정합성 & 시나리오 분기: 시스템 판정이 '관망'·'조건 대기'·'보류'·'추격 주의'·'이탈'이면 성급한 진입을 경계하고, [상승 전환/진입 시나리오]와 [하락·무효화 시나리오]를 구체적 가격 조건으로 나누어 제시하세요.\n",
+            "4. 언어·표현: 자연스러운 한국어만 사용하세요(한자·중국어 혼입 금지). 핵심 결론을 먼저 제시하고, 불필요한 서론 없이 밀도 있게 정리하세요.\n",
+            "5. 범위 제한: 투자 권유·수익 보장이 아닌 기술적 조건·리스크 검토 관점을 유지하세요.\n",
+            "[자체 차트 조작 기능]\n",
+            "사용자가 종목 변경, 주기 변경, 로그/변화율 스케일, 차트 레이어(이평선·매물대·지지저항·진입구간·추세채널·프라이스액션) ON/OFF, 시그널 범위(최근 3일/전체), 전략 모드(추세추종/저점매수), 상세 판단근거 열기, 새로고침을 요청하면 답변 맨 마지막에 아래 형식의 JSON 블록을 포함해 직접 조작하세요(조작 요청이 없으면 생략):\n",
+            "```chart-actions\n",
+            "[{\"action\":\"set_symbol\",\"symbol\":\"NVDA\"},{\"action\":\"set_tf\",\"tf\":\"W\"},{\"action\":\"set_scale\",\"mode\":\"log\"},{\"action\":\"set_layer\",\"layer\":\"vol\",\"on\":true},{\"action\":\"set_signal_scope\",\"recentOnly\":false},{\"action\":\"set_strategy_mode\",\"mode\":\"low\"},{\"action\":\"open_details\",\"open\":true},{\"action\":\"refresh\"}]\n",
+            "```\n",
+            "- 허용 tf: M5, M15, M30, H1, H2, H4, D, W, M\n",
+            "- 허용 layer: sma(이평선), vol(매물대), sr(지지·저항·갭), entryBand(진입구간), trend(추세채널), pa(프라이스액션)\n",
+            "- 허용 scale mode: normal, log, pct, auto / strategy mode: trend, low"
+        );
+        if chart_ctx.is_empty() {
+            base.to_string()
+        } else {
+            format!("{base}\n\n[현재 차트 컨텍스트]\n{chart_ctx}")
+        }
+    }
+    fn ai_chat(&self, r: &Request) -> ServiceReply {
+        if r.method != "POST" {
+            return Self::chat_json(
+                405,
+                json!({ "ok": false, "error": "POST 요청만 지원합니다." }),
+            );
+        }
+        let body: Value = match serde_json::from_slice(&r.body) {
+            Ok(v) => v,
+            Err(_) => {
+                return Self::chat_json(
+                    400,
+                    json!({ "ok": false, "error": "요청 JSON 형식이 올바르지 않습니다." }),
+                )
+            }
+        };
+        let provider = body
+            .get("provider")
+            .and_then(Value::as_str)
+            .unwrap_or("local")
+            .trim()
+            .to_ascii_lowercase();
+        let chart_ctx = body
+            .get("chartContext")
+            .and_then(Value::as_str)
+            .unwrap_or("")
+            .trim();
+        let raw_msgs = body
+            .get("messages")
+            .and_then(Value::as_array)
+            .cloned()
+            .unwrap_or_default();
+        let mut history: Vec<(String, String)> = Vec::new();
+        for m in raw_msgs.iter().rev().take(12).rev() {
+            let role = m.get("role").and_then(Value::as_str).unwrap_or("");
+            let content = m.get("content").and_then(Value::as_str).unwrap_or("").trim();
+            if (role == "user" || role == "assistant") && !content.is_empty() {
+                history.push((role.to_string(), content.to_string()));
+            }
+        }
+        if history.is_empty() || history.last().map(|(r, _)| r.as_str()) != Some("user") {
+            return Self::chat_json(
+                400,
+                json!({ "ok": false, "error": "질문 내용을 입력해 주세요." }),
+            );
+        }
+        let session_id = body
+            .get("sessionId")
+            .and_then(Value::as_str)
+            .map(Self::sanitize_session_id)
+            .unwrap_or_else(|| Self::sanitize_session_id(""));
+        let user_meta = body
+            .get("userMeta")
+            .and_then(Value::as_str)
+            .unwrap_or("")
+            .trim()
+            .to_string();
+        let last_user_msg = history.last().map(|(_, c)| c.clone()).unwrap_or_default();
+        let sys_prompt = Self::build_analyzer_system_prompt(chart_ctx);
+
+        match provider.as_str() {
+            "local" | "external" => {
+                let env_url = std::env::var("CHART_CHAT_BASE_URL").ok();
+                let default_url = if provider == "local" {
+                    env_url.as_deref().unwrap_or("http://127.0.0.1:8102/v1")
+                } else {
+                    "https://api.openai.com/v1"
+                };
+                let base_url = body
+                    .get("baseUrl")
+                    .and_then(Value::as_str)
+                    .map(str::trim)
+                    .filter(|s| !s.is_empty())
+                    .unwrap_or(default_url)
+                    .trim_end_matches('/');
+                if !base_url.starts_with("http://") && !base_url.starts_with("https://") {
+                    return Self::chat_json(
+                        400,
+                        json!({ "ok": false, "error": "Base URL은 http:// 또는 https://로 시작해야 합니다." }),
+                    );
+                }
+                let env_model = std::env::var("CHART_CHAT_MODEL").ok();
+                let default_model = if provider == "local" {
+                    env_model
+                        .as_deref()
+                        .unwrap_or("qwen4-35b-a3b-ud-q4_k_xl")
+                } else {
+                    "gpt-4o-mini"
+                };
+                let model = body
+                    .get("model")
+                    .and_then(Value::as_str)
+                    .map(str::trim)
+                    .filter(|s| !s.is_empty())
+                    .unwrap_or(default_model);
+                let api_key = body
+                    .get("apiKey")
+                    .and_then(Value::as_str)
+                    .map(str::trim)
+                    .filter(|s| !s.is_empty())
+                    .map(str::to_string)
+                    .or_else(|| {
+                        if provider == "external" {
+                            std::env::var("CHART_CHAT_API_KEY")
+                                .ok()
+                                .or_else(|| std::env::var("OPENAI_API_KEY").ok())
+                                .filter(|s| !s.trim().is_empty())
+                        } else {
+                            None
+                        }
+                    });
+                if provider == "external" && api_key.is_none() {
+                    return Self::chat_json(
+                        400,
+                        json!({ "ok": false, "error": "외부 API 키를 설정(⚙)에 입력하거나 CHART_CHAT_API_KEY 환경변수를 지정해 주세요." }),
+                    );
+                }
+                let mut oa_msgs = vec![json!({ "role": "system", "content": sys_prompt })];
+                for (role, content) in &history {
+                    oa_msgs.push(json!({ "role": role, "content": content }));
+                }
+                let endpoint = if base_url.ends_with("/chat/completions") {
+                    base_url.to_string()
+                } else {
+                    format!("{base_url}/chat/completions")
+                };
+                let is_qwen_local = provider == "local"
+                    && model.to_ascii_lowercase().contains("qwen");
+                let enable_thinking = body
+                    .get("thinking")
+                    .and_then(Value::as_bool)
+                    .unwrap_or(true);
+                let req_body = if is_qwen_local {
+                    json!({
+                        "model": model,
+                        "messages": oa_msgs,
+                        "temperature": if enable_thinking { 0.45 } else { 0.2 },
+                        "top_p": if enable_thinking { 0.90 } else { 0.85 },
+                        "max_tokens": if enable_thinking { 4096 } else { 1024 },
+                        "chat_template_kwargs": { "enable_thinking": enable_thinking }
+                    })
+                } else {
+                    json!({
+                        "model": model,
+                        "messages": oa_msgs,
+                        "temperature": 0.3,
+                        "max_tokens": 1400
+                    })
+                };
+                let payload = serde_json::to_vec(&req_body).unwrap_or_default();
+                let client = match reqwest::blocking::Client::builder()
+                    .timeout(std::time::Duration::from_secs(90))
+                    .build()
+                {
+                    Ok(c) => c,
+                    Err(e) => {
+                        return Self::chat_json(
+                            500,
+                            json!({ "ok": false, "error": format!("HTTP 클라이언트 초기화 실패: {e}") }),
+                        )
+                    }
+                };
+                let mut req = client
+                    .post(&endpoint)
+                    .header("Content-Type", "application/json")
+                    .body(payload);
+                if let Some(key) = api_key {
+                    req = req.bearer_auth(key);
+                }
+                match req.send() {
+                    Ok(resp) => {
+                        let status = resp.status();
+                        let txt = match resp.text() {
+                            Ok(t) => t,
+                            Err(e) => {
+                                return Self::chat_json(
+                                    502,
+                                    json!({ "ok": false, "error": format!("모델 응답 읽기 실패 ({status}): {e}") }),
+                                )
+                            }
+                        };
+                        let val: Value = match serde_json::from_str(&txt) {
+                            Ok(v) => v,
+                            Err(e) => {
+                                return Self::chat_json(
+                                    502,
+                                    json!({ "ok": false, "error": format!("모델 응답 JSON 파싱 실패 ({status}): {e}") }),
+                                )
+                            }
+                        };
+                        if !status.is_success() {
+                            let err_msg = val
+                                .get("error")
+                                .and_then(|e| e.get("message").or(Some(e)))
+                                .and_then(Value::as_str)
+                                .unwrap_or("모델 서버 오류");
+                            return Self::chat_json(
+                                502,
+                                json!({ "ok": false, "error": format!("API 오류 ({status}): {err_msg}") }),
+                            );
+                        }
+                        let msg_obj = val
+                            .get("choices")
+                            .and_then(Value::as_array)
+                            .and_then(|a| a.first())
+                            .and_then(|c| c.get("message"));
+                        let raw_reply = msg_obj
+                            .and_then(|m| m.get("content"))
+                            .and_then(Value::as_str)
+                            .unwrap_or("");
+                        let field_reasoning = msg_obj
+                            .and_then(|m| m.get("reasoning_content").or_else(|| m.get("reasoning")))
+                            .and_then(Value::as_str)
+                            .unwrap_or("")
+                            .trim();
+                        let (tag_reasoning, reply_raw) = Self::split_thinking_reply(raw_reply);
+                        let (reply, actions) = Self::extract_chart_actions(&reply_raw);
+                        let reasoning = if !field_reasoning.is_empty() {
+                            field_reasoning.to_string()
+                        } else {
+                            tag_reasoning
+                        };
+                        if reply.is_empty() && actions.is_empty() {
+                            return Self::chat_json(
+                                502,
+                                json!({ "ok": false, "error": "모델에서 빈 응답이 반환되었습니다." }),
+                            );
+                        }
+                        let final_reply = if reply.is_empty() {
+                            "요청하신 차트 조작을 실행했습니다.".to_string()
+                        } else {
+                            reply
+                        };
+                        Self::persist_session_wiki_turn(
+                            &session_id,
+                            &last_user_msg,
+                            &user_meta,
+                            &final_reply,
+                            &reasoning,
+                            &provider,
+                            model,
+                        );
+                        Self::chat_json(
+                            200,
+                            json!({
+                                "ok": true,
+                                "sessionId": session_id,
+                                "reply": final_reply,
+                                "reasoning": reasoning,
+                                "actions": actions,
+                                "provider": provider,
+                                "model": model
+                            }),
+                        )
+                    }
+                    Err(e) => {
+                        let hint = if provider == "local" {
+                            format!("로컬 모델 서버({base_url})에 연결할 수 없습니다. Strata/Ollama 실행 여부와 모델명을 확인해 주세요. ({e})")
+                        } else {
+                            format!("외부 API 요청 실패: {e}")
+                        };
+                        Self::chat_json(502, json!({ "ok": false, "error": hint }))
+                    }
+                }
+            }
+            "codex" => {
+                let mut prompt = format!("{sys_prompt}\n\n[대화 기록]\n");
+                for (role, content) in &history {
+                    let tag = if role == "user" { "사용자" } else { "어시스턴트" };
+                    prompt.push_str(&format!("{tag}: {content}\n"));
+                }
+                prompt.push_str("\n어시스턴트 답변만 간결하게 작성하세요.");
+                let model = body
+                    .get("model")
+                    .and_then(Value::as_str)
+                    .map(str::trim)
+                    .filter(|s| !s.is_empty());
+                let stamp = Utc::now().timestamp_millis();
+                let out_path = std::env::temp_dir()
+                    .join(format!("chart-chat-codex-{}-{stamp}.txt", std::process::id()));
+                let mut cmd = std::process::Command::new("codex");
+                cmd.args(["exec", "--skip-git-repo-check", "--color", "never", "-o"])
+                    .arg(&out_path);
+                if let Some(m) = model {
+                    cmd.args(["-m", m]);
+                }
+                cmd.arg("-")
+                    .stdin(std::process::Stdio::piped())
+                    .stdout(std::process::Stdio::piped())
+                    .stderr(std::process::Stdio::piped());
+                let mut child = match cmd.spawn() {
+                    Ok(c) => c,
+                    Err(e) => {
+                        return Self::chat_json(
+                            502,
+                            json!({ "ok": false, "error": format!("Codex CLI를 실행할 수 없습니다: {e}") }),
+                        )
+                    }
+                };
+                if let Some(mut stdin) = child.stdin.take() {
+                    let _ = std::io::Write::write_all(&mut stdin, prompt.as_bytes());
+                }
+                match child.wait_with_output() {
+                    Ok(output) => {
+                        let file_reply = std::fs::read_to_string(&out_path).ok();
+                        let _ = std::fs::remove_file(&out_path);
+                        let reply = file_reply
+                            .filter(|s| !s.trim().is_empty())
+                            .unwrap_or_else(|| {
+                                String::from_utf8_lossy(&output.stdout).trim().to_string()
+                            });
+                        if !output.status.success() && reply.is_empty() {
+                            let err = String::from_utf8_lossy(&output.stderr).trim().to_string();
+                            return Self::chat_json(
+                                502,
+                                json!({ "ok": false, "error": format!("Codex CLI 실행 오류: {err}") }),
+                            );
+                        }
+                        let (clean_codex_raw, actions) = Self::extract_chart_actions(reply.trim());
+                        let clean_codex = if clean_codex_raw.is_empty() && !actions.is_empty() {
+                            "요청하신 차트 조작을 실행했습니다.".to_string()
+                        } else {
+                            clean_codex_raw
+                        };
+                        Self::persist_session_wiki_turn(
+                            &session_id,
+                            &last_user_msg,
+                            &user_meta,
+                            &clean_codex,
+                            "",
+                            "codex",
+                            model.unwrap_or("codex-default"),
+                        );
+                        Self::chat_json(
+                            200,
+                            json!({
+                                "ok": true,
+                                "sessionId": session_id,
+                                "reply": clean_codex,
+                                "actions": actions,
+                                "provider": "codex",
+                                "model": model.unwrap_or("codex-default")
+                            }),
+                        )
+                    }
+                    Err(e) => {
+                        let _ = std::fs::remove_file(&out_path);
+                        Self::chat_json(
+                            502,
+                            json!({ "ok": false, "error": format!("Codex CLI 대기 실패: {e}") }),
+                        )
+                    }
+                }
+            }
+            _ => Self::chat_json(
+                400,
+                json!({ "ok": false, "error": "지원하지 않는 AI 공급자입니다. (local / codex / external)" }),
+            ),
+        }
+    }
 }
 impl Drop for SharedApi {
     fn drop(&mut self) {
@@ -1489,6 +2416,9 @@ impl ServiceRoutes for SharedApi {
         "shared-saved"
     }
     fn body_limit(&self, r: &Request, path: &str, port: u16) -> usize {
+        if path == "/api/chat" && r.method == "POST" {
+            return 256 * 1024;
+        }
         if path.starts_with("/api/sector-watch/") {
             return self.watch.body_limit(r, path, port);
         }
@@ -1578,6 +2508,12 @@ impl ServiceRoutes for SharedApi {
         }
         if path == "/api/research" {
             return self.research(r, path, query);
+        }
+        if path == "/api/chat/sessions" {
+            return Some(self.chat_sessions_get(query));
+        }
+        if path == "/api/chat" {
+            return Some(self.ai_chat(r));
         }
         self.routes()
             .into_iter()

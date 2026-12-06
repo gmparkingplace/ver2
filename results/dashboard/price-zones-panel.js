@@ -128,5 +128,12 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 
-  window.PriceZonesPanel = { render: render, clear: clearLines, pref: pref };
+  window.PriceZonesPanel = {
+    render: render,
+    clear: function () {
+      window.__chartZoneData = null;
+      if (typeof window.__redrawChartZones === 'function') window.__redrawChartZones();
+    },
+    pref: pref,
+  };
 })();

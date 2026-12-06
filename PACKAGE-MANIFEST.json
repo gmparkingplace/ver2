@@ -1,6 +1,6 @@
 {
   "name": "chart-assistant",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "entry": "run.py",
   "files": [
     {
@@ -20,8 +20,8 @@
     },
     {
       "path": "AGENTS.md",
-      "bytes": 397,
-      "sha256": "665b6ef2704b925e33f0c74189e5fd896ac8ef9ffc260fe5a61ee2dc7a635587"
+      "bytes": 405,
+      "sha256": "b2252ae672447e6ed1fb6ef5caf38176dc2741ee9fadb024c14700735199f02c"
     },
     {
       "path": "LICENSE",
@@ -30,8 +30,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 8366,
-      "sha256": "f27ebe78ae208149ab07fc0c553f902cd0b8fabee65a0b49ede13e263a2b9b3b"
+      "bytes": 14061,
+      "sha256": "8876b60a43ffc10e9ac299318b925e0cb54887bff6a3d5b160ca574a24e4ee2e"
     },
     {
       "path": "SECURITY.md",
@@ -216,7 +216,7 @@
     {
       "path": "package.json",
       "bytes": 2293,
-      "sha256": "067024c7d52406f0786d95f5427d80ed33b147c1ff9e2dc9ddf2d1aefec1925b"
+      "sha256": "9a3e039650e5ddcbcce83f50a99a71e8a5997836e6e9aa18f42bdf90c69befdf"
     },
     {
       "path": "requirements-desktop.txt",
@@ -255,8 +255,8 @@
     },
     {
       "path": "results/dashboard/chart-first.html",
-      "bytes": 169743,
-      "sha256": "08a1f8c9a57ad34507745a750a851c4851d1eeee3ff9fd2053b4206d96c9fac9"
+      "bytes": 170395,
+      "sha256": "a7ccd89bf192164a6a6e0d1b0531d0ccd97472da7157b88f86b6463a6dd2de3e"
     },
     {
       "path": "results/dashboard/chart-layout.js",
@@ -270,8 +270,8 @@
     },
     {
       "path": "results/dashboard/chart-logic-panel.js",
-      "bytes": 103290,
-      "sha256": "f0a15d58a4acc6696e48b88a7f407fc7dc2113d6939e7073b3297454adec51a0"
+      "bytes": 143802,
+      "sha256": "54fac603fc5775e1a22f2e15ec1eee7ee4fa3162cb851f2420277abac4aa734d"
     },
     {
       "path": "results/dashboard/chart-signal-math.js",
@@ -460,8 +460,8 @@
     },
     {
       "path": "results/dashboard/price-zones-panel.js",
-      "bytes": 5820,
-      "sha256": "71cf86a630f4aa8aecd8dc046d2e81718cd33eafcfe0553db26bd2b6fb5ac631"
+      "bytes": 5969,
+      "sha256": "f9d6723b594a003bfc27bfa12fe665866c29506cc45fb2c38a4aef82cd32bd36"
     },
     {
       "path": "results/dashboard/price-zones.js",
@@ -485,8 +485,8 @@
     },
     {
       "path": "results/dashboard/screener-panel.js",
-      "bytes": 44578,
-      "sha256": "4bd62f533eae1c36c4271ff5a72a745aece0e27532fdbe7a1a09c8208d77ebe5"
+      "bytes": 44623,
+      "sha256": "92310b842ed2518ff1640855e24de3da79dd2a26c5f4fe8883061e04daa8bd2d"
     },
     {
       "path": "results/dashboard/screener-universe.js",
@@ -550,8 +550,8 @@
     },
     {
       "path": "results/dashboard/ui-overhaul.css",
-      "bytes": 49128,
-      "sha256": "601eefa4ce87f271c5e390e9c7cdf188b316f73cd1a59eda4623c76583860cf6"
+      "bytes": 71604,
+      "sha256": "24044a164b8eed20bfae56b90cd0e62915b58add4df5fdc798d0c91c047987d8"
     },
     {
       "path": "results/dashboard/ui-refinement.css",
@@ -585,8 +585,8 @@
     },
     {
       "path": "results/dashboard/watchlist.js",
-      "bytes": 19210,
-      "sha256": "4b0187c10573f88d9b939c20cb37fe83e5f2efe273e7e9df6835b4527c90c320"
+      "bytes": 22542,
+      "sha256": "0275708fb8fe25662be4a20cb80d9d01c99fb86f035656774c71b92c2ccc4eaa"
     },
     {
       "path": "results/dashboard/workspace-refresh.css",
@@ -710,8 +710,8 @@
     },
     {
       "path": "rust/app/src/shared.rs",
-      "bytes": 87967,
-      "sha256": "a2daf814be0f2ce45df3cab1a81f0ee453094232e6df041f4faa4cc640e06e66"
+      "bytes": 129058,
+      "sha256": "5fd8c6190fb374d4800bc542784f6d6535ef2ad4e30c6f77339ca97ef598cb32"
     },
     {
       "path": "rust/app/src/toss_live.rs",
@@ -3300,8 +3300,8 @@
     },
     {
       "path": "rust/ui-assets/assets/dashboard/chart-first.html",
-      "bytes": 169743,
-      "sha256": "08a1f8c9a57ad34507745a750a851c4851d1eeee3ff9fd2053b4206d96c9fac9"
+      "bytes": 170395,
+      "sha256": "a7ccd89bf192164a6a6e0d1b0531d0ccd97472da7157b88f86b6463a6dd2de3e"
     },
     {
       "path": "rust/ui-assets/assets/dashboard/chart-layout.js",
@@ -3315,8 +3315,8 @@
     },
     {
       "path": "rust/ui-assets/assets/dashboard/chart-logic-panel.js",
-      "bytes": 103290,
-      "sha256": "f0a15d58a4acc6696e48b88a7f407fc7dc2113d6939e7073b3297454adec51a0"
+      "bytes": 143802,
+      "sha256": "54fac603fc5775e1a22f2e15ec1eee7ee4fa3162cb851f2420277abac4aa734d"
     },
     {
       "path": "rust/ui-assets/assets/dashboard/chart-signal-math.js",
@@ -3495,8 +3495,8 @@
     },
     {
       "path": "rust/ui-assets/assets/dashboard/price-zones-panel.js",
-      "bytes": 5820,
-      "sha256": "71cf86a630f4aa8aecd8dc046d2e81718cd33eafcfe0553db26bd2b6fb5ac631"
+      "bytes": 5969,
+      "sha256": "f9d6723b594a003bfc27bfa12fe665866c29506cc45fb2c38a4aef82cd32bd36"
     },
     {
       "path": "rust/ui-assets/assets/dashboard/price-zones.js",
@@ -3525,8 +3525,8 @@
     },
     {
       "path": "rust/ui-assets/assets/dashboard/screener-panel.js",
-      "bytes": 44578,
-      "sha256": "4bd62f533eae1c36c4271ff5a72a745aece0e27532fdbe7a1a09c8208d77ebe5"
+      "bytes": 44623,
+      "sha256": "92310b842ed2518ff1640855e24de3da79dd2a26c5f4fe8883061e04daa8bd2d"
     },
     {
       "path": "rust/ui-assets/assets/dashboard/screener-universe.js",
@@ -3590,8 +3590,8 @@
     },
     {
       "path": "rust/ui-assets/assets/dashboard/ui-overhaul.css",
-      "bytes": 49128,
-      "sha256": "601eefa4ce87f271c5e390e9c7cdf188b316f73cd1a59eda4623c76583860cf6"
+      "bytes": 71604,
+      "sha256": "24044a164b8eed20bfae56b90cd0e62915b58add4df5fdc798d0c91c047987d8"
     },
     {
       "path": "rust/ui-assets/assets/dashboard/ui-refinement.css",
@@ -3625,8 +3625,8 @@
     },
     {
       "path": "rust/ui-assets/assets/dashboard/watchlist.js",
-      "bytes": 19210,
-      "sha256": "4b0187c10573f88d9b939c20cb37fe83e5f2efe273e7e9df6835b4527c90c320"
+      "bytes": 22542,
+      "sha256": "0275708fb8fe25662be4a20cb80d9d01c99fb86f035656774c71b92c2ccc4eaa"
     },
     {
       "path": "rust/ui-assets/assets/dashboard/workspace-refresh.css",
@@ -3641,12 +3641,12 @@
     {
       "path": "rust/ui-assets/manifest.json",
       "bytes": 13372,
-      "sha256": "22dd8db1fe0988282da3a640ba6767963e3968fd2ee9ac7c4716e0908a2e90a9"
+      "sha256": "ca63741d630308917c5d583180ade1996defb0a0c11eaca0a36c32762d8d4896"
     },
     {
       "path": "rust/ui-assets/src/lib.rs",
-      "bytes": 18991,
-      "sha256": "ae54a6cd9110f3947bf211ad5691d680542ad2159ba7d96199555b7a8c3dc53a"
+      "bytes": 19085,
+      "sha256": "dea95188ec8ff7cd0de29109cb704f559a05d0abc761a05ee289628ef84601dd"
     },
     {
       "path": "rust/volume-profile/Cargo.toml",
@@ -3720,8 +3720,8 @@
     },
     {
       "path": "rust/yahoo-fetch/src/transport.rs",
-      "bytes": 11363,
-      "sha256": "c383af45416b986941c649bc88b5ba797d7e6112041a7d8443ad94d901207a12"
+      "bytes": 17147,
+      "sha256": "8da73d2f09b5876c5ee0793bba6dc85a460a3e51ea21dfe95799c3c0f14e221f"
     },
     {
       "path": "rust/yahoo-fetch/tests/contracts.rs",
@@ -5065,8 +5065,13 @@
     },
     {
       "path": "tools/embed-ui.py",
-      "bytes": 12065,
-      "sha256": "a90c365cc134304c1b514b5ea616969b1ddd26d980323b0844e5e0e5f9adeaec"
+      "bytes": 12159,
+      "sha256": "453ec9c5d224bfb3f590bdc4982a55529ff306f15b6dc0fda32feea89911baf5"
+    },
+    {
+      "path": "tools/eval-qwen4-analyzer.py",
+      "bytes": 9067,
+      "sha256": "b99a2da51eb6ec42a0750aa9569e2d34cd6ad83899607e709c62bb26c1897b9a"
     },
     {
       "path": "tools/install-chart-skill.py",

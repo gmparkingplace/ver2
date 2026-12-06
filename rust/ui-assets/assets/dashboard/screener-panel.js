@@ -191,7 +191,7 @@
     }
     const checked = count.match + count.miss;
     const targetLabel = result.target.scope === 'sector' ? `${[result.target.etfSymbol, result.target.nodeName].filter(Boolean).join(' ') || result.target.sector} 등록 소형주` :
-      result.target.scope === 'discover' ? '오늘의 미국 자동 추천' :
+      result.target.scope === 'discover' ? ($('scDiscoverPreset')?.selectedOptions?.[0]?.textContent || '추천 종목') :
       result.target.scope === 'us' ? '미국 발굴 목록' : result.target.group?.name || '내 관심종목';
     $('scStatus').textContent = `${targetLabel} · 전체 등록 ${result.target.total}종목 · 현재 페이지 ${count.all}종목 · 판정 ${checked} · 충족 ${count.match} · 불충족 ${count.miss} · 보류 ${count.pending} · 검색 ${stampText(result.at)}`;
     const rows = ScreenerModel.sort(result.rows.filter(row => view === 'all' || row.status === view),sortKey,direction);

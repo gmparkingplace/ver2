@@ -36,6 +36,13 @@
     if (amt >= 1e3) return `$${(amt / 1e3).toFixed(0)}K`;
     return `$${Math.round(amt)}`;
   };
+  const fmtVol = vol => {
+    if (!finite(vol) || vol < 0) return '—';
+    if (vol >= 1e9) return `${(vol / 1e9).toFixed(2)}B`;
+    if (vol >= 1e6) return `${(vol / 1e6).toFixed(2)}M`;
+    if (vol >= 1e3) return `${(vol / 1e3).toFixed(1)}K`;
+    return String(Math.round(vol));
+  };
 
   /* 공용 작은 '?' 클릭 팝업 유틸 */
   let activeInfoPop = null, activeInfoAnchor = null;
@@ -1186,13 +1193,14 @@
         vol: raw.vol !== false,
         pa: raw.pa !== false,
         entryBand: raw.entryBand !== false,
+        recentOnly: raw.recentOnly !== false,
       };
-    } catch (_) { return {trend: true, sr: true, vol: true, pa: true, entryBand: true}; }
+    } catch (_) { return {trend: true, sr: true, vol: true, pa: true, entryBand: true, recentOnly: true}; }
   }
   function saveHudPrefs() {
     try {
       localStorage.setItem(HUD_PREF_KEY, JSON.stringify({
-        trend: showTrendOverlay, sr: showSrZones, vol: showVolumeOverlay, pa: showPriceAction, entryBand: showEntryBand,
+        trend: showTrendOverlay, sr: showSrZones, vol: showVolumeOverlay, pa: showPriceAction, entryBand: showEntryBand, recentOnly: signalRecentOnly,
       }));
     } catch (_) {}
   }
@@ -1205,21 +1213,24 @@
   let showVolumeOverlay = initPrefs.vol;
   let showPriceAction = initPrefs.pa;
   let showEntryBand = initPrefs.entryBand;
+  let signalRecentOnly = initPrefs.recentOnly;
   let lastPriceIndChoice = 'sma';
   let dismissedPopKey = null;
   let lastSelectedAsOf = null;
   let lastPopContext = null;
 
-  /* ── 오른쪽 사이드바 차트 레이어 개별 ON/OFF 컨트롤 패널 ── */
+  /* ── 차트 하단 레이어 개별 ON/OFF 슬림 바 ── */
   function renderSidebarLayerControls(onRedraw) {
-    const wl = $('watchlistPanel');
-    if (!wl || !wl.parentElement) return;
+    const chartWrap = $('chartWrap');
+    if (!chartWrap || !chartWrap.parentElement) return;
     let panel = $('chartLayerPanel');
     if (!panel) {
       panel = el('section', 'chartLayerPanel');
       panel.id = 'chartLayerPanel';
       panel.setAttribute('aria-label', '차트 레이어 ON/OFF');
-      wl.before(panel);
+      chartWrap.after(panel);
+    } else if (panel.previousElementSibling !== chartWrap) {
+      chartWrap.after(panel);
     }
     const smaSelect = $('priceIndicatorChoice');
     if (smaSelect && smaSelect.value && smaSelect.value !== 'none') lastPriceIndChoice = smaSelect.value;
@@ -1276,7 +1287,772 @@
       btn.onclick = it.toggle;
       grid.append(btn);
     }
+    const scopeBtn = el('button', `clpBtn clpBtnFull${signalRecentOnly ? ' is-on' : ''}`);
+    scopeBtn.type = 'button';
+    scopeBtn.setAttribute('aria-pressed', String(signalRecentOnly));
+    scopeBtn.title = '기준 시점(또는 보고 있는 과거 구간)의 최근 3일/3봉 시그널만 표시하거나 전체 시그널을 표시합니다.';
+    scopeBtn.append(
+      el('span', 'clpDot'),
+      el('span', 'clpLbl', '시그널 표시 범위'),
+      el('span', 'clpState', signalRecentOnly ? '최근 3일' : '전체')
+    );
+    scopeBtn.onclick = () => {
+      signalRecentOnly = !signalRecentOnly;
+      saveHudPrefs();
+      if (typeof onRedraw === 'function') onRedraw();
+    };
+    grid.append(scopeBtn);
     panel.append(head, grid);
+    ensureSidebarAiChat();
+  }
+
+  /* ── 오른쪽 사이드바 하단 단일 통합 세션 AI 채팅 패널 ── */
+  const CHAT_CFG_KEY = 'cf_ai_chat_cfg_v1';
+  const CHAT_LOG_KEY = 'cf_ai_chat_session_v1';
+  const CHAT_SID_KEY = 'cf_ai_chat_sid_v1';
+  const DEFAULT_LOCAL_URL = 'http://127.0.0.1:8102/v1';
+  const DEFAULT_LOCAL_MODEL = 'qwen4-35b-a3b-ud-q4_k_xl';
+  function genSessionId() {
+    const d = new Date();
+    const p = n => String(n).padStart(2, '0');
+    const rand = Math.random().toString(36).slice(2, 6);
+    return `ca-${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}-${rand}`;
+  }
+  function loadChatSid() {
+    try {
+      const s = localStorage.getItem(CHAT_SID_KEY);
+      if (s && /^[A-Za-z0-9_-]{4,64}$/.test(s)) return s;
+    } catch (_) {}
+    const fresh = genSessionId();
+    try { localStorage.setItem(CHAT_SID_KEY, fresh); } catch (_) {}
+    return fresh;
+  }
+  function saveChatSid(sid) {
+    try { localStorage.setItem(CHAT_SID_KEY, sid); } catch (_) {}
+  }
+  function loadChatCfg() {
+    try {
+      const r = JSON.parse(localStorage.getItem(CHAT_CFG_KEY) || '{}');
+      let baseUrl = typeof r.baseUrl === 'string' && r.baseUrl.trim() ? r.baseUrl.trim() : DEFAULT_LOCAL_URL;
+      let model = typeof r.model === 'string' ? r.model.trim() : DEFAULT_LOCAL_MODEL;
+      if (baseUrl === 'http://127.0.0.1:11434/v1' && !model) {
+        baseUrl = DEFAULT_LOCAL_URL;
+        model = DEFAULT_LOCAL_MODEL;
+      }
+      return {
+        provider: ['local', 'codex', 'external'].includes(r.provider) ? r.provider : 'local',
+        baseUrl,
+        model,
+        apiKey: typeof r.apiKey === 'string' ? r.apiKey : '',
+        attachCtx: r.attachCtx !== false,
+        thinking: r.thinking !== false,
+      };
+    } catch (_) {
+      return {provider: 'local', baseUrl: DEFAULT_LOCAL_URL, model: DEFAULT_LOCAL_MODEL, apiKey: '', attachCtx: true, thinking: true};
+    }
+  }
+  function saveChatCfg(cfg) {
+    try { localStorage.setItem(CHAT_CFG_KEY, JSON.stringify(cfg)); } catch (_) {}
+  }
+  function loadChatLog() {
+    try {
+      const arr = JSON.parse(localStorage.getItem(CHAT_LOG_KEY) || '[]');
+      return Array.isArray(arr) ? arr.slice(-40) : [];
+    } catch (_) { return []; }
+  }
+  function saveChatLog(arr) {
+    try { localStorage.setItem(CHAT_LOG_KEY, JSON.stringify(arr.slice(-40))); } catch (_) {}
+  }
+  let chatCfg = loadChatCfg();
+  let chatLog = loadChatLog();
+  let chatSessionId = loadChatSid();
+  let chatSessionsList = [];
+  let chatBusy = false;
+  let chatCfgOpen = false;
+  let chatSessionsLoaded = false;
+
+  function renderSessionSelectDom() {
+    const sel = $('cacSessionSelect');
+    if (!sel) return;
+    sel.replaceChildren();
+    const hasCurrent = chatSessionsList.some(s => s.id === chatSessionId);
+    if (!hasCurrent) {
+      const opt = el('option', null, `새 대화 (${chatSessionId.slice(-9)})`);
+      opt.value = chatSessionId;
+      opt.selected = true;
+      sel.append(opt);
+    }
+    for (const s of chatSessionsList) {
+      const label = `${s.title || s.id}${s.count ? ' (' + Math.ceil(s.count / 2) + '턴)' : ''}`;
+      const opt = el('option', null, label);
+      opt.value = s.id;
+      if (s.id === chatSessionId) opt.selected = true;
+      sel.append(opt);
+    }
+  }
+
+  async function refreshWikiSessions(autoLoadCurrent = false) {
+    try {
+      const resp = await fetch('/api/chat/sessions');
+      const data = await resp.json().catch(() => ({}));
+      if (resp.ok && data.ok && Array.isArray(data.sessions)) {
+        chatSessionsList = data.sessions;
+        if (autoLoadCurrent && chatSessionsList.length) {
+          const hit = chatSessionsList.find(s => s.id === chatSessionId) || chatSessionsList[0];
+          if (hit) {
+            await selectWikiSession(hit.id);
+            return;
+          }
+        }
+        renderSessionSelectDom();
+      }
+    } catch (_) {}
+  }
+
+  async function selectWikiSession(sid) {
+    if (!sid) return;
+    chatSessionId = sid;
+    saveChatSid(sid);
+    renderSessionSelectDom();
+    try {
+      const resp = await fetch(`/api/chat/sessions?id=${encodeURIComponent(sid)}`);
+      const data = await resp.json().catch(() => ({}));
+      if (resp.ok && data.ok && Array.isArray(data.messages)) {
+        chatLog = data.messages.slice(-40);
+        saveChatLog(chatLog);
+        renderChatLogDom();
+      }
+    } catch (_) {}
+  }
+
+  function startNewChatSession() {
+    if (chatBusy) return;
+    chatSessionId = genSessionId();
+    saveChatSid(chatSessionId);
+    chatLog = [];
+    saveChatLog(chatLog);
+    renderSessionSelectDom();
+    renderChatLogDom();
+    const input = $('cacInput');
+    if (input) input.focus();
+  }
+
+  function buildLiveChartContext() {
+    const ctx = lastPopContext;
+    if (!ctx) return '';
+    const frame = ctx.obs?.f;
+    const bars = frame?.candles || [];
+    const idx = finite(ctx.idx) ? ctx.idx : (bars.length - 1);
+    const sym = (typeof S !== 'undefined' && S?.symbol) ? S.symbol : (frame?.symbol || '');
+    const tf = typeof tfWord === 'function' ? tfWord() : (S?.tf || 'D');
+    const timeStr = typeof fmtT === 'function' ? fmtT(ctx.bar?.time) : String(ctx.bar?.time ?? '');
+    const st = ctx.st || {};
+    const lines = [
+      `종목: ${sym} (${tf}) | 기준봉: ${timeStr} | 종가: ${fmtPrice(ctx.close)}${finite(ctx.livePrice) ? ' | 실시간: ' + fmtPrice(ctx.livePrice) : ''}`,
+      `시스템 판정: ${ctx.entry?.setupDecision?.label || ctx.entry?.label || '관망'} — ${ctx.entry?.setupDecision?.reason || ctx.entry?.reason || ''}`,
+    ];
+    // 이평선 & 보조지표
+    const maParts = [];
+    for (const [k, lbl] of [['sma20', 'SMA20'], ['sma60', 'SMA60'], ['sma120', 'SMA120'], ['sma200', 'SMA200']]) {
+      const v = lineAt(frame, k, ctx.bar?.time);
+      if (finite(v)) maParts.push(`${lbl}=${fmtPrice(v)}`);
+    }
+    if (maParts.length) lines.push(`이평선: ${maParts.join(', ')}`);
+    const indParts = [];
+    if (finite(st.rsi)) indParts.push(`RSI(14)=${st.rsi.toFixed(1)}`);
+    if (finite(st.atr)) indParts.push(`ATR(14)=${fmtPrice(st.atr)}`);
+    if (finite(st.vol_ratio)) indParts.push(`거래량비율=${st.vol_ratio.toFixed(2)}x`);
+    if (indParts.length) lines.push(`보조지표: ${indParts.join(', ')}`);
+
+    // 핵심 가격대
+    if (finite(ctx.refPrice) && finite(ctx.chaseLimit)) {
+      lines.push(`진입 적정 구간: ${fmtPrice(ctx.refPrice)} ~ ${fmtPrice(ctx.chaseLimit)}`);
+    }
+    if (finite(ctx.stopPrice)) lines.push(`손절 참고가: ${fmtPrice(ctx.stopPrice)}`);
+    if (finite(ctx.targetPrice)) lines.push(`1차 목표가: ${fmtPrice(ctx.targetPrice)}`);
+    if (ctx.struct?.nearRes?.length) {
+      lines.push(`저항선: ${ctx.struct.nearRes.slice(0, 2).map(x => fmtPrice(x.price)).join(', ')}`);
+    }
+    if (ctx.struct?.nearSup?.length) {
+      lines.push(`지지선: ${ctx.struct.nearSup.slice(0, 2).map(x => fmtPrice(x.price)).join(', ')}`);
+    }
+    if (zoneState?.trend?.label) lines.push(`추세 구조: ${zoneState.trend.label}`);
+
+    // 매물대 & 갭
+    const clusters = window.__chartZoneData?.clusters || [];
+    if (clusters.length) {
+      const cText = clusters.map(c => {
+        const mid = (Number(c.low) + Number(c.high)) / 2;
+        const n = fmtNotional(Number(c.volume), mid);
+        return `${c.peak ? '[POC] ' : ''}${fmtPrice(c.low)}~${fmtPrice(c.high)} (${((c.share || 0) * 100).toFixed(1)}%${n ? ', ' + n : ''})`;
+      }).join(' | ');
+      lines.push(`매물대: ${cText}`);
+    }
+    const gaps = (zoneState?.classifiedGaps || []).filter(g => !g.filled).slice(-2);
+    if (gaps.length) {
+      lines.push(`미채움 갭: ${gaps.map(g => `${g.label || g.kind} ${fmtPrice(g.low)}~${fmtPrice(g.high)}`).join(' | ')}`);
+    }
+    if (ctx.ext50?.label) lines.push(`50MA 이격: ${ctx.ext50.label}`);
+    if (ctx.rsInfo?.label) lines.push(`지수 대비 상대강도(RS): ${ctx.rsInfo.label}`);
+    if (ctx.sizing?.label) lines.push(`포지션 사이징/변동성: ${ctx.sizing.label}`);
+    if (ctx.recentPa) lines.push(`최근 프라이스 액션: ${ctx.recentPa.label} (${ctx.recentPa.reason})`);
+    if (ctx.sig?.headline) lines.push(`최근 시그널: ${ctx.sig.headline}`);
+
+    // 최근 5봉 캔들 흐름 (추론 근거용)
+    if (bars.length && idx >= 0) {
+      const start = Math.max(0, idx - 4);
+      const recent = [];
+      for (let i = start; i <= idx; i++) {
+        const b = bars[i];
+        if (!b) continue;
+        const bt = typeof fmtT === 'function' ? fmtT(b.time) : String(b.time ?? '');
+        recent.push(`${bt} O:${fmtPrice(b.open)} H:${fmtPrice(b.high)} L:${fmtPrice(b.low)} C:${fmtPrice(b.close)} V:${fmtVol(Number(b.volume))}`);
+      }
+      if (recent.length) lines.push(`최근 ${recent.length}봉 흐름:\n  ` + recent.join('\n  '));
+    }
+    return lines.join('\n');
+  }
+
+  function appendInlineRich(parent, text) {
+    const parts = String(text || '').split(/(\*\*[^*]+\*\*)/g);
+    for (const part of parts) {
+      if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
+        parent.append(el('strong', null, part.slice(2, -2)));
+      } else if (part) {
+        parent.append(document.createTextNode(part));
+      }
+    }
+  }
+
+  function renderRichBody(text) {
+    const body = el('div', 'cacBody');
+    const lines = String(text || '').split('\n');
+    for (let i = 0; i < lines.length; i++) {
+      const raw = lines[i];
+      const trimmed = raw.trim();
+      if (!trimmed) {
+        if (i > 0 && i < lines.length - 1) body.append(el('div', 'cacSpacer'));
+        continue;
+      }
+      if (/^---+$/.test(trimmed)) {
+        body.append(el('hr', 'cacHr'));
+        continue;
+      }
+      // Markdown 테이블 파싱 (| a | b |)
+      if (trimmed.startsWith('|') && trimmed.endsWith('|') && i + 1 < lines.length && /^\|[\s:|-]+\|$/.test(lines[i + 1].trim())) {
+        const parseCells = row => row.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map(c => c.trim());
+        const tbl = el('table', 'cacTable');
+        const thead = document.createElement('thead');
+        const hr = document.createElement('tr');
+        for (const h of parseCells(trimmed)) {
+          const th = document.createElement('th');
+          appendInlineRich(th, h);
+          hr.append(th);
+        }
+        thead.append(hr);
+        tbl.append(thead);
+        const tbody = document.createElement('tbody');
+        i += 2;
+        while (i < lines.length && lines[i].trim().startsWith('|') && lines[i].trim().endsWith('|')) {
+          const tr = document.createElement('tr');
+          for (const cell of parseCells(lines[i])) {
+            const td = document.createElement('td');
+            appendInlineRich(td, cell);
+            tr.append(td);
+          }
+          tbody.append(tr);
+          i++;
+        }
+        i--;
+        tbl.append(tbody);
+        const wrap = el('div', 'cacTableWrap');
+        wrap.append(tbl);
+        body.append(wrap);
+        continue;
+      }
+      const hMatch = trimmed.match(/^#{1,3}\s+(.*)$/);
+      if (hMatch) {
+        const h = el('div', 'cacHeading');
+        appendInlineRich(h, hMatch[1]);
+        body.append(h);
+        continue;
+      }
+      const bMatch = trimmed.match(/^[-*•]\s+(.*)$/);
+      if (bMatch) {
+        const li = el('div', 'cacBullet');
+        li.append(el('span', 'cacBulletDot', '•'));
+        const span = el('span', null);
+        appendInlineRich(span, bMatch[1]);
+        li.append(span);
+        body.append(li);
+        continue;
+      }
+      const p = el('div', 'cacLine');
+      appendInlineRich(p, trimmed);
+      body.append(p);
+    }
+    return body;
+  }
+
+  function executeChartActions(actions) {
+    if (!Array.isArray(actions) || !actions.length) return {labels: [], navigated: false};
+    const labels = [];
+    let navigated = false;
+    let needRedraw = false;
+    const tfIdMap = {D: 'tD', W: 'tW', M: 'tM', H4: 'tH'};
+    const tfNameMap = {M5: '5분봉', M15: '15분봉', M30: '30분봉', H1: '1시간봉', H2: '2시간봉', H4: '4시간봉', D: '일봉', W: '주봉', M: '월봉'};
+    const layerNameMap = {sma: '이평선', vol: '매물대', sr: '지지·저항·갭', entryBand: '진입 구간', trend: '추세 채널', pa: '프라이스 액션'};
+
+    for (const item of actions) {
+      if (!item || typeof item !== 'object') continue;
+      const act = String(item.action || '');
+      if (act === 'set_symbol') {
+        const sym = String(item.symbol || '').trim().toUpperCase();
+        if (!sym) continue;
+        const sel = $('sym');
+        const q = $('q');
+        const lookup = $('btnLookup');
+        let matched = false;
+        if (sel) {
+          for (const opt of sel.options) {
+            if (opt.value.toUpperCase() === sym) {
+              sel.value = opt.value;
+              sel.dispatchEvent(new Event('change', {bubbles: true}));
+              matched = true;
+              break;
+            }
+          }
+        }
+        if (!matched && q && lookup) {
+          q.value = sym;
+          lookup.click();
+        }
+        labels.push(`종목 ${sym}`);
+        navigated = true;
+      } else if (act === 'set_tf') {
+        const tf = String(item.tf || '').trim().toUpperCase();
+        const btnId = tfIdMap[tf];
+        const btn = btnId ? $(btnId) : document.querySelector(`button[data-intra="${tf}"]`);
+        if (btn) {
+          btn.click();
+          labels.push(`주기 ${tfNameMap[tf] || tf}`);
+          navigated = true;
+        }
+      } else if (act === 'set_scale') {
+        const mode = String(item.mode || '').toLowerCase();
+        if (mode === 'auto') {
+          try { chart.priceScale('right').applyOptions({autoScale: true}); } catch (_) {}
+          labels.push('축 자동맞춤');
+          needRedraw = true;
+        } else {
+          const m = mode === 'log' ? 1 : mode === 'pct' ? 2 : 0;
+          activeScaleMode = m;
+          try { chart.priceScale('right').applyOptions({mode: m}); } catch (_) {}
+          syncScaleButtons();
+          labels.push(m === 1 ? '로그 스케일' : m === 2 ? '변화율(%) 축' : '일반 스케일');
+          needRedraw = true;
+        }
+      } else if (act === 'set_layer') {
+        const layer = String(item.layer || '');
+        const on = item.on !== false;
+        if (layer === 'sma') {
+          const smaSel = $('priceIndicatorChoice');
+          if (smaSel) {
+            smaSel.value = on ? (lastPriceIndChoice || 'sma') : 'none';
+            smaSel.dispatchEvent(new Event('change', {bubbles: true}));
+            labels.push(`이평선 ${on ? 'ON' : 'OFF'}`);
+            needRedraw = true;
+          }
+        } else if (layer === 'vol') {
+          showVolumeOverlay = on; saveHudPrefs(); labels.push(`매물대 ${on ? 'ON' : 'OFF'}`); needRedraw = true;
+        } else if (layer === 'sr') {
+          showSrZones = on; saveHudPrefs(); labels.push(`지지·저항·갭 ${on ? 'ON' : 'OFF'}`); needRedraw = true;
+        } else if (layer === 'entryBand') {
+          showEntryBand = on; saveHudPrefs(); labels.push(`진입 구간 ${on ? 'ON' : 'OFF'}`); needRedraw = true;
+        } else if (layer === 'trend') {
+          showTrendOverlay = on; saveHudPrefs(); labels.push(`추세 채널 ${on ? 'ON' : 'OFF'}`); needRedraw = true;
+        } else if (layer === 'pa') {
+          showPriceAction = on; saveHudPrefs(); labels.push(`프라이스 액션 ${on ? 'ON' : 'OFF'}`); needRedraw = true;
+        }
+        if (layerNameMap[layer]) renderSidebarLayerControls(() => { if (!zoneRaf) zoneRaf = requestAnimationFrame(drawZoneOverlay); });
+      } else if (act === 'set_signal_scope') {
+        signalRecentOnly = item.recentOnly !== false;
+        saveHudPrefs();
+        labels.push(`시그널 ${signalRecentOnly ? '최근 3일' : '전체'}`);
+        renderSidebarLayerControls(() => { if (!zoneRaf) zoneRaf = requestAnimationFrame(drawZoneOverlay); });
+        needRedraw = true;
+      } else if (act === 'set_strategy_mode') {
+        const mode = String(item.mode || '').toLowerCase();
+        const fam = $('entryFamily');
+        if (fam) {
+          fam.value = mode === 'low' ? 'low' : 'legacy';
+          fam.dispatchEvent(new Event('change', {bubbles: true}));
+          labels.push(mode === 'low' ? '저점 매수 모드' : '추세추종 모드');
+        }
+      } else if (act === 'open_details') {
+        const open = item.open !== false;
+        if (open) {
+          document.querySelector('#verdictPanel .verdictDetails')?.click();
+          labels.push('판단 근거 열기');
+        } else {
+          $('inspectorClose')?.click();
+          labels.push('판단 근거 닫기');
+        }
+      } else if (act === 'refresh') {
+        $('btnRefresh')?.click();
+        labels.push('차트 새로고침');
+      }
+    }
+    if (needRedraw && !zoneRaf) zoneRaf = requestAnimationFrame(drawZoneOverlay);
+    return {labels, navigated};
+  }
+
+  function renderChatLogDom() {
+    const logEl = $('cacLog');
+    if (!logEl) return;
+    logEl.replaceChildren();
+    if (!chatLog.length) {
+      const empty = el('div', 'cacEmpty');
+      empty.append(
+        el('div', 'cacEmptyTitle', 'Qwen4-35B 차트 분석가에게 바로 질문하세요'),
+        el('div', 'cacEmptySub', '최근 5봉·이평선·지지/저항·매물대·리스크 지표를 교차 추론합니다. 종목을 바꿔도 하나의 세션으로 이어집니다.')
+      );
+      logEl.append(empty);
+      return;
+    }
+    for (const m of chatLog) {
+      const item = el('div', `cacMsg is-${m.role}`);
+      if (m.meta) item.append(el('div', 'cacMeta', m.meta));
+      if (m.reasoning) {
+        const det = document.createElement('details');
+        det.className = 'cacThink';
+        const sum = document.createElement('summary');
+        sum.textContent = `추론 과정 보기 (${m.reasoning.length.toLocaleString('ko-KR')}자)`;
+        const tb = el('div', 'cacThinkBody', m.reasoning);
+        det.append(sum, tb);
+        item.append(det);
+      }
+      if (Array.isArray(m.executedActions) && m.executedActions.length) {
+        const strip = el('div', 'cacActStrip');
+        strip.append(el('span', 'cacActTag', `⚡ 자동 조작: ${m.executedActions.join(' · ')}`));
+        if (m.navigated) {
+          const followBtn = el('button', 'cacActFollow', '전환된 차트 분석');
+          followBtn.type = 'button';
+          followBtn.onclick = () => sendAiChatMessage('방금 전환한 현재 차트를 기준으로 추세·진입·손절·리스크를 심층 진단해줘.');
+          strip.append(followBtn);
+        }
+        item.append(strip);
+      }
+      item.append(renderRichBody(m.content));
+      logEl.append(item);
+    }
+    if (chatBusy) {
+      const spin = el('div', 'cacMsg is-assistant is-pending');
+      spin.append(el('div', 'cacBody', chatCfg.thinking ? '차트 구조를 추론하고 있습니다...' : '응답을 생성하고 있습니다...'));
+      logEl.append(spin);
+    }
+    logEl.scrollTop = logEl.scrollHeight;
+  }
+
+  function syncChatHeaderState() {
+    const provBadge = $('cacProvBadge');
+    if (provBadge) {
+      provBadge.textContent = chatCfg.provider === 'codex'
+        ? 'Codex'
+        : chatCfg.provider === 'external'
+          ? 'API'
+          : (chatCfg.model && chatCfg.model.toLowerCase().includes('qwen4') ? 'Qwen4-35B' : '로컬');
+    }
+    const ctxBtn = $('cacCtxToggle');
+    if (ctxBtn) {
+      const sym = (typeof S !== 'undefined' && S?.symbol) ? S.symbol : '';
+      ctxBtn.classList.toggle('is-on', chatCfg.attachCtx);
+      ctxBtn.textContent = chatCfg.attachCtx ? `차트 반영${sym ? ' · ' + sym : ''}` : '차트 미반영';
+    }
+    const thinkBtn = $('cacThinkToggle');
+    if (thinkBtn) {
+      thinkBtn.classList.toggle('is-on', chatCfg.thinking);
+      thinkBtn.textContent = chatCfg.thinking ? '추론 ON' : '추론 OFF';
+    }
+  }
+
+  async function sendAiChatMessage(text) {
+    const trimmed = String(text || '').trim();
+    if (!trimmed || chatBusy) return;
+    const sym = (typeof S !== 'undefined' && S?.symbol) ? S.symbol : '';
+    const tf = typeof tfWord === 'function' ? tfWord() : (S?.tf || '');
+    const meta = [sym, tf].filter(Boolean).join(' · ');
+    chatLog.push({role: 'user', content: trimmed, meta});
+    saveChatLog(chatLog);
+    chatBusy = true;
+    renderChatLogDom();
+
+    const sendBtn = $('cacSendBtn');
+    if (sendBtn) sendBtn.disabled = true;
+
+    try {
+      const resp = await fetch('/api/chat', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+          sessionId: chatSessionId,
+          userMeta: meta,
+          provider: chatCfg.provider,
+          baseUrl: chatCfg.baseUrl,
+          model: chatCfg.model,
+          apiKey: chatCfg.provider === 'external' ? chatCfg.apiKey : '',
+          thinking: chatCfg.thinking,
+          chartContext: chatCfg.attachCtx ? buildLiveChartContext() : '',
+          messages: chatLog.slice(-12).map(m => ({role: m.role, content: m.content})),
+        }),
+      });
+      const data = await resp.json().catch(() => ({}));
+      if (!resp.ok || !data.ok) {
+        chatLog.push({
+          role: 'error',
+          content: data.error || `응답 오류 (HTTP ${resp.status}). 우측 ⚙ 설정에서 AI 공급자·주소·모델을 확인해 주세요.`,
+        });
+      } else {
+        if (data.sessionId) {
+          chatSessionId = data.sessionId;
+          saveChatSid(chatSessionId);
+        }
+        const execRes = executeChartActions(data.actions);
+        chatLog.push({
+          role: 'assistant',
+          content: data.reply || '(빈 응답)',
+          reasoning: data.reasoning || '',
+          executedActions: execRes.labels,
+          navigated: execRes.navigated,
+          meta: `${data.provider || chatCfg.provider}${data.model ? ' · ' + data.model : ''}`,
+        });
+        refreshWikiSessions(false);
+      }
+    } catch (err) {
+      chatLog.push({
+        role: 'error',
+        content: `채팅 요청 실패: ${err?.message || err}`,
+      });
+    } finally {
+      chatBusy = false;
+      saveChatLog(chatLog);
+      if (sendBtn) sendBtn.disabled = false;
+      renderChatLogDom();
+    }
+  }
+
+  function renderChatSettingsDom() {
+    const box = $('cacSettings');
+    if (!box) return;
+    box.hidden = !chatCfgOpen;
+    if (!chatCfgOpen) return;
+    box.replaceChildren();
+
+    const mkField = (labelText, inputEl) => {
+      const f = el('label', 'cacField');
+      f.append(el('span', 'cacFieldLbl', labelText), inputEl);
+      return f;
+    };
+
+    const provSel = el('select', 'cacInput');
+    for (const [val, txt] of [
+      ['local', '로컬 모델 (Strata Qwen4-35B / Ollama)'],
+      ['codex', 'Codex CLI (설치된 codex 실행)'],
+      ['external', '외부 API (OpenAI 호환)'],
+    ]) {
+      const opt = el('option', null, txt);
+      opt.value = val;
+      if (chatCfg.provider === val) opt.selected = true;
+      provSel.append(opt);
+    }
+    provSel.onchange = () => {
+      chatCfg.provider = provSel.value;
+      if (chatCfg.provider === 'local' && (!chatCfg.baseUrl || chatCfg.baseUrl.includes('api.openai.com'))) {
+        chatCfg.baseUrl = DEFAULT_LOCAL_URL;
+        if (!chatCfg.model) chatCfg.model = DEFAULT_LOCAL_MODEL;
+      } else if (chatCfg.provider === 'external' && (!chatCfg.baseUrl || chatCfg.baseUrl.includes('127.0.0.1'))) {
+        chatCfg.baseUrl = 'https://api.openai.com/v1';
+      }
+      saveChatCfg(chatCfg);
+      syncChatHeaderState();
+      renderChatSettingsDom();
+    };
+    box.append(mkField('AI 공급자', provSel));
+
+    if (chatCfg.provider !== 'codex') {
+      const urlIn = el('input', 'cacInput');
+      urlIn.type = 'text';
+      urlIn.value = chatCfg.baseUrl;
+      urlIn.placeholder = chatCfg.provider === 'local' ? DEFAULT_LOCAL_URL : 'https://api.openai.com/v1';
+      urlIn.onchange = () => { chatCfg.baseUrl = urlIn.value.trim(); saveChatCfg(chatCfg); };
+      box.append(mkField('Base URL', urlIn));
+    }
+
+    const modelIn = el('input', 'cacInput');
+    modelIn.type = 'text';
+    modelIn.value = chatCfg.model;
+    modelIn.placeholder = chatCfg.provider === 'local' ? DEFAULT_LOCAL_MODEL : chatCfg.provider === 'codex' ? '(비워두면 기본 모델)' : 'gpt-4o-mini';
+    modelIn.onchange = () => { chatCfg.model = modelIn.value.trim(); saveChatCfg(chatCfg); };
+    box.append(mkField('모델명', modelIn));
+
+    if (chatCfg.provider === 'external') {
+      const keyIn = el('input', 'cacInput');
+      keyIn.type = 'password';
+      keyIn.value = chatCfg.apiKey;
+      keyIn.placeholder = 'API 키 (또는 서버 환경변수 CHART_CHAT_API_KEY)';
+      keyIn.onchange = () => { chatCfg.apiKey = keyIn.value.trim(); saveChatCfg(chatCfg); };
+      box.append(mkField('API Key', keyIn));
+    }
+  }
+
+  function ensureSidebarAiChat() {
+    const wl = $('watchlistPanel');
+    if (!wl || !wl.parentElement) return;
+    let panel = $('chartAiChatPanel');
+    if (panel) {
+      syncChatHeaderState();
+      requestAnimationFrame(alignSidebarToLogicCard);
+      return;
+    }
+    panel = el('section', 'chartAiChatPanel');
+    panel.id = 'chartAiChatPanel';
+    panel.setAttribute('aria-label', 'AI 차트 어시스턴트 채팅');
+
+    const head = el('div', 'cacHead');
+    const titleWrap = el('div', 'cacTitleWrap');
+    const provBadge = el('span', 'cacProvBadge');
+    provBadge.id = 'cacProvBadge';
+    titleWrap.append(el('h2', 'cacTitle', 'AI 채팅'), provBadge);
+
+    const actions = el('div', 'cacActions');
+    const ctxBtn = el('button', 'cacMiniBtn');
+    ctxBtn.id = 'cacCtxToggle';
+    ctxBtn.type = 'button';
+    ctxBtn.onclick = () => {
+      chatCfg.attachCtx = !chatCfg.attachCtx;
+      saveChatCfg(chatCfg);
+      syncChatHeaderState();
+    };
+    const thinkBtn = el('button', 'cacMiniBtn');
+    thinkBtn.id = 'cacThinkToggle';
+    thinkBtn.type = 'button';
+    thinkBtn.title = 'Qwen4 심층 추론 모드 ON/OFF';
+    thinkBtn.onclick = () => {
+      chatCfg.thinking = !chatCfg.thinking;
+      saveChatCfg(chatCfg);
+      syncChatHeaderState();
+    };
+    const cfgBtn = el('button', 'cacMiniBtn', '⚙');
+    cfgBtn.type = 'button';
+    cfgBtn.title = 'AI 공급자 · 모델 설정';
+    cfgBtn.onclick = () => { chatCfgOpen = !chatCfgOpen; renderChatSettingsDom(); };
+
+    actions.append(thinkBtn, ctxBtn, cfgBtn);
+    head.append(titleWrap, actions);
+
+    // session-wiki 통합 세션 선택 + 새 대화 바
+    const sessionBar = el('div', 'cacSessionBar');
+    const sessionSel = el('select', 'cacSessionSelect');
+    sessionSel.id = 'cacSessionSelect';
+    sessionSel.title = 'session-wiki에 저장된 대화 세션 전환';
+    sessionSel.onchange = () => selectWikiSession(sessionSel.value);
+    const newBtn = el('button', 'cacNewBtn', '+ 새 대화');
+    newBtn.id = 'cacNewChatBtn';
+    newBtn.type = 'button';
+    newBtn.title = '이전 대화를 session-wiki에 보존하고 새 대화 세션 시작';
+    newBtn.onclick = startNewChatSession;
+    sessionBar.append(sessionSel, newBtn);
+
+    const settings = el('div', 'cacSettings');
+    settings.id = 'cacSettings';
+    settings.hidden = true;
+
+    const quick = el('div', 'cacQuick');
+    for (const [lbl, q] of [
+      ['차트 진단', '현재 차트의 5단계 조건과 진입/관망 근거를 핵심만 정리해줘.'],
+      ['진입·손절가', '현재 차트 기준으로 진입 적정 구간, 손절가, 1차 목표가와 리스크를 정리해줘.'],
+      ['매물대·지지저항', '현재 매물대(POC)와 가까운 지지·저항 구간 관점에서 주의할 자리를 알려줘.'],
+    ]) {
+      const qb = el('button', 'cacQuickBtn', lbl);
+      qb.type = 'button';
+      qb.onclick = () => sendAiChatMessage(q);
+      quick.append(qb);
+    }
+
+    const log = el('div', 'cacLog');
+    log.id = 'cacLog';
+
+    const form = el('form', 'cacForm');
+    const input = el('textarea', 'cacTextarea');
+    input.id = 'cacInput';
+    input.rows = 2;
+    input.placeholder = '현재 차트에 대해 질문하세요... (Enter 전송)';
+    input.onkeydown = e => {
+      if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
+        e.preventDefault();
+        const val = input.value;
+        input.value = '';
+        sendAiChatMessage(val);
+      }
+    };
+    const sendBtn = el('button', 'cacSendBtn', '전송');
+    sendBtn.id = 'cacSendBtn';
+    sendBtn.type = 'submit';
+    form.onsubmit = e => {
+      e.preventDefault();
+      const val = input.value;
+      input.value = '';
+      sendAiChatMessage(val);
+    };
+    form.append(input, sendBtn);
+
+    panel.append(head, sessionBar, settings, quick, log, form);
+    wl.after(panel);
+    syncChatHeaderState();
+    renderSessionSelectDom();
+    renderChatLogDom();
+    alignSidebarToLogicCard();
+    if (!chatSessionsLoaded) {
+      chatSessionsLoaded = true;
+      refreshWikiSessions(true);
+    }
+  }
+
+  let _alignWired = false;
+  function alignSidebarToLogicCard() {
+    const side = document.querySelector('.workspaceSide');
+    const primary = document.querySelector('.workspacePrimary');
+    const verdict = $('verdictPanel');
+    const logic = $('logicStructurePanel');
+    const wl = $('watchlistPanel');
+    const chat = $('chartAiChatPanel');
+    const chartBottomAnchor = $('chartLayerPanel') || $('chartWrap');
+    if (!side || !primary || !logic || !wl) return;
+    if (window.innerWidth <= 1000) {
+      side.style.paddingTop = '';
+      wl.style.height = '';
+      if (chat) chat.style.height = '';
+      return;
+    }
+    const topAnchor = verdict || logic;
+    const offsetTop = Math.max(0, Math.round(topAnchor.getBoundingClientRect().top - primary.getBoundingClientRect().top));
+    side.style.paddingTop = `${offsetTop}px`;
+    const totalH = Math.round(logic.getBoundingClientRect().bottom - topAnchor.getBoundingClientRect().top);
+    if (totalH >= 160) wl.style.height = `${totalH}px`;
+    if (chat && chartBottomAnchor) {
+      const chatTop = chat.getBoundingClientRect().top;
+      const targetBottom = chartBottomAnchor.getBoundingClientRect().bottom;
+      const chatH = Math.round(targetBottom - chatTop);
+      if (chatH >= 360) chat.style.height = `${chatH}px`;
+    }
+    if (!_alignWired) {
+      _alignWired = true;
+      window.addEventListener('resize', () => requestAnimationFrame(alignSidebarToLogicCard), {passive: true});
+      try { new ResizeObserver(() => requestAnimationFrame(alignSidebarToLogicCard)).observe(logic); } catch (_) {}
+      if (verdict) { try { new ResizeObserver(() => requestAnimationFrame(alignSidebarToLogicCard)).observe(verdict); } catch (_) {} }
+      if (chartBottomAnchor) { try { new ResizeObserver(() => requestAnimationFrame(alignSidebarToLogicCard)).observe(chartBottomAnchor); } catch (_) {} }
+      try { new ResizeObserver(() => requestAnimationFrame(alignSidebarToLogicCard)).observe(primary); } catch (_) {}
+    }
   }
 
   let _paCacheKey = '', _paCacheVal = [];
@@ -1302,6 +2078,78 @@
     return _trendCacheVal;
   }
 
+  let activeScaleMode = 0; // 0: Normal, 1: Logarithmic, 2: Percentage
+  let ohlcDefaultFrame = null, ohlcDefaultIdx = -1;
+
+  function renderOhlcHud(frame, idx) {
+    const box = $('chartOhlcHud');
+    if (!box) return;
+    const bars = frame?.candles;
+    if (!Array.isArray(bars) || !bars.length) { box.hidden = true; return; }
+    const i = Math.max(0, Math.min(bars.length - 1, idx >= 0 ? idx : bars.length - 1));
+    const b = bars[i];
+    if (!b) { box.hidden = true; return; }
+    const prev = i > 0 ? bars[i - 1] : null;
+    const chgPct = prev && finite(prev.close) && prev.close > 0 ? ((b.close / prev.close - 1) * 100) : null;
+    const isUp = chgPct != null ? chgPct >= 0 : (b.close >= b.open);
+    const toneCls = isUp ? 'is-up' : 'is-dn';
+
+    const sym = (typeof S !== 'undefined' && S?.symbol) ? S.symbol : (frame.symbol || '');
+    const tfName = typeof tfWord === 'function' ? tfWord() : (frame.tf || '');
+    const timeStr = typeof fmtT === 'function' ? fmtT(b.time) : String(b.time ?? '');
+
+    box.hidden = false;
+    box.replaceChildren();
+    const row1 = el('div', 'ohlcRow1');
+    row1.append(
+      el('span', 'ohlcSym', `${sym}${tfName ? ' · ' + tfName : ''}`),
+      el('span', 'ohlcTime', timeStr),
+      el('span', 'ohlcKv', `시 ${fmtPrice(b.open)}`),
+      el('span', 'ohlcKv', `고 ${fmtPrice(b.high)}`),
+      el('span', 'ohlcKv', `저 ${fmtPrice(b.low)}`),
+      el('span', `ohlcKv ohlcClose ${toneCls}`, `종 ${fmtPrice(b.close)}${chgPct != null ? ' (' + fmtPct(chgPct) + ')' : ''}`),
+      el('span', 'ohlcKv ohlcVol', `거래량 ${fmtVol(Number(b.volume))}`)
+    );
+
+    const maSpecs = [
+      {k: 'sma20', label: 'SMA20', col: '#60a5fa'},
+      {k: 'sma60', label: 'SMA60', col: '#f59e0b'},
+      {k: 'sma120', label: 'SMA120', col: '#c084fc'},
+      {k: 'sma200', label: 'SMA200', col: '#34d399'},
+    ];
+    const row2 = el('div', 'ohlcRow2');
+    let hasMa = false;
+    for (const m of maSpecs) {
+      const val = lineAt(frame, m.k, b.time);
+      if (!finite(val)) continue;
+      hasMa = true;
+      const item = el('span', 'ohlcMa');
+      const dot = el('i', 'ohlcDot');
+      dot.style.background = m.col;
+      item.append(dot, el('span', 'ohlcMaLbl', m.label), el('span', 'ohlcMaVal', fmtPrice(val)));
+      row2.append(item);
+    }
+    box.append(row1);
+    if (hasMa) box.append(row2);
+  }
+
+  function syncScaleButtons() {
+    const bar = $('chartScaleBar');
+    if (!bar) return;
+    const logBtn = bar.querySelector('[data-scale="log"]');
+    const pctBtn = bar.querySelector('[data-scale="pct"]');
+    if (logBtn) {
+      logBtn.classList.toggle('is-on', activeScaleMode === 1);
+      logBtn.setAttribute('aria-pressed', String(activeScaleMode === 1));
+    }
+    if (pctBtn) {
+      pctBtn.classList.toggle('is-on', activeScaleMode === 2);
+      pctBtn.setAttribute('aria-pressed', String(activeScaleMode === 2));
+    }
+  }
+
+  let chartHoverX = null, chartHoverY = null;
+
   function ensureChartOverlayHosts() {
     const wrap = $('chartWrap');
     const chartEl = $('chart');
@@ -1316,12 +2164,52 @@
       chartEl.append(svg);
     }
 
+    let ohlc = $('chartOhlcHud');
+    if (!ohlc) {
+      ohlc = el('div', 'chartOhlcHud');
+      ohlc.id = 'chartOhlcHud';
+      ohlc.setAttribute('aria-label', '선택 봉 시고저종 및 이평선 요약');
+      wrap.append(ohlc);
+    }
+
     let hud = $('chartPatternHud');
     if (!hud) {
       hud = el('div', 'chartPatternHud');
       hud.id = 'chartPatternHud';
-      hud.setAttribute('aria-label', '차트 패턴 및 지지·저항 요약');
+      hud.setAttribute('aria-label', '차트 패턴 및 신호 근거');
       wrap.append(hud);
+    }
+
+    let scaleBar = $('chartScaleBar');
+    if (!scaleBar) {
+      scaleBar = el('div', 'chartScaleBar');
+      scaleBar.id = 'chartScaleBar';
+      scaleBar.setAttribute('role', 'group');
+      scaleBar.setAttribute('aria-label', '가격축 스케일 전환');
+      const mkScaleBtn = (key, label, title, onClick) => {
+        const b = el('button', 'scalePillBtn', label);
+        b.type = 'button';
+        b.dataset.scale = key;
+        b.title = title;
+        b.onclick = onClick;
+        return b;
+      };
+      const applyMode = mode => {
+        activeScaleMode = activeScaleMode === mode ? 0 : mode;
+        try { chart.priceScale('right').applyOptions({mode: activeScaleMode}); } catch (_) {}
+        syncScaleButtons();
+        if (!zoneRaf) zoneRaf = requestAnimationFrame(drawZoneOverlay);
+      };
+      scaleBar.append(
+        mkScaleBtn('log', 'LOG', '로그 스케일 전환 (장기 차트·급등주 비교에 유용)', () => applyMode(1)),
+        mkScaleBtn('pct', '%', '변화율(%) 스케일 전환', () => applyMode(2)),
+        mkScaleBtn('auto', 'AUTO', '가격축 자동 맞춤', () => {
+          try { chart.priceScale('right').applyOptions({autoScale: true}); } catch (_) {}
+          if (!zoneRaf) zoneRaf = requestAnimationFrame(drawZoneOverlay);
+        })
+      );
+      wrap.append(scaleBar);
+      syncScaleButtons();
     }
 
     let pop = $('chartSignalPopover');
@@ -1340,9 +2228,33 @@
       try {
         chart.timeScale().subscribeVisibleLogicalRangeChange(schedule);
         chart.timeScale().subscribeVisibleTimeRangeChange(schedule);
+        chart.subscribeCrosshairMove(param => {
+          if (!ohlcDefaultFrame?.candles?.length) return;
+          if (!param || param.time == null) {
+            renderOhlcHud(ohlcDefaultFrame, ohlcDefaultIdx);
+            return;
+          }
+          const bars = ohlcDefaultFrame.candles;
+          let hit = -1;
+          for (let i = bars.length - 1; i >= 0; i--) {
+            if (bars[i]?.time === param.time) { hit = i; break; }
+          }
+          renderOhlcHud(ohlcDefaultFrame, hit >= 0 ? hit : ohlcDefaultIdx);
+        });
       } catch (_) {}
       try { new ResizeObserver(schedule).observe(chartEl); } catch (_) {}
-      for (const ev of ['pointermove', 'wheel', 'pointerup', 'dblclick']) {
+      chartEl.addEventListener('pointermove', e => {
+        const rect = chartEl.getBoundingClientRect();
+        chartHoverX = e.clientX - rect.left;
+        chartHoverY = e.clientY - rect.top;
+        schedule();
+      }, {passive: true});
+      chartEl.addEventListener('pointerleave', () => {
+        chartHoverX = null;
+        chartHoverY = null;
+        schedule();
+      }, {passive: true});
+      for (const ev of ['wheel', 'pointerup', 'dblclick']) {
         chartEl.addEventListener(ev, schedule, {passive: true});
       }
       document.addEventListener('keydown', e => {
@@ -1496,6 +2408,27 @@
     const smaSelect = $('priceIndicatorChoice');
     const smaOn = !smaSelect || smaSelect.value !== 'none';
     const rightSafe = smaOn ? 78 : 6; // 우측 SMA 20/60/120/200 라벨과 겹치지 않도록 안전 여백 확보
+    const isHoverNear = (yTop, yBot, pad = 18) =>
+      chartHoverY != null && chartHoverY >= (yTop - pad) && chartHoverY <= (yBot + pad);
+    const hoverPillYs = [];
+    const drawHoverBadge = (text, anchorY, dotCol, borderCol, textCol) => {
+      const pillW = Math.min(248, text.length * 5.9 + 20);
+      const baseX = chartHoverX != null ? chartHoverX + 16 : plotW * 0.5 - pillW / 2;
+      const pillX = Math.max(12, Math.min(plotW - rightSafe - pillW - 10, baseX));
+      let pillY = anchorY > 24 ? anchorY - 19 : anchorY + 5;
+      while (hoverPillYs.some(py => Math.abs(py - pillY) < 18)) {
+        pillY += 18;
+      }
+      pillY = Math.max(6, Math.min(plotH - 18, pillY));
+      hoverPillYs.push(pillY);
+      addNode('rect', {
+        x: pillX, y: pillY, width: pillW, height: 16, rx: 8,
+        fill: 'rgba(11, 13, 18, 0.92)', stroke: borderCol, 'stroke-width': 0.9,
+      });
+      addNode('circle', {cx: pillX + 7.5, cy: pillY + 8, r: 2.2, fill: dotCol});
+      const t = addNode('text', {x: pillX + 13.5, y: pillY + 11.2, fill: textCol, 'font-size': 9.3, 'font-weight': 600});
+      t.textContent = text;
+    };
     const clusters = showVolumeOverlay ? (pzAll?.clusters || []) : [];
     const maxShare = Math.max(0.05, ...clusters.map(c => Number(c.share) || 0));
     const vpPlacedYs = [];
@@ -1522,6 +2455,22 @@
       const pctText = `매물대 ${((Number(c.share) || 0) * 100).toFixed(1)}%${notional ? ' · ' + notional : ''}`;
       const rangeText = `${fmtPrice(c.low)} ~ ${fmtPrice(c.high)}`;
       const midY = top + bh / 2;
+      if (c.peak) {
+        // POC (최다 매물대) 얇은 기준선 — 평소엔 선만, 마우스 호버 시 배지 표시
+        const yPoc = toY(midPrice);
+        if (yPoc != null && yPoc > 14 && yPoc < plotH - 14) {
+          const hot = isHoverNear(yPoc, yPoc, 18);
+          addNode('line', {
+            x1: bw, y1: yPoc, x2: plotW, y2: yPoc,
+            stroke: hot ? 'rgba(196, 181, 253, 0.95)' : 'rgba(196, 181, 253, 0.42)',
+            'stroke-width': hot ? 1.3 : 0.85,
+            'stroke-dasharray': '3 4',
+          });
+          if (hot) {
+            drawHoverBadge(`POC ${fmtPrice(midPrice)} (최다 매물대)`, yPoc, '#a78bfa', 'rgba(167, 139, 250, 0.78)', '#ddd6fe');
+          }
+        }
+      }
       if (bh >= 28) {
         vpPlacedYs.push(midY);
         const l1 = addNode('text', {
@@ -1557,14 +2506,17 @@
     }
     const pz = showSrZones ? pzAll : null;
 
-    // 2) 미채움/핵심 갭 구간 (차트 가로 오버레이 밴드 + 상·하단 점선 + 차트 위 직접 배지)
-    const classifiedGaps = showSrZones ? (zoneState.classifiedGaps || []).filter(g => g.kind !== 'common' && (!g.filled || g.kind === 'exhaustion')).slice(-3) : [];
-    const gapsToDraw = classifiedGaps.length ? classifiedGaps : (pz?.gaps || []);
+    // 2) 가장 가까운 미채움 갭 1곳만 표시 — 평소엔 은은한 밴드, 호버 시 상세 배지
+    const classifiedGaps = showSrZones ? (zoneState.classifiedGaps || []).filter(g => g.kind !== 'common' && (!g.filled || g.kind === 'exhaustion')) : [];
+    const rawGaps = classifiedGaps.length ? classifiedGaps : (pz?.gaps || []);
+    const close = zoneState.close;
+    const gapsToDraw = rawGaps.length
+      ? [rawGaps.slice().sort((a, b) => Math.abs(((a.low + a.high) / 2) - close) - Math.abs(((b.low + b.high) / 2) - close))[0]]
+      : [];
     const toGapX = i => {
       if (!finite(i)) return 0;
       try { const x = chart.timeScale().logicalToCoordinate(i); return finite(x) ? Math.max(0, Math.min(plotW - 80, x)) : 0; } catch (_) { return 0; }
     };
-    const gapPlacedYs = [];
     for (const g of gapsToDraw) {
       const yTop = toY(g.high), yBot = toY(g.low);
       if (yTop == null || yBot == null) continue;
@@ -1574,35 +2526,24 @@
       const isExh = g.kind === 'exhaustion';
       const isBrk = g.kind === 'breakaway';
       const isUp = g.dir === 'up';
-      const fillCol = isExh ? 'rgba(239, 68, 68, 0.18)' : isBrk ? 'rgba(34, 197, 94, 0.16)' : (isUp ? 'rgba(245, 158, 11, 0.16)' : 'rgba(56, 189, 248, 0.16)');
-      const strokeCol = isExh ? 'rgba(248, 113, 113, 0.78)' : isBrk ? 'rgba(74, 222, 128, 0.74)' : (isUp ? 'rgba(251, 191, 36, 0.72)' : 'rgba(56, 189, 248, 0.74)');
+      const gh = Math.max(6, bot - top);
+      const hot = isHoverNear(top, top + gh, 14);
+      const fillCol = isExh ? `rgba(239, 68, 68, ${hot ? 0.22 : 0.10})` : isBrk ? `rgba(34, 197, 94, ${hot ? 0.20 : 0.09})` : (isUp ? `rgba(245, 158, 11, ${hot ? 0.20 : 0.09})` : `rgba(56, 189, 248, ${hot ? 0.20 : 0.09})`);
+      const strokeCol = isExh ? `rgba(248, 113, 113, ${hot ? 0.90 : 0.45})` : isBrk ? `rgba(74, 222, 128, ${hot ? 0.88 : 0.44})` : (isUp ? `rgba(251, 191, 36, ${hot ? 0.88 : 0.42})` : `rgba(56, 189, 248, ${hot ? 0.88 : 0.44})`);
       const dotCol = isExh ? '#f87171' : isBrk ? '#4ade80' : (isUp ? '#fbbf24' : '#38bdf8');
       const textCol = isExh ? '#fecaca' : isBrk ? '#bbf7d0' : (isUp ? '#fde68a' : '#bae6fd');
       const gx = toGapX(g.fromIndex ?? g.i);
       const gw = Math.max(40, plotW - gx);
-      const gh = Math.max(6, bot - top);
       addNode('rect', {x: gx, y: top, width: gw, height: gh, fill: fillCol});
-      addNode('line', {x1: gx, y1: top, x2: plotW, y2: top, stroke: strokeCol, 'stroke-width': 0.9, 'stroke-dasharray': isBrk ? '' : '4 3'});
-      addNode('line', {x1: gx, y1: top + gh, x2: plotW, y2: top + gh, stroke: strokeCol, 'stroke-width': 0.9, 'stroke-dasharray': isBrk ? '' : '4 3'});
-      const midY = top + gh / 2;
-      if (!gapPlacedYs.some(py => Math.abs(py - midY) < 18)) {
-        gapPlacedYs.push(midY);
+      addNode('line', {x1: gx, y1: top, x2: plotW, y2: top, stroke: strokeCol, 'stroke-width': hot ? 1.15 : 0.75, 'stroke-dasharray': isBrk ? '' : '4 3'});
+      addNode('line', {x1: gx, y1: top + gh, x2: plotW, y2: top + gh, stroke: strokeCol, 'stroke-width': hot ? 1.15 : 0.75, 'stroke-dasharray': isBrk ? '' : '4 3'});
+      if (hot) {
         const shortGap = g.kind === 'breakaway' ? '돌파 갭' : g.kind === 'runaway' ? '지속 갭' : g.kind === 'exhaustion' ? '소진 갭' : (isUp ? '상승 갭' : '하락 갭');
-        const gapTitle = `${shortGap} ${fmtPrice(g.low)} ~ ${fmtPrice(g.high)}`;
-        const pillW = Math.min(206, gapTitle.length * 5.7 + 18);
-        const pillX = Math.max(gx + 8, Math.min(plotW - rightSafe - pillW - 14, plotW * 0.74 - pillW / 2));
-        const pillY = gh >= 18 ? top + (gh - 15) / 2 : (top > 20 ? top - 17 : Math.min(plotH - 17, top + gh + 3));
-        addNode('rect', {
-          x: pillX, y: pillY, width: pillW, height: 15, rx: 7.5,
-          fill: 'rgba(9, 9, 11, 0.88)', stroke: strokeCol, 'stroke-width': 0.75,
-        });
-        addNode('circle', {cx: pillX + 7, cy: pillY + 7.5, r: 2, fill: dotCol});
-        const gt = addNode('text', {x: pillX + 12.5, y: pillY + 10.6, fill: textCol, 'font-size': 9.1, 'font-weight': 600});
-        gt.textContent = gapTitle;
+        drawHoverBadge(`${shortGap} ${fmtPrice(g.low)} ~ ${fmtPrice(g.high)}`, top, dotCol, strokeCol, textCol);
       }
     }
 
-    // 3) 진입 적정 구간 (차트 전체 가로 박스 오버레이 + 캔들 위 중앙 배지 — 높은 시인성)
+    // 3) 핵심선 ① 진입 적정 구간 — 평소엔 깔끔한 밴드·레일만, 마우스 호버 시 상세 배지 표시
     if (showEntryBand && finite(zoneState.refPrice) && finite(zoneState.chaseLimit)) {
       const y1 = toY(zoneState.chaseLimit);
       const y2 = toY(zoneState.refPrice);
@@ -1611,75 +2552,89 @@
         const bot = Math.min(plotH, Math.max(y1, y2));
         const bandH = bot - top;
         if (top < plotH && bot > 0) {
+          const hot = isHoverNear(top, bot, 16);
           if (bandH > 1.5) {
-            addNode('rect', {x: 0, y: top, width: plotW, height: bandH, fill: 'url(#entryBandGrad)'});
+            addNode('rect', {x: 0, y: top, width: plotW, height: bandH, fill: 'url(#entryBandGrad)', opacity: hot ? 1.0 : 0.72});
           }
-          addNode('line', {x1: 0, y1: top, x2: plotW, y2: top, stroke: 'rgba(74, 222, 128, 0.74)', 'stroke-width': 1.0, 'stroke-dasharray': '5 3'});
-          addNode('line', {x1: 0, y1: bot, x2: plotW, y2: bot, stroke: 'rgba(74, 222, 128, 0.92)', 'stroke-width': 1.25});
-          const loP = Math.min(zoneState.refPrice, zoneState.chaseLimit);
-          const hiP = Math.max(zoneState.refPrice, zoneState.chaseLimit);
-          const bandTitle = `${zoneState.zoneBandLabel || '진입 구간'} ${fmtPrice(loP)} ~ ${fmtPrice(hiP)}`;
-          const pillW = Math.min(248, bandTitle.length * 5.8 + 20);
-          const pillX = Math.max(16, Math.min(plotW - rightSafe - pillW - 14, plotW * 0.52 - pillW / 2));
-          const pillY = bandH >= 20
-            ? top + (bandH - 16) / 2
-            : (top > 22 ? top - 19 : Math.min(plotH - 18, bot + 4));
-          addNode('rect', {
-            x: pillX, y: pillY, width: pillW, height: 16, rx: 8,
-            fill: 'rgba(9, 9, 11, 0.92)',
-            stroke: 'rgba(74, 222, 128, 0.75)',
-            'stroke-width': 0.9,
-          });
-          addNode('circle', {cx: pillX + 7.5, cy: pillY + 8, r: 2.3, fill: '#4ade80'});
-          const txt = addNode('text', {
-            x: pillX + 13.5, y: pillY + 11.2,
-            fill: '#bbf7d0', 'font-size': 9.4, 'font-weight': 600,
-          });
-          txt.textContent = bandTitle;
+          addNode('line', {x1: 0, y1: top, x2: plotW, y2: top, stroke: hot ? 'rgba(74, 222, 128, 0.92)' : 'rgba(74, 222, 128, 0.48)', 'stroke-width': hot ? 1.2 : 0.8, 'stroke-dasharray': '5 3'});
+          addNode('line', {x1: 0, y1: bot, x2: plotW, y2: bot, stroke: hot ? 'rgba(74, 222, 128, 1.0)' : 'rgba(74, 222, 128, 0.72)', 'stroke-width': hot ? 1.5 : 1.05});
+          if (hot) {
+            const loP = Math.min(zoneState.refPrice, zoneState.chaseLimit);
+            const hiP = Math.max(zoneState.refPrice, zoneState.chaseLimit);
+            const bandTitle = `${zoneState.zoneBandLabel || '진입 구간'} ${fmtPrice(loP)} ~ ${fmtPrice(hiP)}`;
+            drawHoverBadge(bandTitle, top, '#4ade80', 'rgba(74, 222, 128, 0.82)', '#bbf7d0');
+          }
         }
       }
     }
 
-    // 4) 지지·저항 구간 (차트 전체 가로 슬림 박스·선 오버레이 + 차트 위 직접 배지 — 시인성 강화)
-    const srItems = [];
-    const close = zoneState.close;
+    // 4) 핵심선 ②·③ 가장 가까운 1차 저항 & 1차 지지 2선만 유지 — 평소엔 선만, 호버 시 배지 표시
     const rawLevels = !showSrZones ? [] : pz?.levels?.length ? pz.levels : [
       ...(zoneState.res ? [{price: zoneState.res.price, role: '저항'}] : []),
       ...(zoneState.sup ? [{price: zoneState.sup.price, role: '지지'}] : []),
     ];
-    for (const lv of rawLevels) {
-      if (!finite(lv.price)) continue;
-      const isRes = lv.price > close || String(lv.role || '').includes('저항');
-      srItems.push({price: lv.price, isRes, label: isRes ? '저항' : '지지'});
-    }
-    const placedYs = [];
-    let srIdx = 0;
+    const resCandidates = rawLevels.filter(lv => finite(lv.price) && (lv.price > close || String(lv.role || '').includes('저항')))
+      .sort((a, b) => Math.abs(a.price - close) - Math.abs(b.price - close));
+    const supCandidates = rawLevels.filter(lv => finite(lv.price) && lv.price <= close && !String(lv.role || '').includes('저항'))
+      .sort((a, b) => Math.abs(a.price - close) - Math.abs(b.price - close));
+    const srItems = [];
+    if (resCandidates[0]) srItems.push({price: resCandidates[0].price, isRes: true, label: '1차 저항'});
+    if (supCandidates[0]) srItems.push({price: supCandidates[0].price, isRes: false, label: '1차 지지'});
     for (const item of srItems) {
       const y = toY(item.price);
       if (y == null || y < 14 || y > plotH - 14) continue;
-      if (placedYs.some(py => Math.abs(py - y) < 20)) continue;
-      placedYs.push(y);
+      const hot = isHoverNear(y, y, 20);
       const gradUrl = item.isRes ? 'url(#srGradRes)' : 'url(#srGradSup)';
-      const bandFill = item.isRes ? 'rgba(248, 113, 113, 0.13)' : 'rgba(52, 211, 153, 0.13)';
+      const bandFill = item.isRes ? `rgba(248, 113, 113, ${hot ? 0.16 : 0.06})` : `rgba(52, 211, 153, ${hot ? 0.16 : 0.06})`;
       const dotCol = item.isRes ? '#f87171' : '#34d399';
-      const borderCol = item.isRes ? 'rgba(248, 113, 113, 0.62)' : 'rgba(52, 211, 153, 0.62)';
+      const borderCol = item.isRes ? 'rgba(248, 113, 113, 0.78)' : 'rgba(52, 211, 153, 0.78)';
       const textCol = item.isRes ? '#fecaca' : '#bbf7d0';
-      const pct = finite(close) ? ((item.price / close - 1) * 100) : null;
-      const text = `${item.label} ${fmtPrice(item.price)}${pct != null ? ' (' + fmtPct(pct) + ')' : ''}`;
-      // 차트 전체 가로 슬림 밴드(10px) + 1.15px 수평선
-      addNode('rect', {x: 0, y: Math.max(0, y - 5), width: plotW, height: 10, fill: bandFill});
-      addNode('line', {x1: 0, y1: y, x2: plotW, y2: y, stroke: gradUrl, 'stroke-width': 1.15, 'stroke-dasharray': '5 4', 'stroke-linecap': 'round'});
-      const pillW = Math.min(156, text.length * 5.9 + 18);
-      const pillY = y > 24 ? y - 18 : y + 5;
-      // 우측 SMA 영역을 피하고 차트 내부 중앙 좌·우로 교차 배치
-      const anchorRatio = item.isRes ? (srIdx % 2 === 0 ? 0.62 : 0.42) : (srIdx % 2 === 0 ? 0.38 : 0.58);
-      const pillX = Math.max(16, Math.min(plotW - rightSafe - pillW - 14, plotW * anchorRatio - pillW / 2));
-      srIdx++;
-      addNode('rect', {x: pillX, y: pillY, width: pillW, height: 15.5, rx: 7.75, fill: 'rgba(9, 9, 11, 0.90)', stroke: borderCol, 'stroke-width': 0.85});
-      addNode('circle', {cx: pillX + 7, cy: pillY + 7.75, r: 2.1, fill: dotCol});
-      const t = addNode('text', {x: pillX + 12.5, y: pillY + 10.9, fill: textCol, 'font-size': 9.2, 'font-weight': 600});
-      t.textContent = text;
+      addNode('rect', {x: 0, y: Math.max(0, y - 4), width: plotW, height: 8, fill: bandFill});
+      addNode('line', {
+        x1: 0, y1: y, x2: plotW, y2: y,
+        stroke: hot ? dotCol : gradUrl,
+        'stroke-width': hot ? 1.45 : 0.95,
+        'stroke-dasharray': '5 4',
+        'stroke-linecap': 'round',
+      });
+      if (hot) {
+        const pct = finite(close) ? ((item.price / close - 1) * 100) : null;
+        const text = `${item.label} ${fmtPrice(item.price)}${pct != null ? ' (' + fmtPct(pct) + ')' : ''}`;
+        drawHoverBadge(text, y, dotCol, borderCol, textCol);
+      }
     }
+
+    // 시그널 표시 기간 계산 (기본: 기준봉 또는 현재 보고 있는 과거 구간 기준 최근 3일/3봉만 표시)
+    const curFrame = typeof frameOf === 'function' && typeof curSym === 'function' ? frameOf(curSym()) : null;
+    const barsForMarkers = curFrame?.candles || [];
+    const toEpochSec = t => {
+      if (finite(t)) return t;
+      if (typeof t === 'string') {
+        const ms = Date.parse(t.length === 10 ? `${t}T00:00:00Z` : t);
+        return Number.isFinite(ms) ? Math.floor(ms / 1000) : null;
+      }
+      return null;
+    };
+    const isInSignalWindow = barIdx => {
+      if (!signalRecentOnly || !barsForMarkers.length) return true;
+      let anchorIdx = (ohlcDefaultIdx >= 0 && ohlcDefaultIdx < barsForMarkers.length)
+        ? ohlcDefaultIdx : (barsForMarkers.length - 1);
+      try {
+        const vr = chart.timeScale().getVisibleLogicalRange();
+        if (vr && finite(vr.to) && vr.to < anchorIdx - 0.5) {
+          anchorIdx = Math.max(0, Math.min(barsForMarkers.length - 1, Math.floor(vr.to)));
+        }
+      } catch (_) {}
+      if (barIdx > anchorIdx) return false;
+      const tf = (typeof S !== 'undefined' && S?.tf) ? String(S.tf) : String(curFrame?.tf || 'D');
+      const isIntraday = /^(M\d+|H\d+|\d+[mh])$/i.test(tf);
+      if (isIntraday) {
+        const aSec = toEpochSec(barsForMarkers[anchorIdx]?.time);
+        const bSec = toEpochSec(barsForMarkers[barIdx]?.time);
+        if (aSec != null && bSec != null) return bSec >= aSec - 3 * 86400;
+      }
+      return barIdx >= anchorIdx - 2;
+    };
 
     // 5) 휩쏘 · 거짓 돌파 · 일일 반전 · 스프링 · 풀백 SVG 마커 (Zinc-950 다크 글래스 필 + 0.8px 포인터)
     if (showPriceAction && Array.isArray(zoneState.priceActions) && zoneState.priceActions.length) {
@@ -1687,6 +2642,7 @@
       const placedAbove = [], placedBelow = [];
       for (let k = zoneState.priceActions.length - 1; k >= 0; k--) {
         const sig = zoneState.priceActions[k];
+        if (!isInSignalWindow(sig.i)) continue;
         const x = toX(sig.i), y = toY(sig.price);
         if (x == null || y == null || x < 24 || x > plotW - 24 || y < 14 || y > plotH - 14) continue;
         const bucket = sig.pos === 'above' ? placedAbove : placedBelow;
@@ -1711,10 +2667,8 @@
       }
     }
 
-    // 6) 세련된 벡터 신호·관찰 마커 (투박한 기본 화살표·원 대체 — 원형 글래스 배지 + 선형 화살표 + 이중 링 도트)
+    // 6) 세련된 벡터 신호·관찰 마커 (투박한 기본 화살표·원 대체 — 기준 시점 최근 3일/3봉 필터 적용)
     const sleek = Array.isArray(window.__sleekMarkers) ? window.__sleekMarkers : [];
-    const curFrame = typeof frameOf === 'function' && typeof curSym === 'function' ? frameOf(curSym()) : null;
-    const barsForMarkers = curFrame?.candles || [];
     if (sleek.length && barsForMarkers.length) {
       const barMap = new Map();
       for (let i = 0; i < barsForMarkers.length; i++) barMap.set(barsForMarkers[i].time, {i, bar: barsForMarkers[i]});
@@ -1723,7 +2677,7 @@
 
       for (const m of sleek) {
         const hit = barMap.get(m.time);
-        if (!hit) continue;
+        if (!hit || !isInSignalWindow(hit.i)) continue;
         const x = toX(hit.i);
         if (x == null || x < 14 || x > plotW - 14) continue;
         const isAbove = m.position === 'aboveBar';
@@ -1737,16 +2691,21 @@
         const cy = isAbove ? Math.max(20, y - 14) : Math.min(plotH - 16, y + 14);
 
         if (isArrow) {
-          // 세련된 다크 글래스 원형 배지 + 정교한 선형 화살표
-          addNode('circle', {cx: x, cy, r: 8, fill: 'rgba(9, 9, 11, 0.9)', stroke: col, 'stroke-width': 1.35});
+          // Apple Liquid Glass 원형 배지 + 상단 스페큘러 하이라이트 + 정교한 선형 화살표
+          addNode('circle', {cx: x, cy, r: 9.2, fill: col, opacity: 0.14});
+          addNode('circle', {cx: x, cy, r: 8.2, fill: 'rgba(18, 20, 26, 0.86)', stroke: col, 'stroke-width': 1.25});
+          addNode('path', {
+            d: `M${x - 5.2} ${cy - 3.6}A6.4 6.4 0 0 1 ${x + 5.2} ${cy - 3.6}`,
+            fill: 'none', stroke: 'rgba(255, 255, 255, 0.42)', 'stroke-width': 1.0, 'stroke-linecap': 'round',
+          });
           const d = isUp
             ? `M${x} ${cy + 3.2}V${cy - 3.2}M${x - 3} ${cy - 0.5}L${x} ${cy - 3.5}L${x + 3} ${cy - 0.5}`
             : `M${x} ${cy - 3.2}V${cy + 3.2}M${x - 3} ${cy + 0.5}L${x} ${cy + 3.5}L${x + 3} ${cy + 0.5}`;
           addNode('path', {d, fill: 'none', stroke: col, 'stroke-width': 1.55, 'stroke-linecap': 'round', 'stroke-linejoin': 'round'});
         } else {
-          // 관찰 상태: 미니멀한 이중 링 도트 (바깥 은은한 헤일로 + 안쪽 빛나는 코어)
-          addNode('circle', {cx: x, cy, r: 5.5, fill: col, opacity: 0.2});
-          addNode('circle', {cx: x, cy, r: 3, fill: col, stroke: '#09090b', 'stroke-width': 1.1});
+          // 관찰 상태: 미니멀한 글래스 이중 링 도트
+          addNode('circle', {cx: x, cy, r: 6.2, fill: col, opacity: 0.22});
+          addNode('circle', {cx: x, cy, r: 3.3, fill: col, stroke: 'rgba(255, 255, 255, 0.45)', 'stroke-width': 0.9});
         }
 
         // 텍스트가 있고 주변 라벨과 겹치지 않을 때만 깔끔한 미니 캡슐 라벨 표시
@@ -1856,6 +2815,43 @@
     pop.hidden = false;
   }
 
+  const VERDICT_ORB_SVGS = {
+    buy: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 14.5 15.5 5.5M9.5 5.5h6v6"/></svg>',
+    hold: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3.2 15.5 5.4v4.7c0 3.6-2.3 5.9-5.5 6.9-3.2-1-5.5-3.3-5.5-6.9V5.4L10 3.2Z"/><path d="m7.5 10.2 1.7 1.7 3.4-3.5"/></svg>',
+    warn: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3.5 16.8 15.5H3.2L10 3.5Z"/><path d="M10 8.2v3.3M10 13.8h.01"/></svg>',
+    sell: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 5.5 15.5 14.5M15.5 8.5v6h-6"/></svg>',
+    wait: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6.5"/><path d="M10 6.8v3.6l2.4 1.5"/></svg>',
+  };
+
+  function syncVerdictGlassOrb(entry, sig) {
+    const vp = $('verdictPanel');
+    if (!vp) return;
+    const top = vp.querySelector('.verdictTop');
+    if (!top) return;
+    let orb = $('verdictGlassOrb');
+    if (!orb) {
+      const stack = el('div', 'verdictTextStack');
+      while (top.firstChild) stack.append(top.firstChild);
+      orb = el('span', 'verdictGlassOrb');
+      orb.id = 'verdictGlassOrb';
+      orb.setAttribute('aria-hidden', 'true');
+      top.append(orb, stack);
+    }
+    const tone = String(vp.dataset.tone || '').toLowerCase();
+    const verdict = String(vp.dataset.verdict || '').toLowerCase();
+    const code = String(entry?.setupDecision?.code || entry?.code || '').toLowerCase();
+    let vstate = 'wait';
+    if (tone === 'buy' || tone === 'entry' || verdict === 'buy' || code === 'candidate') vstate = 'buy';
+    else if (tone === 'sell' || tone === 'exit' || verdict === 'sell' || code === 'avoid') vstate = 'sell';
+    else if (tone === 'warn' || tone === 'caution' || verdict === 'caution' || code === 'chase') vstate = 'warn';
+    else if (tone === 'hold' || verdict === 'hold') vstate = 'hold';
+    else if (sig?.tone === 'entry') vstate = 'buy';
+    else if (sig?.tone === 'exit') vstate = 'sell';
+    else if (sig?.tone === 'chase') vstate = 'warn';
+    orb.dataset.vstate = vstate;
+    orb.innerHTML = VERDICT_ORB_SVGS[vstate] || VERDICT_ORB_SVGS.wait;
+  }
+
   function updateChartVisuals(obs, entry, struct, info) {
     const hosts = ensureChartOverlayHosts();
     if (!hosts) return;
@@ -1866,7 +2862,15 @@
     const ctx = {obs, entry, struct, sig, key, ...info};
     lastPopContext = ctx;
 
-    // 1) 차트 존 + 추세 채널/삼각선 + 휩쏘·거짓돌파·풀백 SVG 상태 업데이트 (캐시된 결과 우선 재사용)
+    // 0) 종합판단 카드 Apple Liquid Glass 엠블럼 & 상태 컬러 동기화
+    syncVerdictGlassOrb(entry, sig);
+
+    // 1) 좌상단 인라인 OHLCV + SMA HUD 갱신
+    ohlcDefaultFrame = frame;
+    ohlcDefaultIdx = info.idx;
+    renderOhlcHud(frame, info.idx);
+
+    // 2) 차트 존 + 추세 채널/삼각선 + 휩쏘·거짓돌파·풀백 SVG 상태 업데이트 (캐시된 결과 우선 재사용)
     const trend = info.trend !== undefined ? info.trend : computeTrendGeometry(frame?.candles, info.idx);
     const priceActions = Array.isArray(info.paSignals) ? info.paSignals : detectPriceActionSignals(frame, info.idx);
     const recentPa = priceActions.length && info.idx - priceActions[priceActions.length - 1].i <= 2
@@ -1907,21 +2911,11 @@
       else { dismissedPopKey = null; openSignalPopover(ctx, true); }
     };
 
-    // 신호 근거 토글 칩 (항상 접근 가능, 시그널 있으면 강조)
+    // 신호 근거 토글 칩 (항상 접근 가능, 시그널 있으면 강조 — 레이어 ON/OFF는 우측 사이드 '차트 표시' 패널로 통합)
     const sigChipCls = `chip-signal${sig.hasSignal ? ' sig-' + sig.tone : ''}`;
     hud.append(mkChip('signal', sig.hasSignal ? `신호 · ${sig.headline}` : '신호 근거', sigChipCls, togglePop));
 
-    // 자동 계산된 상승/하락 평행 채널 또는 삼각수렴선 토글 칩
-    if (trend) {
-      const trendBtn = mkChip(trend.icon, `${trend.label} ${showTrendOverlay ? 'ON' : 'OFF'}`, showTrendOverlay ? `chip-${trend.tone}` : '', () => {
-        showTrendOverlay = !showTrendOverlay; saveHudPrefs();
-        updateChartVisuals(obs, entry, struct, info);
-      });
-      trendBtn.title = '클릭하면 차트 위 평행 추세선 / 삼각수렴선을 켜거나 끕니다.';
-      hud.append(trendBtn);
-    }
-
-    // 탐지된 서버 패턴(플래그·삼각수렴·구조) 개별 ON/OFF 토글 버튼
+    // 탐지된 서버 패턴(플래그·삼각수렴·구조) 개별 ON/OFF 토글 버튼 (감지된 경우에만 노출)
     const overlayToggle = $('flagOverlayToggle');
     const areaSelect = $('patternAreaFamily');
     const overlayOn = overlayToggle?.getAttribute('aria-pressed') === 'true';
@@ -1965,34 +2959,8 @@
       hud.append(b);
     }
 
-    // 휩쏘 · 거짓 돌파 · 풀백 ON/OFF 토글 버튼
-    const paBtn = mkChip('whipsaw', `휩쏘·거짓돌파·풀백${priceActions.length ? ' (' + priceActions.length + ')' : ''} ${showPriceAction ? 'ON' : 'OFF'}`, showPriceAction ? (recentPa?.tone === 'fail' ? 'chip-res' : recentPa?.tone === 'warn' ? 'chip-struct' : 'chip-tri') : '', () => {
-      showPriceAction = !showPriceAction; saveHudPrefs();
-      updateChartVisuals(obs, entry, struct, info);
-    });
-    paBtn.title = '클릭하면 차트 위 휩쏘·거짓 돌파·거짓 이탈·풀백 지지 태그를 켜거나 끕니다.';
-    hud.append(paBtn);
-
-    // 매물대(왼쪽 투명 오버레이) 개별 ON/OFF 토글 버튼 (항상 노출)
-    const volBtn = mkChip('volumeBox', `매물대 ${showVolumeOverlay ? 'ON' : 'OFF'}`, showVolumeOverlay ? 'chip-flag' : '', () => {
-      showVolumeOverlay = !showVolumeOverlay; saveHudPrefs();
-      updateChartVisuals(obs, entry, struct, info);
-    });
-    volBtn.title = '클릭하면 차트 왼쪽의 투명 매물대 오버레이를 켜거나 끕니다.';
-    hud.append(volBtn);
-
     // 오른쪽 사이드바 차트 레이어 ON/OFF 패널 동기화
     renderSidebarLayerControls(() => updateChartVisuals(obs, entry, struct, info));
-
-    // 지지·저항선(우측 짧은 라인) 개별 ON/OFF 토글 버튼
-    if (struct.nearRes[0] || struct.nearSup[0]) {
-      const srBtn = mkChip('support', `지지·저항 ${showSrZones ? 'ON' : 'OFF'}`, showSrZones ? 'chip-sup' : '', () => {
-        showSrZones = !showSrZones; saveHudPrefs();
-        updateChartVisuals(obs, entry, struct, info);
-      });
-      srBtn.title = '클릭하면 차트 우측 짧은 지지·저항선을 켜거나 끕니다.';
-      hud.append(srBtn);
-    }
 
     // 3) 자동 팝업 트리거:
     //    - 사용자가 차트에서 과거/특정 봉을 클릭했을 때

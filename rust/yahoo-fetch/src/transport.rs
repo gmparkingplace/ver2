@@ -107,8 +107,171 @@ impl Client {
             .append_pair("includeAdjustedClose", "true");
         Ok(url.into())
     }
+    fn binance_pair(symbol: &str) -> Option<String> {
+        let base = symbol.strip_suffix("-USD")?;
+        if base.is_empty() {
+            return None;
+        }
+        // Yahoo 고유 숫자 접미사 코인 보정 (예: SUI20947-USD -> SUIUSDT)
+        let clean = match base {
+            "SUI20947" => "SUI",
+            "TON11419" => "TON",
+            "PEPE24478" => "PEPE",
+            "RENDER" | "RNDR" => "RENDER",
+            other => other,
+        };
+        if !clean.chars().all(|c| c.is_ascii_alphanumeric()) {
+            return None;
+        }
+        Some(format!("{}USDT", clean.to_ascii_uppercase()))
+    }
+    fn fetch_binance_crypto(&mut self, symbol: &str, tf: Timeframe) -> Option<FetchResponse> {
+        let pair = Self::binance_pair(symbol)?;
+        let interval = match tf {
+            Timeframe::D | Timeframe::W | Timeframe::M => "1d",
+            Timeframe::M5 => "5m",
+            Timeframe::M15 => "15m",
+            Timeframe::M30 => "30m",
+            Timeframe::H1 | Timeframe::H2 | Timeframe::H4 => "1h",
+        };
+        let url = format!(
+            "https://data-api.binance.vision/api/v3/klines?symbol={pair}&interval={interval}&limit=1000"
+        );
+        let started_at = iso();
+        let t0 = Instant::now();
+        let resp = match self.http.get(&url).send() {
+            Ok(r) => r,
+            Err(e) => {
+                self.attempts.push(Attempt {
+                    started_at,
+                    finished_at: iso(),
+                    url,
+                    status: None,
+                    retry_after: None,
+                    elapsed_millis: t0.elapsed().as_millis(),
+                    bytes: 0,
+                    error: Some(e.to_string()),
+                });
+                return None;
+            }
+        };
+        let status = resp.status().as_u16();
+        if status != 200 {
+            self.attempts.push(Attempt {
+                started_at,
+                finished_at: iso(),
+                url,
+                status: Some(status),
+                retry_after: None,
+                elapsed_millis: t0.elapsed().as_millis(),
+                bytes: 0,
+                error: Some(format!("HTTP {status}")),
+            });
+            return None;
+        }
+        let mut raw = Vec::new();
+        if resp
+            .take(self.options.max_body_bytes as u64)
+            .read_to_end(&mut raw)
+            .is_err()
+        {
+            return None;
+        }
+        let rows: Vec<serde_json::Value> = serde_json::from_slice(&raw).ok()?;
+        if rows.len() < 10 {
+            return None;
+        }
+        let mut timestamps = Vec::with_capacity(rows.len());
+        let mut opens = Vec::with_capacity(rows.len());
+        let mut highs = Vec::with_capacity(rows.len());
+        let mut lows = Vec::with_capacity(rows.len());
+        let mut closes = Vec::with_capacity(rows.len());
+        let mut volumes = Vec::with_capacity(rows.len());
+        let parse_f64 = |v: &serde_json::Value| -> Option<f64> {
+            v.as_f64()
+                .or_else(|| v.as_str().and_then(|s| s.parse::<f64>().ok()))
+                .filter(|n| n.is_finite())
+        };
+        for row in &rows {
+            let arr = row.as_array()?;
+            if arr.len() < 6 {
+                continue;
+            }
+            let open_ms = arr[0].as_i64()?;
+            let o = parse_f64(&arr[1])?;
+            let h = parse_f64(&arr[2])?;
+            let l = parse_f64(&arr[3])?;
+            let c = parse_f64(&arr[4])?;
+            let v = parse_f64(&arr[5]).unwrap_or(0.0);
+            if o <= 0.0 || h <= 0.0 || l <= 0.0 || c <= 0.0 || h < l {
+                continue;
+            }
+            timestamps.push(open_ms / 1000);
+            opens.push(o);
+            highs.push(h);
+            lows.push(l);
+            closes.push(c);
+            volumes.push(v);
+        }
+        if timestamps.len() < 10 {
+            return None;
+        }
+        let yahoo_compat = serde_json::json!({
+            "chart": {
+                "result": [{
+                    "meta": {
+                        "currency": "USD",
+                        "symbol": symbol,
+                        "exchangeName": "Binance",
+                        "instrumentType": "CRYPTOCURRENCY",
+                        "gmtoffset": 0,
+                        "timezone": "UTC",
+                        "exchangeTimezoneName": "UTC"
+                    },
+                    "timestamp": timestamps,
+                    "indicators": {
+                        "quote": [{
+                            "open": opens,
+                            "high": highs,
+                            "low": lows,
+                            "close": closes,
+                            "volume": volumes
+                        }],
+                        "adjclose": [{
+                            "adjclose": closes
+                        }]
+                    }
+                }],
+                "error": null
+            }
+        });
+        let body = serde_json::to_vec(&yahoo_compat).ok()?;
+        let finished_at = iso();
+        self.attempts.push(Attempt {
+            started_at,
+            finished_at: finished_at.clone(),
+            url,
+            status: Some(200),
+            retry_after: None,
+            elapsed_millis: t0.elapsed().as_millis(),
+            bytes: body.len(),
+            error: None,
+        });
+        Some(FetchResponse {
+            body,
+            attempts: self.attempts.clone(),
+            fetched_at: finished_at,
+            status: 200,
+        })
+    }
     pub fn fetch(&mut self, symbol: &str, tf: Timeframe) -> Result<FetchResponse> {
-        self.fetch_url(&Self::chart_url(symbol, tf)?)
+        let norm = normalize_symbol(symbol)?;
+        if norm.ends_with("-USD") {
+            if let Some(resp) = self.fetch_binance_crypto(&norm, tf) {
+                return Ok(resp);
+            }
+        }
+        self.fetch_url(&Self::chart_url(&norm, tf)?)
     }
     /// Yahoo HTTPS 또는 합성 시험용 루프백 HTTP만 허용한다. 리다이렉트는 자동 추적하지 않는다.
     pub fn fetch_url(&mut self, url: &str) -> Result<FetchResponse> {

@@ -25,8 +25,8 @@
     {
       "path": "/chart-first.html",
       "mime": "text/html",
-      "bytes": 169743,
-      "sha256": "08a1f8c9a57ad34507745a750a851c4851d1eeee3ff9fd2053b4206d96c9fac9"
+      "bytes": 170395,
+      "sha256": "a7ccd89bf192164a6a6e0d1b0531d0ccd97472da7157b88f86b6463a6dd2de3e"
     },
     {
       "path": "/chart-layout.js",
@@ -43,8 +43,8 @@
     {
       "path": "/chart-logic-panel.js",
       "mime": "text/javascript",
-      "bytes": 103290,
-      "sha256": "f0a15d58a4acc6696e48b88a7f407fc7dc2113d6939e7073b3297454adec51a0"
+      "bytes": 143802,
+      "sha256": "54fac603fc5775e1a22f2e15ec1eee7ee4fa3162cb851f2420277abac4aa734d"
     },
     {
       "path": "/chart-signal-math.js",
@@ -259,8 +259,8 @@
     {
       "path": "/price-zones-panel.js",
       "mime": "text/javascript",
-      "bytes": 5820,
-      "sha256": "71cf86a630f4aa8aecd8dc046d2e81718cd33eafcfe0553db26bd2b6fb5ac631"
+      "bytes": 5969,
+      "sha256": "f9d6723b594a003bfc27bfa12fe665866c29506cc45fb2c38a4aef82cd32bd36"
     },
     {
       "path": "/price-zones.js",
@@ -295,8 +295,8 @@
     {
       "path": "/screener-panel.js",
       "mime": "text/javascript",
-      "bytes": 44578,
-      "sha256": "4bd62f533eae1c36c4271ff5a72a745aece0e27532fdbe7a1a09c8208d77ebe5"
+      "bytes": 44623,
+      "sha256": "92310b842ed2518ff1640855e24de3da79dd2a26c5f4fe8883061e04daa8bd2d"
     },
     {
       "path": "/screener-universe.js",
@@ -373,8 +373,8 @@
     {
       "path": "/ui-overhaul.css",
       "mime": "text/css",
-      "bytes": 49128,
-      "sha256": "601eefa4ce87f271c5e390e9c7cdf188b316f73cd1a59eda4623c76583860cf6"
+      "bytes": 71604,
+      "sha256": "24044a164b8eed20bfae56b90cd0e62915b58add4df5fdc798d0c91c047987d8"
     },
     {
       "path": "/ui-refinement.css",
@@ -415,8 +415,8 @@
     {
       "path": "/watchlist.js",
       "mime": "text/javascript",
-      "bytes": 19210,
-      "sha256": "4b0187c10573f88d9b939c20cb37fe83e5f2efe273e7e9df6835b4527c90c320"
+      "bytes": 22542,
+      "sha256": "0275708fb8fe25662be4a20cb80d9d01c99fb86f035656774c71b92c2ccc4eaa"
     },
     {
       "path": "/workspace-refresh.css",

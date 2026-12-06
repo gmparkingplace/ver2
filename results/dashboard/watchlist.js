@@ -248,9 +248,31 @@ window.Watchlist = (() => {
       empty.hidden = true;
       const existing = new Map();
       for (const child of rows.children) existing.set(child.dataset.symbol, child);
-      // 기존 행 노드를 symbol 키로 갱신 (포커스/스크롤 보존)
+      const moveSymbol = (sym, delta) => {
+        const list = group.symbols;
+        const idx = list.findIndex(x => x.symbol === sym);
+        const next = idx + delta;
+        if (idx < 0 || next < 0 || next >= list.length) return;
+        const [item] = list.splice(idx, 1);
+        list.splice(next, 0, item);
+        save();
+        render();
+      };
+      const reorderSymbol = (fromSym, toSym) => {
+        if (!fromSym || !toSym || fromSym === toSym) return;
+        const list = group.symbols;
+        const fromIdx = list.findIndex(x => x.symbol === fromSym);
+        const toIdx = list.findIndex(x => x.symbol === toSym);
+        if (fromIdx < 0 || toIdx < 0) return;
+        const [item] = list.splice(fromIdx, 1);
+        list.splice(toIdx, 0, item);
+        save();
+        render();
+      };
+      // 기존 행 노드를 symbol 키로 갱신 (포커스/스크롤 보존 + 순서 동기화)
       const seen = new Set();
-      for (const s of group.symbols) {
+      for (let rowIdx = 0; rowIdx < group.symbols.length; rowIdx++) {
+        const s = group.symbols[rowIdx];
         seen.add(s.symbol);
         const st = rowState(s.symbol, listTF());
         let btn = existing.get(s.symbol);
@@ -259,6 +281,7 @@ window.Watchlist = (() => {
           btn.type = 'button';
           btn.dataset.symbol = s.symbol;
           btn.className = 'wl-row';
+          btn.draggable = true;
           const tone = document.createElement('span');
           tone.className = 'wl-tone';
           tone.setAttribute('aria-hidden', 'true');
@@ -269,9 +292,57 @@ window.Watchlist = (() => {
           const stateCell = document.createElement('span');
           stateCell.className = 'wl-row-state';
           btn.appendChild(stateCell);
+          const reorderWrap = document.createElement('span');
+          reorderWrap.className = 'wl-reorder';
+          reorderWrap.setAttribute('role', 'group');
+          reorderWrap.setAttribute('aria-label', '순서 변경');
+          const mkMove = (txt, delta, label) => {
+            const m = document.createElement('span');
+            m.className = 'wl-move-btn';
+            m.setAttribute('role', 'button');
+            m.tabIndex = 0;
+            m.textContent = txt;
+            m.title = label;
+            m.setAttribute('aria-label', label);
+            m.onclick = e => { e.stopPropagation(); e.preventDefault(); moveSymbol(btn.dataset.symbol, delta); };
+            m.onkeydown = e => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.stopPropagation(); e.preventDefault(); moveSymbol(btn.dataset.symbol, delta);
+              }
+            };
+            return m;
+          };
+          reorderWrap.append(mkMove('▲', -1, '위로 이동'), mkMove('▼', 1, '아래로 이동'));
+          btn.appendChild(reorderWrap);
           btn.onclick = () => select(s.symbol);
+          btn.ondragstart = e => {
+            btn.classList.add('is-dragging');
+            try { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', btn.dataset.symbol); } catch (_) {}
+          };
+          btn.ondragend = () => {
+            btn.classList.remove('is-dragging');
+            for (const c of rows.children) c.classList.remove('is-drag-over');
+          };
+          btn.ondragover = e => {
+            e.preventDefault();
+            try { e.dataTransfer.dropEffect = 'move'; } catch (_) {}
+            btn.classList.add('is-drag-over');
+          };
+          btn.ondragleave = () => btn.classList.remove('is-drag-over');
+          btn.ondrop = e => {
+            e.preventDefault();
+            btn.classList.remove('is-drag-over');
+            const fromSym = e.dataTransfer?.getData('text/plain');
+            if (fromSym) reorderSymbol(fromSym, btn.dataset.symbol);
+          };
+          rows.appendChild(btn);
+        } else {
+          // group.symbols 순서대로 DOM 순서 동기화
           rows.appendChild(btn);
         }
+        const moveBtns = typeof btn.querySelectorAll === 'function' ? btn.querySelectorAll('.wl-move-btn') : [];
+        if (moveBtns[0]) moveBtns[0].dataset.disabled = String(rowIdx === 0);
+        if (moveBtns[1]) moveBtns[1].dataset.disabled = String(rowIdx === group.symbols.length - 1);
         const toneName = st.code === 'candidate' ? 'entry' : (st.code === 'avoid' || st.code === 'chase') ? 'exit' : 'neutral';
         const toneEl = btn.querySelector('.wl-tone');
         toneEl.dataset.tone = toneName;

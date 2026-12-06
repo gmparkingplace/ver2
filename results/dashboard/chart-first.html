@@ -880,8 +880,8 @@ footer{margin-top:2rem;color:var(--sub);font-size:.9rem;border-top:1px solid var
       </section>
       <form class="screenerControls" id="scForm">
         <fieldset class="screenerFields" aria-label="검색 대상">
-          <label class="screenerField" id="scScopeField"><span>대상</span><select id="scScope"><option value="discover">오늘의 미국 자동 추천 (무료 Yahoo)</option><option value="watch">내 관심종목</option><option value="us">미국 새 종목</option><option value="sectorExplorer">미국 섹터·업종</option></select></label>
-          <label class="screenerField" id="scDiscoverField" hidden><span>추천 기준</span><select id="scDiscoverPreset"><option value="day_gainers">상승 강세주 상위 20</option><option value="most_actives">거래량 급증 상위 20</option><option value="small_cap_gainers">미국 소형주 강세 20</option><option value="undervalued_growth_stocks">저평가 성장주 20</option><option value="aggressive_small_caps">고성장 소형주 20</option></select></label>
+          <label class="screenerField" id="scScopeField"><span>대상</span><select id="scScope"><option value="discover">추천 종목 (자동·테마)</option><option value="watch">내 관심종목</option><option value="us">미국 새 종목</option><option value="sectorExplorer">미국 섹터·업종</option></select></label>
+          <label class="screenerField" id="scDiscoverField" hidden><span>추천 기준</span><select id="scDiscoverPreset"><option value="day_gainers">미국 상승 강세주 상위 20</option><option value="most_actives">미국 거래량 급증 상위 20</option><option value="small_cap_gainers">미국 소형주 강세 20</option><option value="growth_technology_stocks">미국 AI·테크 성장주 20</option><option value="undervalued_growth_stocks">미국 저평가 성장주 20</option><option value="undervalued_large_caps">미국 저평가 대형주 20</option><option value="aggressive_small_caps">미국 고성장 소형주 20</option><option value="most_shorted_stocks">미국 공매도 상위 20</option><option value="curated_ai_semi">테마 · AI·반도체 핵심 20</option><option value="curated_space_defense">테마 · 우주·방산·드론 20</option><option value="curated_energy_nuclear">테마 · 원전·전력·데이터센터 20</option><option value="curated_kr_leaders">테마 · 한국 대표 주도주 20</option><option value="curated_crypto_major">테마 · 주요 코인·크립토 16</option></select></label>
           <label class="screenerField" id="scGroupField"><span>관심종목 그룹</span><select id="scGroup"></select></label>
           <label class="screenerField" id="scPageField" hidden><span>검색 범위</span><select id="scPage"></select></label>
           <label class="screenerField" id="scKindField" hidden><span>종목 유형</span><select id="scKind"><option value="all">소형주와 ETF</option><option value="stock">개별 소형주</option><option value="etf">소형주 ETF</option></select></label>
@@ -1382,12 +1382,12 @@ function initChart() {
   chart = LightweightCharts.createChart(el, typeof ChartTheme!=="undefined" ? ChartTheme.plotFor({
     width: el.clientWidth, height: h,
     layout: { fontSize: 12, fontFamily: "Pretendard, system-ui, sans-serif" },
-    timeScale: { timeVisible: isIntraTF(S.tf), rightOffset: 2 },
+    timeScale: { timeVisible: isIntraTF(S.tf), rightOffset: 6 },
   }) : {
     width: el.clientWidth, height: h,
     layout: { background: { type: "solid", color: "rgba(255,255,255,0)" }, textColor: "#536675", fontSize: 12, fontFamily: "Pretendard, system-ui, sans-serif" },
     grid: { vertLines: { color: "#E5EAF0" }, horzLines: { color: "#E5EAF0" } },
-    timeScale: { timeVisible: isIntraTF(S.tf), rightOffset: 2 },
+    timeScale: { timeVisible: isIntraTF(S.tf), rightOffset: 6 },
   });
   candles = chart.addSeries(LightweightCharts.CandlestickSeries,
     { upColor: UP, downColor: DOWN, wickUpColor: UP, wickDownColor: DOWN, borderUpColor: UP, borderDownColor: DOWN });

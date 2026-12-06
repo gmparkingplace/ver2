@@ -404,9 +404,11 @@ impl EmbeddedUi {
             ("Content-Length".into(), body.len().to_string()),
             ("Cache-Control".into(), "no-store".into()),
             ("X-Content-Type-Options".into(), "nosniff".into()),
-            ("X-Frame-Options".into(), "DENY".into()),
             ("Referrer-Policy".into(), "no-referrer".into()),
         ]);
+        if std::env::var("CHART_ALLOW_FRAME").as_deref() != Ok("1") {
+            headers.push(("X-Frame-Options".into(), "DENY".into()));
+        }
         Some(chart_offline_server::Response {
             status: 200,
             reason: "OK".into(),
